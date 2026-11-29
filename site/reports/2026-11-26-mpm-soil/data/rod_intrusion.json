@@ -246,40 +246,133 @@
     },
     "search_trials": 48,
     "invalid_search_trials": 0
+   },
+   "rod-sand-cal6": {
+    "acceptance": "rejected_validation",
+    "termination_reason": "stagnation",
+    "max_iterations": 1000,
+    "devices": [
+     "cuda:0",
+     "cuda:1",
+     "cuda:2",
+     "cuda:3",
+     "cuda:4",
+     "cuda:5",
+     "cuda:6",
+     "cuda:7"
+    ],
+    "time_step_check": {
+     "passed": true,
+     "tolerance": 0.4472135954999579,
+     "difference_max": [
+      0.38245935370854767
+     ]
+    },
+    "budget_usage": {
+     "baseline": {
+      "trials": 1,
+      "rollouts": 1
+     },
+     "qualification": {
+      "trials": 6,
+      "rollouts": 6
+     },
+     "analysis": {
+      "trials": 18,
+      "rollouts": 18
+     },
+     "train": {
+      "trials": 156,
+      "rollouts": 156
+     },
+     "training_retest": {
+      "trials": 1,
+      "rollouts": 1
+     },
+     "validation": {
+      "trials": 2,
+      "rollouts": 2
+     }
+    },
+    "elapsed_s": 30850.518192620948,
+    "best_candidate": {
+     "trial_id": "trial-00008-00003",
+     "parameters": {
+      "mu_loose": 0.4790567190183256,
+      "mu_c": 0.590182685637179,
+      "mu_dense": 0.7099291434602416
+     },
+     "objective": 0.1056744370229675,
+     "max_error": 0.4376208203388266,
+     "batch_ref": "batches/batch-00014.json"
+    },
+    "search_trials": 156,
+    "invalid_search_trials": 0
    }
   },
   "calibration": {
-   "run": "rod-sand-cal5",
-   "acceptance": "rejected_training",
-   "termination_reason": "generation_budget_exhausted",
+   "run": "rod-sand-cal6",
+   "acceptance": "rejected_validation",
+   "termination_reason": "stagnation",
    "parameters": {
-    "mu_loose": 0.4590779223168361,
-    "mu_c": 0.5599739425325037,
-    "mu_dense": 0.7025047783150538
+    "mu_loose": 0.4790567190183256,
+    "mu_c": 0.590182685637179,
+    "mu_dense": 0.7099291434602416
    },
    "best_candidate": {
-    "trial_id": "trial-00005-00003",
+    "trial_id": "trial-00008-00003",
     "parameters": {
-     "mu_loose": 0.4590779223168361,
-     "mu_c": 0.5599739425325037,
-     "mu_dense": 0.7025047783150538
+     "mu_loose": 0.4790567190183256,
+     "mu_c": 0.590182685637179,
+     "mu_dense": 0.7099291434602416
     },
-    "objective": 1.4156817086794038,
-    "max_error": 2.061190245925112,
-    "batch_ref": "batches/batch-00011.json"
+    "objective": 0.1056744370229675,
+    "max_error": 0.4376208203388266,
+    "batch_ref": "batches/batch-00014.json"
    },
    "identifiability": {
     "rank": 3,
     "raw_dimension": 3,
     "conclusive": true,
     "singular_values": [
-     34.62392030275486,
-     19.27417416190385,
-     12.658026781812893
+     34.623921059822926,
+     19.27417395692568,
+     12.658025454656787
     ]
    },
-   "validation": null,
-   "training_retest": null,
+   "validation": {
+    "passed": false,
+    "status": "evaluated",
+    "experiments": [
+     {
+      "experiment": "rod_holdout",
+      "passed": false,
+      "objective": 17.84636922373334,
+      "max_error": 12.222111675773421,
+      "valid": true
+     }
+    ],
+    "numerical_retest": [
+     {
+      "passed": true,
+      "feature_difference_max": 0.10064423379626725
+     }
+    ],
+    "qualification_mode": "refinement"
+   },
+   "training_retest": {
+    "passed": true,
+    "status": "evaluated",
+    "experiments": [
+     {
+      "experiment": "rod_train",
+      "passed": true,
+      "objective": 0.14090097479844443,
+      "max_error": 0.525479328030509,
+      "valid": true
+     }
+    ]
+   },
    "train_packings": [
     0.55,
     0.565,
@@ -306,11 +399,11 @@
     366.83
    ],
    "train_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN
+    102.34,
+    137.25,
+    175.07,
+    247.84,
+    373.08
    ],
    "holdout_measured": [
     100.54,
@@ -324,111 +417,15 @@
     695.19
    ],
    "holdout_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN
-   ]
-  },
-  "best_law_sweep": {
-   "note": "diagnostic outside the lifecycle: the best training candidate of the rejected calibration, simulated at every packing with the sweep seed",
-   "parameters": {
-    "mu_loose": 0.4590779223168361,
-    "mu_c": 0.5599739425325037,
-    "mu_dense": 0.7025047783150538,
-    "packing_loose": 0.55,
-    "critical_fraction": 0.59,
-    "packing_dense": 0.615,
-    "grain_density": 2500.0,
-    "rod_friction": 0.3,
-    "gravity": 9.81
-   },
-   "packings": [
-    0.55,
-    0.555,
-    0.56,
-    0.565,
-    0.57,
-    0.575,
-    0.58,
-    0.585,
-    0.59,
-    0.595,
-    0.6,
-    0.605,
-    0.61,
-    0.615
-   ],
-   "measured": [
-    109.38,
-    100.54,
-    121.46,
-    126.98,
-    144.95,
-    171.37,
-    175.23,
-    229.29,
-    216.58,
-    259.04,
-    290.53,
-    391.04,
-    366.83,
-    695.19
-   ],
-   "predicted": [
-    90.23,
-    99.53,
-    107.56,
-    117.18,
-    129.35,
-    137.25,
-    149.51,
-    167.61,
-    179.39,
-    215.93,
-    252.76,
-    292.72,
-    345.3,
-    393.74
-   ],
-   "error_scales": [
-    -0.899,
-    -0.048,
-    -0.652,
-    -0.46,
-    -0.732,
-    -1.602,
-    -1.207,
-    -2.896,
-    -1.746,
-    -2.024,
-    -1.773,
-    -4.616,
-    -1.011,
-    -14.152
-   ],
-   "train_packings": [
-    0.55,
-    0.565,
-    0.58,
-    0.595,
-    0.61
-   ],
-   "holdout_packings": [
-    0.555,
-    0.56,
-    0.57,
-    0.575,
-    0.585,
-    0.59,
-    0.6,
-    0.605,
-    0.615
+    112.2,
+    121.88,
+    148.01,
+    163.8,
+    194.2,
+    221.43,
+    290.11,
+    330.71,
+    434.86
    ]
   }
  },
@@ -616,11 +613,11 @@
     211.34
    ],
    "train_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null,
+    null,
+    null
    ],
    "holdout_measured": [
     46.59,
@@ -634,15 +631,15 @@
     208.28
    ],
    "holdout_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   }
  },
@@ -828,10 +825,10 @@
     723.41
    ],
    "train_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null,
+    null
    ],
    "holdout_measured": [
     45.45,
@@ -842,12 +839,12 @@
     414.38
    ],
    "holdout_calibrated": [
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   }
  },
@@ -914,6 +911,6 @@
   }
  },
  "sources_sha256": {
-  "summary.json": "e78234d6304018d9b06d898cf59ab6f46e3a3496455903bdecc660fc1e4f210a"
+  "summary.json": "7da32f1ee0527909ee9067301e2ed7d07643e7361e7f81f95182971a5696864c"
  }
 }

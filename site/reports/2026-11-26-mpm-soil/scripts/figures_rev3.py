@@ -206,6 +206,11 @@ def _law(phi, anchors, values):
     return np.interp(phi, anchors, values)
 
 
+def _finite(values):
+    """True for a non-empty sequence of finite numbers."""
+    return bool(values) and bool(np.isfinite(np.asarray(values, dtype=float)).all())
+
+
 def _calibrated_law(entry):
     """Packing-law parameters of a rod calibration (released or best candidate), or None."""
     cal = entry.get("calibration") or {}
@@ -236,7 +241,8 @@ def figure_rod_packing():
         cal = entry.get("calibration") or {}
         train, held = cal.get("train_calibrated"), cal.get("holdout_calibrated")
         best = entry.get("best_law_sweep")
-        if best:
+        validated = _finite(train) and _finite(held)
+        if best and not validated:
             bp = np.asarray(best["packings"])
             bk = np.asarray(best["predicted"])
             in_train = np.isin(np.round(bp, 4), np.round(best["train_packings"], 4))
@@ -281,7 +287,8 @@ def figure_rod_packing():
     for ax, letter in zip(axes, "abcd"):
         label(ax, letter)
     entries = [("measured mean ± SD", "o", 4, INK, INK), ("constant friction from the tabulated angle", "o", 3, BLUE, BLUE)]
-    if any(data.get(m, {}).get("best_law_sweep") for m, _ in MEDIA_ROD):
+    if any(data.get(m, {}).get("best_law_sweep") and not _finite((data[m].get("calibration") or {}).get("holdout_calibrated"))
+           for m, _ in MEDIA_ROD):
         entries += [("best packing law, rejected in training: training", "s", 4, "white", AMBER),
                     ("held out", "o", 3.5, "white", AMBER)]
     elif with_law:

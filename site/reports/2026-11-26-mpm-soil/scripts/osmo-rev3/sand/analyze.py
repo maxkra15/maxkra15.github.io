@@ -135,7 +135,7 @@ def rod_summary():
                 "rmse_N_per_m": float(np.sqrt(np.mean((predicted - measured) ** 2))),
             }
         runs = {}
-        for name in (f"rod-{tag}-cal", f"rod-{tag}-cal3", f"rod-{tag}-cal4", f"rod-{tag}-cal5"):
+        for name in (f"rod-{tag}-cal", f"rod-{tag}-cal3", f"rod-{tag}-cal4", f"rod-{tag}-cal5", f"rod-{tag}-cal6"):
             path = RESULTS / name / "calibration_summary.json"
             if path.is_file():
                 record = json.loads(path.read_text())
@@ -157,7 +157,7 @@ def rod_summary():
                 }
         if runs:
             entry["calibration_runs"] = runs
-        calib = _first(*(RESULTS / f"rod-{tag}-{s}" / "calibration_summary.json" for s in ("cal5", "cal4", "cal3", "cal")))
+        calib = _first(*(RESULTS / f"rod-{tag}-{s}" / "calibration_summary.json" for s in ("cal6", "cal5", "cal4", "cal3", "cal")))
         if calib.is_file():
             record = json.loads(calib.read_text())
             train, holdout = split(data, medium)
@@ -179,7 +179,12 @@ def rod_summary():
                 "holdout_calibrated": np.asarray(exp["rod_holdout"].get("calibrated", [[np.nan]] * len(holdout)))[:, 0].round(2).tolist(),
             }
         best = RESULTS / f"rod-{tag}-best" / "sweep_base.json"
-        if best.is_file():
+        chosen = (entry.get("calibration") or {}).get("parameters") or {}
+        same = best.is_file() and all(
+            abs(json.loads(best.read_text())["parameters"].get(k, float("nan")) - chosen.get(k, float("nan"))) < 1e-9
+            for k in ("mu_loose", "mu_c", "mu_dense")
+        )
+        if same:
             record, slopes = rod_sweep_slopes(best)
             phis = sorted(slopes)
             measured = rod_reference(data, medium, phis)[:, 0]

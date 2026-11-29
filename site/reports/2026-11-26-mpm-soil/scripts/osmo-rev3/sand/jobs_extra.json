@@ -161,6 +161,24 @@
   },
   "hours": 8
  },
+ "rod-sand-best": {
+  "kind": "rod_sweep",
+  "medium": "sand",
+  "gpus": 2,
+  "parameters": {
+   "mu_loose": 0.4590779223168361,
+   "mu_c": 0.5599739425325037,
+   "mu_dense": 0.7025047783150538
+  },
+  "numeric": {
+   "max_iterations": 1000,
+   "devices": [
+    "cuda:0",
+    "cuda:1"
+   ]
+  },
+  "hours": 4
+ },
  "rod-sand-cal3": {
   "kind": "rod_calibrate",
   "medium": "sand",
@@ -197,6 +215,26 @@
     "cuda:1",
     "cuda:2",
     "cuda:3"
+   ]
+  },
+  "hours": 24
+ },
+ "rod-sand-cal6": {
+  "kind": "rod_calibrate",
+  "medium": "sand",
+  "gpus": 8,
+  "max_hours": 20,
+  "numeric": {
+   "max_iterations": 1000,
+   "devices": [
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3",
+    "cuda:4",
+    "cuda:5",
+    "cuda:6",
+    "cuda:7"
    ]
   },
   "hours": 24

@@ -14,7 +14,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
+
+
+def _clean(value):
+    """Replace non-finite floats by None so that the files are strict JSON."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: _clean(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_clean(v) for v in value]
+    return value
 
 
 def _sha(path: Path) -> str:
@@ -61,7 +73,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     path = args.out / "resolution_study.json"
-    path.write_text(json.dumps(resolution(args.resolution), indent=1) + "\n")
+    path.write_text(json.dumps(_clean(resolution(args.resolution)), indent=1, allow_nan=False) + "\n")
     print(f"wrote {path} ({path.stat().st_size} bytes)")
     if args.sand and (args.sand / "summary.json").is_file():
         sand = json.loads((args.sand / "summary.json").read_text())
@@ -70,7 +82,7 @@ def main():
             path = args.out / name
             record = {"schema": f"mpm-soil-report/{key}/1", **sand[key],
                       "sources_sha256": {"summary.json": _sha(args.sand / "summary.json")}}
-            path.write_text(json.dumps(record, indent=1) + "\n")
+            path.write_text(json.dumps(_clean(record), indent=1, allow_nan=False) + "\n")
             print(f"wrote {path} ({path.stat().st_size} bytes)")
 
 

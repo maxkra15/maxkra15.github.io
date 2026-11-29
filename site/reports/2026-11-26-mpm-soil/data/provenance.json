@@ -296,7 +296,7 @@
    "cloud_control": "rft-sweep-poppy-lp reproduces the published 78-point poppy-seed LP sweep to within 0.00033 N/cm^3 (RMS 0.00006)"
   },
   "osmo_revision_3": {
-   "service": "NVIDIA OSMO, one task per job on NVIDIA L40S GPUs (48 GB): one GPU per job, four for sand_and_soil/rod-sand-cal4 and -cal5, two for sand_and_soil/rod-sand-best",
+   "service": "NVIDIA OSMO, one task per job on NVIDIA L40S GPUs (48 GB): one GPU per job, eight for sand_and_soil/rod-sand-cal6, four for -cal4 and -cal5, two for -best",
    "environment": "Newton 9deb629, newton-calibration c52a6ce plus the examples/mpm_soil case, Warp 1.20.0.dev20261120, Python 3.12",
    "scripts": "scripts/osmo-rev3/",
    "jobs": {
@@ -634,6 +634,27 @@
      "gpus": 4,
      "outcome": "rejected_training"
     },
+    "sand_and_soil/rod-sand-cal6": {
+     "kind": "rod_calibrate",
+     "wall_seconds": 30857.2,
+     "medium": "sand",
+     "numeric": {
+      "max_iterations": 1000,
+      "devices": [
+       "cuda:0",
+       "cuda:1",
+       "cuda:2",
+       "cuda:3",
+       "cuda:4",
+       "cuda:5",
+       "cuda:6",
+       "cuda:7"
+      ]
+     },
+     "max_hours": 20,
+     "gpus": 8,
+     "outcome": "rejected_validation"
+    },
     "sand_and_soil/rod-sand-checks": {
      "kind": "rod_variants",
      "wall_seconds": 1529.6,
@@ -668,7 +689,7 @@
      "parameters": "literature"
     }
    },
-   "superseded": "where a job exists in several versions, the report uses the latest (highest suffix); earlier versions ran with settings corrected later (three-anchor packing law, 0.5 ms, 1000 iterations, narrower bounds). rod-sand-cal3 exhausted its 6 h budget during the sensitivity analysis and was rerun as rod-sand-cal4 with a 16 h budget, its batches spread over four GPUs. rod-sand-cal4 searched in the rotated combination coordinates of the sensitivity analysis, where 16 of 30 search trials decoded outside the bounds (rejected_training); rod-sand-cal5 searches the parameter box itself with up to 8 generations"
+   "superseded": "where a job exists in several versions, the report uses the latest (highest suffix); earlier versions ran with settings corrected later (three-anchor packing law, 0.5 ms, 1000 iterations, narrower bounds). rod-sand-cal3 exhausted its 6 h budget during the sensitivity analysis and was rerun as rod-sand-cal4 with a 16 h budget, its batches spread over four GPUs. rod-sand-cal4 searched in the rotated combination coordinates of the sensitivity analysis, where 16 of 30 search trials decoded outside the bounds (rejected_training); rod-sand-cal5 searched the parameter box itself with up to 8 generations of 6 and was rejected in training with its search not converged; rod-sand-best simulated its best law at every packing as a diagnostic; rod-sand-cal6 (revision 4) repeated the calibration with 12 candidates per generation and up to 15 generations and was rejected in validation"
   }
  },
  "derived_files": {
@@ -733,7 +754,7 @@
   "Li et al. measured the plate friction 0.40 for aluminium on poppy seeds only; the glass literature runs assume the same value.",
   "Revision 3 runs use at most 1000 rheology iterations, except the plate sinkage of experiment E (250; 1000 changes it by less than 1 %); revisions 1 and 2 used 250 (Section 3.1 quantifies the difference)."
  ],
- "revised": "2026-11-28",
+ "revised": "2026-11-29",
  "revisions": [
   {
    "date": "2026-11-26",
@@ -746,6 +767,10 @@
   {
    "date": "2026-11-28",
    "summary": "revision 3: rod intrusion at controlled packing (Ruck et al. 2025), rod pull-out (Douglas et al. 2026), probe penetration in dry loam (Mishra et al. 2018), plate sinkage in moist field sand (Kruger et al. 2023; Kruger 2025); study of numerical uncertainty; restructured text with Appendix A"
+  },
+  {
+   "date": "2026-11-29",
+   "summary": "revision 4: the sand calibration of experiment B repeated with a larger search (rod-sand-cal6), rejected in validation at the densest packing; data files written as strict JSON"
   }
  ]
 }
