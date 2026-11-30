@@ -64,7 +64,20 @@
     @media(max-width:42rem){.roles,.films,.fleet{grid-template-columns:1fr}.results{gap:.8rem}.results dd{font-size:.88rem}.results div{padding-left:.5rem}.intro{padding-top:2rem}.films{gap:1.5rem}.graphic figcaption a{display:inline-block}}
     @media(max-width:26rem){.results{grid-template-columns:1fr}.results div{display:flex;gap:.9rem;align-items:baseline}.results dt{white-space:nowrap}.results dd{margin:0}}
     .borrow-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.borrow-views img{border-radius:.35rem}.borrow-views figcaption{font-size:.94rem} @media(max-width:42rem){.borrow-views{grid-template-columns:1fr}}
-  .strokes {margin:1rem 0 2.5rem}.strokes summary {cursor:pointer;font-weight:650}.strokes div {overflow-x:auto}.strokes table {margin:1rem 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.strokes th,.strokes td {text-align:right;padding:.45em;border-bottom:1px solid var(--line)}.strokes th:first-child {text-align:left}.strokes p {font-size:.9rem}#finishing .hero {margin:1.25rem 0 1.6rem} #finishing .films {margin-bottom:1.8rem}</style>
+  .strokes {margin:1rem 0 2.5rem}.strokes summary {cursor:pointer;font-weight:650}.strokes div {overflow-x:auto}.strokes table {margin:1rem 0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.strokes th,.strokes td {text-align:right;padding:.45em;border-bottom:1px solid var(--line)}.strokes th:first-child {text-align:left}.strokes p {font-size:.9rem}#finishing .hero {margin:1.25rem 0 1.6rem} #finishing .films {margin-bottom:1.8rem}
+    .study{border-bottom:1px solid var(--line);scroll-margin-top:.8rem}
+    .study>summary{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:1.45rem 0;list-style:none;cursor:pointer;color:var(--ink)}
+    .study>summary::-webkit-details-marker{display:none}
+    .study>summary:after{content:"+";font:1.65rem/1 system-ui;color:var(--deep);border:1px solid var(--line);border-radius:100%;width:2.15rem;height:2.15rem;display:grid;place-items:center;flex:none}
+    .study[open]>summary:after{content:"−"}
+    .study>summary:hover .study-title{text-decoration:underline;text-underline-offset:.2em}
+    summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .study-title{display:block;font:clamp(1.5rem,3vw,2rem)/1.2 Georgia,serif}
+    .study-caption{display:block;font-size:.94rem;color:var(--muted);margin-top:.35rem}
+    .study-body{padding:.4rem 0 1.6rem}.study-body>section:last-child{border:0}
+    #studies{padding-bottom:1.1rem}.study-body>h3{margin:1.65rem 0 .65rem}.study-body>figure{margin:1rem 0 2rem}.study-body p{max-width:52rem}
+    #architecture h3{margin-top:2rem}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to report</a>
@@ -85,24 +98,27 @@
       <figcaption><span>2:30 · Soil contact at 1× · Selected travel at 3×</span><span><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4" download="ammi-quarry-150s-1080p.mp4">Download 1080p</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-720p.mp4" download="ammi-quarry-150s-720p.mp4">720p</a> · <a href="#single-sweep" id="open-full-film">Full 8:28 recording</a></span></figcaption>
     </figure>
     <p class="chapters"><strong>Jump to an action</strong> &nbsp; <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=0">0:00 First scoop</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=24">0:24 Pipe and second scoop</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=49.9">0:49 Truck tip</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=59.9">0:59 Two loader trips</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=91.9">1:31 Skid-steer cleanup</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=112.4">1:52 Measured fill</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=123.4">2:03 Grading sweep</a></p>
-    <nav aria-label="In this report"><a href="#architecture">Planner and skills</a><a href="#behaviors">The worksite in action</a><a href="#borrow">The excavated hole</a><a href="#survey">Ground survey</a><a href="#finishing">Surface finishing</a><a href="#machines">Machines</a></nav>
+
+    <nav aria-label="In this report"><a href="#architecture">How AMMI works</a><a href="#demo">Quarry demonstration</a><a href="#learning">RL and controllers</a><a href="#soil-model">Analytical soil</a><a href="#machines">Machines</a><a href="#research">Research context</a></nav>
+
     <section id="architecture">
-      <h2>How the fleet decides what to do</h2>
-      <p>A mission defines where soil should come from, where it should go, and which machines share a work area. The planner chooses a ready job, such as sending the truck to the pit. The truck controller steers and brakes the loaded vehicle, then reports its arrival. A separate tipping skill raises the bed and measures how much soil reached the pit. The planner uses those measurements to choose the next job.</p>
-      <figure class="graphic"><a href="figures/skill-loop.webp"><img src="figures/skill-loop.webp" alt="A terrain goal and survey guide the planner. It selects a machine and skill. The controller moves the machine, then reports the load, clearance or terrain back to the planner." loading="lazy"></a><figcaption>A delivery changes the site twice. The truck becomes empty, and the ground in the receiving pit gains material. Both matter for the next decision.</figcaption></figure>
-      <h3>What can the planner ask?</h3>
+      <h2>From a site plan to a bucket of soil</h2>
+      <p>A mission names the machines, the work areas, the target terrain and the jobs that depend on each other. “Load the truck” requires an excavator holding material and a truck in position. “Grade the receiver” needs material at the destination and a survey showing where the surface stands above or below design height.</p>
+      <figure class="graphic"><a href="figures/skill-loop.webp"><img src="figures/skill-loop.webp" alt="Terrain goal, planner, machine skill and controller form a loop through measurements of the changed worksite." loading="lazy"></a><figcaption>The site has one shared state. A load changes both the machine carrying it and the terrain it came from. The next decision can use both measurements.</figcaption></figure>
       <dl class="fleet">
-        <div><dt>Inspect the site</dt><dd>Check machine positions, payloads and progress. A ground survey shows where the pit surface lies above or below the target.</dd></div>
-        <div><dt>Find a ready skill</dt><dd>See which jobs the fleet can start. The skid steer can wait for the truck to leave their shared approach.</dd></div>
-        <div><dt>Run a skill</dt><dd>Give one machine a job and a time budget. Its controller reports what happened, including an obstruction or a load that missed the receiver.</dd></div>
-        <div><dt>Stop</dt><dd>End dispatch between jobs and record the reason. A machine can also interrupt its own movement when it encounters an obstacle.</dd></div>
+        <div><dt>Observe the site</dt><dd>The supervisor reports vehicle state, loads and completed work. A survey compares measured ground with target elevation. A language planner can read these values through a structured tool.</dd></div>
+        <div><dt>Select an available operation</dt><dd>The planner asks which jobs are ready, then names the job, machine and observed site revision. The dispatcher checks the request against that revision, the machine’s capabilities and the mission dependencies.</dd></div>
+        <div><dt>Run the controller</dt><dd>A skill has a control budget and a physical completion condition. It can use a trained policy, a route follower or inverse kinematics with joint feedback. The active controller reads the changing machine state at 30 Hz in the quarry.</dd></div>
+        <div><dt>Measure the result</dt><dd>The skill returns its status and measurements, such as retained mass, truck arrival or terrain error. A timeout or rejected action leaves dependent jobs waiting. The planner can inspect again or stop.</dd></div>
       </dl>
-      <div class="roles">
-        <p><strong>Who drives the machines?</strong> In this film a local supervisor dispatches excavation, hauling and two measured loader trips. The loader weighs its bite as it enters the pile. The supervisor accounts for material the skid steer can push in from the apron. The recorded run is supervised. At stationary checkpoints an operator can inspect the survey and select a finishing action. Every 1/30 second the active controller reads the simulated machine state and sends joint targets. The excavator uses inverse kinematics to turn a bucket path into joint angles. A velocity controller tracks that path, correcting each command from measured joint position. The truck tracks a route, brakes at the receiver and actuates its bed and tailgate. The articulated loader steers at its center joint and adjusts its drive and bucket motion under load. The skid steer controls left and right wheel speeds and holds a scraping angle on each pass. Load measurements and terrain surveys tell the supervisor what each pass accomplished.</p>
-        <p><strong>Language planning.</strong> In a separate three-machine experiment, GPT‑6.2 Sol selected a hauling skill after the excavator reported 192 kg in the truck. The local truck controller delivered 190 kg and cleared the shared bay. This division lets a planner choose the job while the vehicle closes the control loop.</p>
-        <p><strong>Robot learning.</strong> A separate excavator policy learns to cut, curl and lift using proximal policy optimization (PPO). It observes joint motion and nearby terrain. Fast analytical soil supports repeated training, and particle simulation tests whether the bucket retains material under contact.</p>
-      </div>
+      <h3>One live planner decision, followed through the simulator</h3>
+      <p>We gave GPT‑6.2 SOL a short mission with an excavator, a waiting truck and 26,353 MPM material points. Across six model requests it inspected the site, listed ready skills, selected excavation, checked the available skills again, selected truck loading and stopped. The two skills advanced the same physics scene.</p>
+      <dl class="results"><div><dt>686</dt><dd>Control steps to excavate</dd></div><div><dt>750</dt><dd>Control steps to load the truck</dd></div><div><dt>199.8 kg</dt><dd>Measured in the truck bed</dd></div></dl>
+      <p>These measurements come from one headless run. In a separate three-machine run, the planner selected eight operations across an excavator, a truck and a skid steer. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-planner-mission.mp4">Watch the three-machine planner run · 34 s</a></p><p>The quarry film above uses an authored job sequence, local feedback and supervised finishing decisions. Its soil contacts and vehicle motions come from simulation.</p>
     </section>
+
+    <section id="studies"><h2>Inside the worksite</h2><p>Explore the fleet demonstration, the excavation learning task and the experiments that compare fast soil dynamics with particle simulation.</p></section>
+    <details class="study" id="demo"><summary><span><span class="study-title">Quarry demonstration</span><span class="study-caption">Two excavator cuts, truck and loader deliveries, spill recovery and a measured final grade.</span></span></summary><div class="study-body">
     <section id="behaviors">
       <h2>The worksite in action</h2>
       <p>Follow the soil from the borrow bed to the truck, then into the receiving pit. The wheel loader adds stock, the skid steer gathers material from the apron, and the excavator works the fill toward road level.</p>
@@ -171,6 +187,50 @@
       </details>
     </section>
 
+    </div></details>
+<details class="study" id="learning">
+  <summary><span><span class="study-title">RL and controller environments</span><span class="study-caption">What the policies observe, which movements they learn and how well they transfer.</span></span></summary>
+  <div class="study-body">
+    <h3>What the policy controls</h3>
+    <p>Each trench starts with a surveyed bed and a requested final shape. During a dig, a policy trained with proximal policy optimization (PPO) commands boom, stick and bucket velocities. It observes joint motion, bucket pose and opening direction, retained load, and five local maps describing current height, material volume per unit area, target height, requested cut and protected ground. This gives it a way to choose a different stroke after a previous scoop has changed the terrain.</p>
+    <p>A pickup earns credit when the bucket holds enough material from the requested area and lifts it securely. A feedback controller then carries the load to the truck, opens the bucket, and returns for the next dig. A delivery counts after the tracked material reaches the receiver. Completing the trench also requires meeting the shape, protected-ground, spill and conservation criteria.</p>
+    <figure class="hero">
+      <video controls playsinline preload="none" width="1600" height="900" poster="figures/ammi-learned-trench-poster.webp" aria-label="Three learned excavation strokes in a full MPM bed with a projected trench goal and truck deliveries"><source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-learned-trench.mp4" type="video/mp4"><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-learned-trench.mp4">Watch the learned trench experiment</a></video>
+      <figcaption><span>One MPM run. The goal outline follows the initial bed. Three pickups and deliveries span 148 simulation seconds, edited to 62 seconds.</span><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-learned-trench.mp4">Open the trench film</a></figcaption>
+    </figure>
+    <h3>What the evaluations show</h3>
+    <p>The recorded MPM run delivered 0.662 m³ to the truck in three cycles. At the recording boundary, 1.737 m³ of the requested cut remained. In a separate analytical-soil evaluation, a frozen policy made 138 secure pickups and completed 117 delivery-and-return cycles across 32 five-minute cases. Three cases met the shape tolerance. One met all endpoint criteria, but its controller also recorded a failure whose timing was unavailable. This leaves zero verified clean full-trench completions in that evaluation.</p>
+    <p>Other machines have focused policy tests. A fine-tuned truck policy reached its reversing target in 176 of 192 randomized trials, with 13 collisions and three timeouts. On a separate skid-steer staging task, PPO reached the pose in 44 of 96 held-out cases, compared with 81 of 96 for calibrated geometric feedback. Staging measures positioning. Scraping requires its own material and clearance checks.</p>
+    <h3>Where simulation time goes</h3>
+    <p>The training workflow first varies soil and goals in the fast analytical environment. Full-MPM environments then support particle-based fine-tuning and evaluation with the same excavator action convention. In a headless analytical benchmark, 4,096 worlds on one RTX PRO 6000 Blackwell delivered <strong>3,673 policy transitions per second</strong>, including PPO updates. Repeating each action across 15 native controls gives <strong>55,102 simulated world-controls per second</strong> in aggregate. These are the two warm iterations of a three-iteration, short-episode benchmark.</p>
+    <p>An experimental world model learns how the excavator joints respond to commands, payload and the force on the bucket. It advances the analytical material explicitly, so short imagined rollouts can propose changes to a skill. Candidate changes require a separate check in the native simulator. The excavation film above uses the native policy and feedback controller.</p>
+  </div>
+</details>
+
+<details class="study" id="soil-model">
+  <summary><span><span class="study-title">Analytical height-field soil</span><span class="study-caption">Synchronized excavation, surface change and bucket forces against full MPM.</span></span></summary>
+  <div class="study-body">
+    <h3>What changes when the cutting edge passes</h3>
+    <p>The fast model stores a surface elevation and material volume in each horizontal cell. The excavator still moves in three dimensions. At each step its swept cutting edge intersects soil columns. The bucket opening and its motion determine how much of the displaced material enters the cavity. Capacity limits the load, excess soil moves ahead of the cut, and steep banks relax toward their angle of repose. Released material travels to the ground or receiver, with its origin retained for the excavation task.</p>
+    <p>A cutting-force model uses depth, rake, unit weight, friction and cohesion to estimate the soil reaction. That reaction and the carried load produce a force and moment on the bucket, which feed back into the simulated arm. The calculation belongs to the tradition of the fundamental earthmoving equation. A single height per cell captures successive surface cuts and excludes undercuts and overhangs. MPM instead evolves material points in three dimensions and resolves contact against the bucket surface. <a href="https://www.sciencedirect.com/science/article/pii/0022489877900015">McKyes &amp; Ali, narrow-blade soil cutting</a>.</p>
+    <h3>The same recorded bucket motion in both materials</h3>
+    <p>We replayed 553 poses from the first learned MPM pickup on an analytical bed initialized from the same surface. Fixing the tool path isolates the material response. At 18.4 seconds the height model retained <strong>199 L</strong> and MPM retained <strong>298 L</strong>. The deepest surface lowering was 21.5 cm in the height model and 48.8 cm in MPM. The RMS difference in surface change was 7.4 cm across 2,728 surveyed 10 cm cells. Matching the initial surface leaves a difference in the two models’ initial material volume estimates.</p>
+    <figure class="graphic"><a href="figures/ammi-terrain-change.png"><img src="figures/ammi-terrain-change.png" loading="lazy" width="1600" height="752" alt="Paired top views of the first pickup. The MPM surface has a deeper central cut and more material raised to either side."></a><figcaption>Surface change relative to the initial bed. Brown shows lowering and green shows deposition. Both maps use the same axes, color scale and survey grid.</figcaption></figure>
+    <figure class="hero">
+      <video controls playsinline preload="none" width="1600" height="920" poster="figures/ammi-matched-path-poster.webp" aria-label="Synchronized analytical and MPM surfaces along the measured excavator stroke"><source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-matched-path.mp4" type="video/mp4"><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-matched-path.mp4">Watch the same-path comparison</a></video>
+      <figcaption><span>One learned stroke with synchronized tool geometry. The imposed replay keeps the arm on the measured path even when the computed reaction differs.</span><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-matched-path.mp4">Open the overlay</a></figcaption>
+    </figure>
+    <h3>How much force does the arm feel?</h3>
+    <p>A separate prescribed slower stroke used 196,560 MPM points and a common 10 cm grid. We reran the analytical model on the 2,100 recorded tool-motion intervals and compared its reaction with the archived MPM bucket contact impulse divided by the step duration. During the five-second cut, 600 paired samples at 120 Hz gave peak force magnitudes of <strong>4.83 kN</strong> in the analytical model and <strong>24.40 kN</strong> in MPM. The three-component force error was 13.55 kN RMS. This interval ends before the first material point left the bounded test floor.</p>
+    <figure class="graphic"><a href="figures/ammi-bucket-force.png"><img src="figures/ammi-bucket-force.png" loading="lazy" width="1504" height="896" alt="Horizontal and vertical bucket reactions over the stroke. MPM has a substantially larger horizontal force during the shaded five-second cutting interval."></a><figcaption>Net material force on the bucket, including the modeled carried load and excluding machine weight. The curves show signed components. The peaks in the text use the length of the full force vector.</figcaption></figure>
+    <figure class="hero">
+      <video controls playsinline preload="none" width="1496" height="968" poster="figures/ammi-slow-dig-poster.webp" aria-label="Synchronized comparison of the analytical model and MPM during the slower prescribed digging stroke"><source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-slow-dig.mp4" type="video/mp4"><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-slow-dig.mp4">Watch the slower stroke</a></video>
+      <figcaption><span>The slower prescribed stroke used for the force comparison.</span><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-slow-dig.mp4">Open the side-by-side film</a></figcaption>
+    </figure>
+    <p>In the learned-stroke replay, part of the steel extended roughly 50 cm below the estimated surface while the cutting edge was clear. The height model registered zero upward soil reaction at that instant. It provides a fast training environment, while a transferred policy still needs checks of force, capture and final grade in MPM. Establishing physical accuracy for either excavator model requires measured machine loads and terrain profiles. <a href="../2026-11-26-mpm-soil/">Companion MPM soil experiments</a>.</p>
+  </div>
+</details>
+
     <section id="machines">
       <h2>The machines</h2>
       <dl class="fleet">
@@ -181,15 +241,36 @@
         <div><dt>Grab crane · separate port scene</dt><dd>Closes a clamshell grab in a ship’s hold, hoists and swings the load, then opens it above a shore hopper.</dd></div>
       </dl>
     </section>
+
+    <section id="research">
+      <h2>Where this design comes from</h2>
+      <p><strong>Ground a language instruction in an executable skill.</strong> SayCan paired the language relevance of each skill with a learned estimate of whether the robot could perform it. AMMI uses explicit readiness checks and measured outcomes for its engineering tasks. <a href="https://say-can.github.io/">SayCan · Ahn et al.</a></p>
+      <p><strong>Give different decisions different clocks.</strong> Flexion’s Reflect v1.0 connects a vision-language mission controller to robot skills through structured tools. Its building demonstration illustrates why the high-level system can reason about a task while lower-level controllers handle motion continuously. AMMI’s live test used structured site observations and SOL. <a href="https://flexion.ai/news/flexion-reflect-v1.0">Reflect v1.0 · Flexion</a></p>
+      <p><strong>Check the effect before assigning the next robot.</strong> EmboTeam uses expected states and local verification to coordinate heterogeneous robots. CoMuRoS studies central goal assignment and local, event-driven replanning. A quarry offers a concrete test for these ideas. Tipping the bed and delivering the requested mass are two separately observable events. <a href="https://arxiv.org/abs/2601.11063">EmboTeam · November 2026 revision</a> · <a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1843313/full">CoMuRoS · Frontiers in Robotics and AI</a></p>
+    </section>
     <section id="field-references"><h2>Operating references</h2><p>The utility sequence uses a known service location to plan clearance. The loader enters the stockpile squarely and carries its load to a stationary tipping position. The grading controller works to a surveyed design elevation. These are simulated operating decisions. Field work requires site-specific procedures and utility verification.</p><p><a href="https://www.hse.gov.uk/pubns/books/hsg47.htm">HSE guidance on underground services</a> · <a href="https://www.hse.gov.uk/quarries/hardtarget/tipping.htm">HSE guidance on quarry tipping</a> · <a href="https://www.cat.com/en_US/articles/for-owners/wheel-loader-stockpile-operating-tips.html">Caterpillar stockpile operation</a> · <a href="https://www.cat.com/en_US/articles/for-owners/grade-with-assist-efficiency.html">Caterpillar excavator grade assist</a></p></section>
     <p class="publication"><strong>No code is being released.</strong> Updates will follow soon.</p>
   </main>
   <footer><span>Maximilian Krause · November 2026</span><a href="../../">All research reports</a></footer>
 </div>
   <script>
-    function openFullFilm() { document.querySelector('#single-sweep').open = true }
-    if (location.hash === '#single-sweep') openFullFilm()
-    document.querySelector('#open-full-film').addEventListener('click', openFullFilm)
+    function revealSection(hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (!target) return
+      let enclosing = target.closest('details')
+      let opened = false
+      while (enclosing) {
+        if (!enclosing.open) { enclosing.open = true; opened = true }
+        enclosing = enclosing.parentElement?.closest('details')
+      }
+      if (opened) requestAnimationFrame(() => target.scrollIntoView({block: 'start'}))
+    }
+    document.addEventListener('click', event => {
+      const anchor = event.target.closest('a[href^="#"]')
+      if (anchor && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) revealSection(anchor.hash)
+    })
+    window.addEventListener('hashchange', () => revealSection(location.hash))
+    revealSection(location.hash)
     document.querySelector('.chapters').addEventListener('click', event => {
       const link = event.target.closest('a')
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
