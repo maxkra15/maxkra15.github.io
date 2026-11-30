@@ -754,7 +754,7 @@
   "Li et al. measured the plate friction 0.40 for aluminium on poppy seeds only; the glass literature runs assume the same value.",
   "Revision 3 runs use at most 1000 rheology iterations, except the plate sinkage of experiment E (250; 1000 changes it by less than 1 %); revisions 1 and 2 used 250 (Section 3.1 quantifies the difference)."
  ],
- "revised": "2026-11-29",
+ "revised": "2026-11-30",
  "revisions": [
   {
    "date": "2026-11-26",
@@ -771,6 +771,24 @@
   {
    "date": "2026-11-29",
    "summary": "revision 4: the sand calibration of experiment B repeated with a larger search (rod-sand-cal6), rejected in validation at the densest packing; data files written as strict JSON"
+  },
+  {
+   "date": "2026-11-30",
+   "summary": "revision 5: videos of all seven replicas (media/)"
   }
- ]
+ ],
+ "videos": {
+  "location": "media/<name>.mp4 (H.264, 10 frames per second, last frame held 1.5 s) and media/<name>.jpg (poster)",
+  "rendering": "matplotlib frames of a cross-section through the tool axis (particles next to the symmetry plane, mirrored, coloured by displacement since the tool started) and the force curve; simulated curves are running means over one voxel of travel. Rendered on one NVIDIA RTX PRO 6000 Blackwell GPU with Warp 1.20.0.dev20261117 and the numerical settings of each case.",
+  "scripts": "scripts/videos/make_videos.py (cases and parameters), scripts/videos/encode.py (ffmpeg)",
+  "items": {
+   "plate-intrusion": "experiment A, loosely packed poppy seeds, literature parameters, beta 30 deg, gamma 45 deg",
+   "rod-intrusion": "experiment B, sand at phi 0.55 and 0.615, released packing law of rod-sand-cal6 (mu 0.479, 0.590, 0.710)",
+   "rod-pullout": "experiment C, 10 cm rod from the surface and 5 cm rod with its top 10 cm deep, literature frictions",
+   "probe-penetration": "experiment D, 11 mm flat and conical probes, generic soil (35 deg, 2 kPa)",
+   "plate-sinkage": "experiment E, method 4, laboratory parameters and the grid point friction 0.55 with 10 kPa",
+   "clay-plate": "experiment F, test 1, laboratory strength at 0.5 ms",
+   "franka-rake": "experiment G, converted from the animation of revision 1 (rendering needs an X server)"
+  }
+ }
 }
