@@ -4,7 +4,7 @@
   {
    "id": "setups",
    "number": 1,
-   "caption": "Experiments carried over from revisions 1 and 2. (a) Li et al. (2013) moved a thin aluminium plate at attack angle \u03b2 along a straight path at intrusion angle \u03b3 through a 24 \u00d7 22 \u00d7 15 cm bed of five granular media and reported the stress per unit depth \u03b1(\u03b2, \u03b3). (b) Zwanenburg et al. (2024) pushed rigid strip plates into soft kaolin clay at 100 g; the simulation models the half domain next to the plate\u2019s symmetry plane as a plane-strain slab. (c) A Franka FR3 drags a rake blade through a soil bin along a hold\u2013plunge\u2013drag\u2013lift stroke; only the drag is scored. Schematic, not to scale.",
+   "caption": "Granular, clay and robot experiments (A, F, G). (a) Li et al. (2013) moved a thin aluminium plate at attack angle \u03b2 along a straight path at intrusion angle \u03b3 through a 24 \u00d7 22 \u00d7 15 cm bed of five granular media and reported the stress per unit depth \u03b1(\u03b2, \u03b3). (b) Zwanenburg et al. (2024) pushed rigid strip plates into soft kaolin clay at 100 g; the simulation models the half domain next to the plate\u2019s symmetry plane as a plane-strain slab. (c) A Franka FR3 drags a rake blade through a soil bin along a hold\u2013plunge\u2013drag\u2013lift stroke; only the drag is scored. Schematic, not to scale.",
    "svg": "setups.svg",
    "pdf": "setups.pdf",
    "png": "setups.png"
@@ -76,7 +76,7 @@
   {
    "id": "setups-sand",
    "number": 2,
-   "caption": "Experiments added in revision 3. (a) Ruck et al. (2025) pushed a 12.7 mm rod into air-fluidized beds of sand, glass beads or LHS-1 simulant prepared at packing fractions \u03c6 from 0.49 to 0.625 and report the slope K of force against depth. (b) Douglas et al. (2026) pulled vertical rods of length L, buried with their top at depth d in medium sand, and report the peak force. (c) Mishra et al. (2018) pushed probes with five tip shapes into oven-dried sandy loam. (d) Kruger et al. (2023) pushed a 150 mm plate into moist Cullinan sand prepared in five ways. Schematic, not to scale.",
+   "caption": "Sand and soil experiments (B\u2013E). (a) Ruck et al. (2025) pushed a 12.7 mm rod into air-fluidized beds of sand, glass beads or LHS-1 simulant prepared at packing fractions \u03c6 from 0.49 to 0.625 and report the slope K of force against depth. (b) Douglas et al. (2026) pulled vertical rods of length L, buried with their top at depth d in medium sand, and report the peak force. (c) Mishra et al. (2018) pushed probes with five tip shapes into oven-dried sandy loam. (d) Kruger et al. (2023) pushed a 150 mm plate into moist Cullinan sand prepared in five ways. Schematic, not to scale.",
    "svg": "setups-sand.svg",
    "pdf": "setups-sand.pdf",
    "png": "setups-sand.png"
