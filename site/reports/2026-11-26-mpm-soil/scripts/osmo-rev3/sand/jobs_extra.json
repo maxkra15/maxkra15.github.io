@@ -298,5 +298,54 @@
    }
   ],
   "hours": 6
+ },
+ "probe-cal3": {
+  "kind": "probe_calibrate",
+  "gpus": 2,
+  "max_hours": 26,
+  "numeric": {
+   "dt": 0.00025,
+   "max_iterations": 1000,
+   "devices": [
+    "cuda:0",
+    "cuda:1"
+   ]
+  },
+  "hours": 30
+ },
+ "plate-cal3": {
+  "kind": "plate_calibrate",
+  "gpus": 2,
+  "max_hours": 26,
+  "numeric": {
+   "dt": 0.00025,
+   "max_iterations": 1000,
+   "devices": [
+    "cuda:0",
+    "cuda:1"
+   ]
+  },
+  "hours": 30
+ },
+ "plate-compaction": {
+  "kind": "plate_calibrate",
+  "material": "compaction",
+  "gpus": 8,
+  "max_hours": 36,
+  "numeric": {
+   "dt": 0.00025,
+   "max_iterations": 1000,
+   "devices": [
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3",
+    "cuda:4",
+    "cuda:5",
+    "cuda:6",
+    "cuda:7"
+   ]
+  },
+  "hours": 40
  }
 }

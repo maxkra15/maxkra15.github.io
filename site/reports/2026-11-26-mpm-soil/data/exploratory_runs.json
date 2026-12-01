@@ -1,6 +1,6 @@
 {
  "schema": "mpm-soil/exploratory-runs/1",
- "description": "Exploratory runs made with standalone scripts before the revision 3 cases were written, at 1 ms and at most 250 rheology iterations. They support three statements of the report: the plate half-width check of Table 3, and the dilatancy and compaction-hardening trials of the discussion. Curves are omitted.",
+ "description": "Exploratory runs made with standalone scripts or single sweeps outside the calibration lifecycle. They support five statements of the report: the plate half-width check of Table 3, the dilatancy and compaction-hardening trials of the discussion (1 ms, at most 250 rheology iterations, before the revision 3 cases were written), the choice of the compaction-hardening box (group plate_compaction_box) and the friction-only loam runs of Section 3.4 (group probe_friction_only). Curves are omitted.",
  "groups": {
   "plate_half_width": {
    "description": "plate sinkage replica (experiment E), pressure at the given sinkage, density as wet bulk density [kg/m3], cohesion [Pa]",
@@ -489,6 +489,341 @@
        "force_at_8cm_N": 11.238218307495167
       }
      ]
+    }
+   ]
+  },
+  "plate_compaction_box": {
+   "description": "plate sinkage replica (experiment E) with the compaction-hardening material on the training methods 3 and 5 only, before the calibration: initial plastic volume ratio min(1, reference_density / dry density), cohesion [Pa] and yield_pressure [Pa] scaled by sinh(-hardening ln Jp); pressure at 5, 10, 20, 40, 60 and 80 mm sinkage (window means). Measured window means, the calibration reference: method 3 [76.6, 100.3, 133.7, 218.4, 326.1, 419.0], method 5 [186.1, 340.6, 479.9, 543.6, 601.3, 660.0] kPa.",
+   "numeric": {
+    "voxel_size": 0.01,
+    "particles_per_cell_axis": 2,
+    "dt": 0.0005,
+    "max_iterations": 250,
+    "speed": 0.05,
+    "half_width": 0.6,
+    "bed_depth": 0.5,
+    "seed": 13
+   },
+   "runs": [
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 0,
+      "yield_pressure": 500000,
+      "hardening": 10,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       12.6,
+       15.6,
+       19.6,
+       28.1,
+       37.4,
+       45.4
+      ],
+      "method_5": [
+       13.9,
+       17.2,
+       21.7,
+       31.1,
+       41.4,
+       50.4
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 5000,
+      "yield_pressure": 500000,
+      "hardening": 10,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       78.9,
+       89.0,
+       96.0,
+       111.5,
+       125.0,
+       139.4
+      ],
+      "method_5": [
+       297.0,
+       335.3,
+       358.6,
+       402.4,
+       447.9,
+       493.3
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 0,
+      "yield_pressure": 200000,
+      "hardening": 20,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       12.6,
+       15.6,
+       19.6,
+       28.1,
+       37.4,
+       45.3
+      ],
+      "method_5": [
+       13.9,
+       17.2,
+       21.7,
+       31.1,
+       41.4,
+       50.4
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 0,
+      "yield_pressure": 2000000,
+      "hardening": 5,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       12.6,
+       15.6,
+       19.6,
+       28.1,
+       37.4,
+       45.6
+      ],
+      "method_5": [
+       13.9,
+       17.2,
+       21.7,
+       31.1,
+       41.4,
+       50.5
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 5000,
+      "yield_pressure": 100000,
+      "hardening": 10,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       41.5,
+       46.2,
+       50.8,
+       59.0,
+       65.3,
+       70.3
+      ],
+      "method_5": [
+       176.7,
+       193.0,
+       209.5,
+       238.6,
+       262.1,
+       277.4
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 5000,
+      "yield_pressure": 50000,
+      "hardening": 20,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       58.8,
+       67.0,
+       77.1,
+       92.0,
+       104.4,
+       113.0
+      ],
+      "method_5": [
+       518.3,
+       582.0,
+       661.7,
+       778.8,
+       876.8,
+       939.4
+      ]
+     }
+    },
+    {
+     "case": {
+      "friction": 0.55,
+      "cohesion": 3000,
+      "yield_pressure": 200000,
+      "hardening": 15,
+      "reference_density": 1330
+     },
+     "pressure_kPa": {
+      "method_3": [
+       68.7,
+       76.3,
+       82.8,
+       94.9,
+       105.0,
+       114.5
+      ],
+      "method_5": [
+       361.9,
+       406.0,
+       431.1,
+       487.2,
+       534.2,
+       569.9
+      ]
+     }
+    }
+   ]
+  },
+  "probe_friction_only": {
+   "description": "probe penetration replica (experiment D), 11 mm flat (cylindrical) and conical probes, the training probes of the calibration, with friction and little or no cohesion [Pa], after the 0.25 ms calibration stopped at the time-step check; force at 20, 40, 60, 80 and 100 mm travel. Measured means: data/probe_penetration.json. Run on the workstation GPU with Warp 1.20.0.dev20261117.",
+   "numeric": {
+    "dt": 0.00025,
+    "max_iterations": 1000,
+    "voxels_per_diameter": 4.0,
+    "speed": 0.1,
+    "probe_friction": 0.4,
+    "bulk_density": 1560.0
+   },
+   "command": "python -m examples.mpm_soil.probe_penetration.run sweep --parameters '{\"friction\": 0.85, \"cohesion\": 500}' --diameters 11 --shapes cylindrical conical --dt 0.00025",
+   "runs": [
+    {
+     "case": {
+      "friction": 0.7,
+      "cohesion": 0.0
+     },
+     "force_N": {
+      "cylindrical": [
+       3.32,
+       7.84,
+       15.83,
+       23.72,
+       30.22
+      ],
+      "conical": [
+       0.95,
+       4.12,
+       8.44,
+       13.73,
+       21.51
+      ]
+     },
+     "ratio_to_measured": {
+      "cylindrical": [
+       0.309,
+       0.254,
+       0.302,
+       0.324,
+       0.318
+      ],
+      "conical": [
+       0.204,
+       0.225,
+       0.228,
+       0.245,
+       0.286
+      ]
+     },
+     "wall_seconds": 359.7
+    },
+    {
+     "case": {
+      "friction": 0.8,
+      "cohesion": 0.0
+     },
+     "force_N": {
+      "cylindrical": [
+       6.64,
+       12.99,
+       25.1,
+       35.31,
+       46.89
+      ],
+      "conical": [
+       1.51,
+       6.9,
+       12.46,
+       19.37,
+       29.77
+      ]
+     },
+     "ratio_to_measured": {
+      "cylindrical": [
+       0.617,
+       0.421,
+       0.48,
+       0.482,
+       0.494
+      ],
+      "conical": [
+       0.325,
+       0.377,
+       0.337,
+       0.346,
+       0.395
+      ]
+     },
+     "wall_seconds": 387.0
+    },
+    {
+     "case": {
+      "friction": 0.85,
+      "cohesion": 500.0
+     },
+     "force_N": {
+      "cylindrical": [
+       18.24,
+       29.88,
+       41.09,
+       61.54,
+       72.65
+      ],
+      "conical": [
+       5.69,
+       17.22,
+       23.21,
+       32.43,
+       48.98
+      ]
+     },
+     "ratio_to_measured": {
+      "cylindrical": [
+       1.695,
+       0.97,
+       0.785,
+       0.84,
+       0.765
+      ],
+      "conical": [
+       1.223,
+       0.941,
+       0.628,
+       0.579,
+       0.651
+      ]
+     },
+     "wall_seconds": 426.1
     }
    ]
   }

@@ -297,40 +297,75 @@ def figure_rod_packing():
     save(figure, "rod-packing", "Rod intrusion against packing.")
 
 
+TEAL = "#0d9488"  # second calibrated model; validated against BLUE and AMBER for colour-vision deficiency
+
+
+def _plate_fit_curves(record):
+    """Curves per method of a plate calibration: released parameters, or the best search candidate.
+
+    Returns ``{method: (pressures, role)}`` with role ``"train"`` or ``"holdout"`` and whether the curves
+    belong to released parameters.
+    """
+    if not record:
+        return {}, False
+    experiments = record.get("experiments") or {}
+    train = (experiments.get("plate_train") or {}).get("calibrated")
+    if _finite(train) and record.get("parameters"):
+        curves = {str(m): (c, "train") for m, c in zip(record["train_methods"], train, strict=True)}
+        holdout = (experiments.get("plate_holdout") or {}).get("calibrated")
+        if _finite(holdout):
+            curves.update({str(m): (c, "holdout") for m, c in zip(record["holdout_methods"], holdout, strict=True)})
+        return curves, True
+    best = record.get("best_search_candidate")
+    if not best:
+        return {}, False
+    return {str(m): (c, "train") for m, c in zip(record["train_methods"], best["train_predicted"], strict=True)}, False
+
+
 def figure_plate_sinkage():
     data = _load("plate_sinkage.json")
     sink = np.asarray(data["measured_curves_sinkage_mm"])
     figure, axes = plt.subplots(1, 3, figsize=(7.4, 2.45), layout="constrained", sharey=True)
     report = np.asarray([5, 10, 20, 40, 60, 80])
-    colors = {"3": "#6b7a8f", "4": "#2f3d52", "5": INK}
+    friction_cohesion, _ = _plate_fit_curves(data.get("calibration"))
+    compaction, released = _plate_fit_curves(data.get("compaction"))
     for ax, m in zip(axes, ("3", "4", "5")):
         for other in ("1", "2"):
             c = data["measured_curves"][other]
             ax.plot(sink, c["pressure_mean_kPa"], color=LINE, lw=1.0, zorder=1)
         c = data["measured_curves"][m]
-        mean, std = np.asarray(c["pressure_mean_kPa"]), np.asarray(c["pressure_std_kPa"])
-        ax.plot(sink, mean, color=INK, lw=1.2, zorder=3)
+        ax.plot(sink, c["pressure_mean_kPa"], color=INK, lw=1.2, zorder=3)
         lab = data.get("lab", {}).get(m)
         if lab:
             ax.plot(report, lab["predicted"], color=BLUE, marker="o", ms=3, lw=0.9, zorder=4)
-        best = data.get("grid", {}).get(m, {}).get("best")
-        if best:
-            ax.plot(report, best[0]["predicted"], color=AMBER, marker="D", ms=2.8, lw=0.9, ls=(0, (3, 1.5)), zorder=5)
-            ax.text(0.03, 0.97, f"best grid point: μ {best[0]['mu']:.2f}, c {best[0]['cohesion_kPa']:.0f} kPa",
-                    transform=ax.transAxes, va="top", fontsize=6.0, color=AMBER)
-        dry = c["dry_density"]
-        ax.set_title(f"method {m}, dry {dry:.0f} kg/m³", fontsize=7.0)
+        if m in friction_cohesion:
+            ax.plot(report, friction_cohesion[m][0], color=AMBER, marker="D", ms=2.8, lw=0.9, ls=(0, (3, 1.5)),
+                    zorder=5)
+        if m in compaction:
+            curve, role = compaction[m]
+            face = TEAL if role == "train" else "white"
+            ax.plot(report, curve, color=TEAL, marker="s", ms=3, mfc=face, mec=TEAL, lw=0.9, ls=(0, (1, 1.2)), zorder=6)
+        ax.set_title(f"method {m}, dry {c['dry_density']:.0f} kg/m³", fontsize=7.0)
         ax.set_xlabel("sinkage [mm]")
         grid(ax)
     axes[0].set_ylabel("plate pressure [kPa]")
     for ax, letter in zip(axes, "abc"):
         label(ax, letter)
-    marker_legend(figure, [
+    entries = [
         ("measured", "_", 8, INK, INK),
         ("methods 1 and 2 (density not measured)", "_", 8, LINE, LINE),
-        ("lab parameters: triaxial friction, no cohesion", "o", 3.5, BLUE, BLUE),
-        ("best point of a friction-cohesion grid, per method (diagnostic)", "D", 3.5, AMBER, AMBER),
-    ], ncol=2)
+        ("laboratory parameters: triaxial friction, no cohesion", "o", 3.5, BLUE, BLUE),
+        ("best friction–cohesion candidate, trained on method 4 (none feasible)", "D", 3.5, AMBER, AMBER),
+    ]
+    if compaction:
+        acceptance = data["compaction"].get("acceptance")
+        name = "compaction model" if released else "best compaction candidate"
+        note = {"accepted": "accepted", "rejected_validation": "rejected in validation",
+                "rejected_training": "rejected in training", "no_feasible_candidate": "none feasible"}.get(acceptance)
+        entries.append((f"{name}{f' ({note})' if note else ''}: training", "s", 3.5, TEAL, TEAL))
+        if any(role == "holdout" for _, role in compaction.values()):
+            entries.append(("held out", "s", 3.5, "white", TEAL))
+    marker_legend(figure, entries, ncol=2)
     save(figure, "plate-sinkage", "Plate sinkage in moist Cullinan sand.")
 
 

@@ -67,7 +67,11 @@ def plate(job, out):
     dataset = load_dataset()
     if job["kind"] == "plate_calibrate":
         case.NUMERIC_SETTINGS.update(job.get("numeric", {}))
-        return _calibrate(case.build_tuning(workspace=out / "workspace"), out)
+        if "devices" in case.NUMERIC_SETTINGS:
+            case.NUMERIC_SETTINGS["devices"] = _visible(case.NUMERIC_SETTINGS["devices"])
+        tuning = case.build_tuning(workspace=out / "workspace", max_seconds=3600.0 * job.get("max_hours", 8.0),
+                                   material=job.get("material", "mohr_coulomb"))
+        return _calibrate(tuning, out)
     values = job.get("parameters", "lab")
     sets = {m: lab_parameters(dataset, m) for m in METHODS} if values == "lab" else {m: dict(values) for m in METHODS}
     if "methods" in job:
@@ -110,6 +114,8 @@ def probe(job, out):
     from examples.mpm_soil.probe_penetration.protocol import diameter_key, generic_parameters
 
     case.NUMERIC_SETTINGS.update(job.get("numeric", {}))
+    if "devices" in case.NUMERIC_SETTINGS:
+        case.NUMERIC_SETTINGS["devices"] = _visible(case.NUMERIC_SETTINGS["devices"])
     if job["kind"] == "probe_calibrate":
         holdout = tuple(diameter_key(d) for d in job.get("holdout_diameters", [11.0, 9.0, 7.0]))
         tuning = case.build_tuning(workspace=out / "workspace", max_seconds=3600.0 * job.get("max_hours", 12.0),

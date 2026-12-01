@@ -13,7 +13,13 @@ from pathlib import Path
 
 import numpy as np
 
-from examples.mpm_soil.plate_sinkage.protocol import METHODS, lab_parameters, reference as plate_reference
+from examples.mpm_soil.plate_sinkage.protocol import (
+    COMPACTION_TRAIN_METHODS,
+    METHODS,
+    TRAIN_METHODS,
+    lab_parameters,
+    reference as plate_reference,
+)
 from examples.mpm_soil.plate_sinkage.protocol import load_dataset as load_plate
 from examples.mpm_soil.rod_intrusion.protocol import (
     load_dataset as load_rod,
@@ -57,6 +63,76 @@ def _search_counts(run_dir):
     return {"search_trials": total, "invalid_search_trials": invalid}
 
 
+def _batches(run_dir, purpose):
+    batches = [json.loads(p.read_text()) for p in sorted(run_dir.glob("workspace/*/batches/*.json"))]
+    return [b for b in batches if b["purpose"] == purpose]
+
+
+def _trace(batch, trial):
+    """All observed values of one trial in a batch, flattened in experiment order."""
+    return np.concatenate([np.ravel(e["trace"]["values"]) for e in batch["episode_records"] if e["trial_id"] == trial])
+
+
+def _qualification(run_dir):
+    """Time-step check of a calibration run at each probe point, from the archived qualification batches.
+
+    The lifecycle compares normalized residual features (value - measured) / (s sqrt(n)) with the tolerance
+    1 / sqrt(n), so the largest feature change divided by the tolerance is the largest change of a training
+    value in observation scales s, and the check passes at or below one scale.
+    """
+    record = json.loads((run_dir / "calibration_summary.json").read_text())
+    batches = _batches(run_dir, "qualification")
+    if len(batches) < 2:
+        return None
+    coarse, refined = batches[0], batches[1]
+    tolerance = record["numerical"]["tolerance"]
+    names = [d["name"] for d in record["parameter_definitions"]]
+    probes = []
+    for i, trial in enumerate(coarse["trial_ids"]):
+        a, b = _trace(coarse, trial), _trace(refined, trial)
+        change = np.abs(np.asarray(coarse["features"][i]) - np.asarray(refined["features"][i])).max() / tolerance
+        probes.append({
+            "parameters": dict(zip(names, coarse["parameter_values"][i], strict=True)),
+            "values": a.round(2).tolist(),
+            "values_refined": b.round(2).tolist(),
+            "max_change": float(np.abs(b - a).max()),
+            "max_relative_change_pct": float(100.0 * np.max(np.abs(b[a != 0] / a[a != 0] - 1.0))),
+            "max_change_scales": float(change),
+        })
+    return {"dt_s": record["numeric_settings"]["dt"],
+            "refined_dt_s": record["refinements"][0]["numeric_settings"]["dt"],
+            "max_iterations": record["numeric_settings"]["max_iterations"],
+            "passed": record["numerical"]["passed"], "limit_scales": 1.0, "probes": probes}
+
+
+def _best_search_candidate(run_dir):
+    """Valid search candidate with the lowest training objective, also when none was feasible."""
+    record = json.loads((run_dir / "calibration_summary.json").read_text())
+    names = [d["name"] for d in record["parameter_definitions"]]
+    best = None
+    for batch in _batches(run_dir, "train"):
+        for i, trial in enumerate(batch["trial_ids"]):
+            if batch["valid_mask"][i] and (best is None or batch["objectives"][i] < best["objective"]):
+                best = {"trial": trial, "parameters": dict(zip(names, batch["parameter_values"][i], strict=True)),
+                        "objective": batch["objectives"][i], "normalized_rmse": batch["metrics"][i][0],
+                        "max_error_scales": batch["metrics"][i][1],
+                        "train_predicted": [np.round(e["trace"]["values"], 1).tolist()
+                                            for e in batch["episode_records"] if e["trial_id"] == trial][0]}
+    return best
+
+
+def _run_record(run_dir, roles):
+    """Calibration record with its time-step check, search counts and best search candidate."""
+    out = _calibration_record(run_dir / "calibration_summary.json", roles)
+    out["run"] = run_dir.name
+    out["numeric_settings"] = {k: v for k, v in json.loads((run_dir / "calibration_summary.json").read_text())[
+        "numeric_settings"].items() if k not in ("device", "devices")}
+    out["qualification"] = _qualification(run_dir)
+    out.update(_search_counts(run_dir))
+    out["best_search_candidate"] = _best_search_candidate(run_dir)
+    return out
+
+
 def pullout_summary():
     out = {}
     sweep = RESULTS / "pullout-lit" / "sweep_base.json"
@@ -70,10 +146,17 @@ def pullout_summary():
     grid = RESULTS / "pullout-cal" / "calibration_summary.json"
     if grid.is_file():
         out["calibration_grid"] = _calibration_record(grid, ("pullout",))
+        out["calibration_grid"]["qualification"] = _qualification(grid.parent)
     calib = _first(RESULTS / "pullout-cal3" / "calibration_summary.json", RESULTS / "pullout-cal2" / "calibration_summary.json")
     if calib.is_file():
         out["calibration"] = _calibration_record(calib, ("pullout",))
         out["calibration"].update(_search_counts(calib.parent))
+        out["calibration"]["qualification"] = _qualification(calib.parent)
+    # The sand-friction calibration at 1 ms, stopped by the time-step check before the 0.5 ms run.
+    first = RESULTS / "pullout-cal2"
+    if calib.parent != first and (first / "calibration_summary.json").is_file():
+        out["calibration_1ms"] = {"acceptance": json.loads((first / "calibration_summary.json").read_text())["acceptance"],
+                                  "qualification": _qualification(first)}
     corner = RESULTS / "pullout-corner" / "sweep_base.json"
     if corner.is_file():
         r = json.loads(corner.read_text())
@@ -93,9 +176,12 @@ def probe_summary():
                                                            "measured_N", "predicted_N", "scale_N", "rmse_N",
                                                            "normalized_rmse")}
                                      for k, v in r["probes"].items()}}
-    calib = _first(RESULTS / "probe-cal2" / "calibration_summary.json", RESULTS / "probe-cal" / "calibration_summary.json")
-    if calib.is_file():
-        out["calibration"] = _calibration_record(calib, ("probe",))
+    # Every calibration attempt, oldest first; the last one is the reported calibration.
+    runs = [RESULTS / name for name in ("probe-cal", "probe-cal2", "probe-cal3")
+            if (RESULTS / name / "calibration_summary.json").is_file()]
+    if runs:
+        out["calibration_runs"] = [_run_record(run, ("probe",)) for run in runs]
+        out["calibration"] = out["calibration_runs"][-1]
     return out
 
 
@@ -150,6 +236,7 @@ def rod_summary():
                         "tolerance": numerical.get("tolerance"),
                         "difference_max": [p.get("feature_difference_max") for p in numerical.get("probes", [])],
                     },
+                    "qualification": _qualification(path.parent),
                     "budget_usage": record.get("budget_usage"),
                     "elapsed_s": record.get("elapsed_s"),
                     "best_candidate": record.get("best_candidate"),
@@ -231,19 +318,19 @@ def plate_summary():
                 "predicted": np.round(record["predicted"][m], 1).tolist()}
             for m in record["predicted"]
         }
-    calib = _first(RESULTS / "plate-cal2" / "calibration_summary.json", RESULTS / "plate-cal" / "calibration_summary.json")
-    if calib.is_file():
-        record = json.loads(calib.read_text())
-        exp = record["experiments"]
-        summary["calibration"] = {
-            "acceptance": record["acceptance"],
-            "parameters": record["parameters"],
-            "validation": record.get("validation"),
-            "train_measured": np.round(exp["plate_train"]["reference"], 1).tolist(),
-            "train_calibrated": np.round(exp["plate_train"].get("calibrated", []), 1).tolist(),
-            "holdout_measured": np.round(exp["plate_holdout"]["reference"], 1).tolist(),
-            "holdout_calibrated": np.round(exp["plate_holdout"].get("calibrated", []), 1).tolist(),
-        }
+    # Every friction-cohesion calibration attempt, oldest first; the last one is the reported calibration.
+    runs = [RESULTS / name for name in ("plate-cal", "plate-cal2", "plate-cal3")
+            if (RESULTS / name / "calibration_summary.json").is_file()]
+    if runs:
+        summary["calibration_runs"] = [_run_record(run, ("plate",)) for run in runs]
+        summary["calibration"] = summary["calibration_runs"][-1]
+        summary["calibration"]["train_methods"] = list(TRAIN_METHODS)
+        summary["calibration"]["holdout_methods"] = [m for m in METHODS if m not in TRAIN_METHODS]
+    compaction = RESULTS / "plate-compaction"
+    if (compaction / "calibration_summary.json").is_file():
+        summary["compaction"] = _run_record(compaction, ("plate",))
+        summary["compaction"]["train_methods"] = list(COMPACTION_TRAIN_METHODS)
+        summary["compaction"]["holdout_methods"] = [m for m in METHODS if m not in COMPACTION_TRAIN_METHODS]
     checks = RESULTS / "plate-checks" / "variants.json"
     if checks.is_file():
         record = json.loads(checks.read_text())

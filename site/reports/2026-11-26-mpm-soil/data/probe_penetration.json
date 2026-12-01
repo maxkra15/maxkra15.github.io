@@ -393,6 +393,947 @@
    }
   }
  },
+ "calibration_runs": [
+  {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.573576436351046,
+    "cohesion": 2000.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "fec483a2bc61a6f0c3d2",
+      "feature_difference_max": 24.080942499606458,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.31622776601683794
+   },
+   "experiments": {
+    "probe_train_11mm": {
+     "role": "train",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       10.7623,
+       30.815140000000003,
+       52.34516,
+       73.24063999999998,
+       94.9686
+      ],
+      [
+       4.65098,
+       18.29232,
+       36.96548,
+       55.999379999999995,
+       75.26663333333335
+      ]
+     ],
+     "scale": 1.3905433945864867,
+     "baseline": [
+      [
+       15.32519817352295,
+       23.90949249267578,
+       34.56337356567383,
+       40.06674575805664,
+       48.012447357177734
+      ],
+      [
+       7.671832084655762,
+       16.666635513305664,
+       25.870288848876953,
+       33.03364181518555,
+       37.24641418457031
+      ]
+     ],
+     "calibrated": null
+    },
+    "probe_holdout_11mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       6.6748400000000006,
+       23.2271,
+       44.439980000000006,
+       65.45914,
+       87.63486666666667
+      ],
+      [
+       6.09628,
+       22.063920000000003,
+       43.02106,
+       64.1941,
+       86.31223333333334
+      ]
+     ],
+     "scale": 0.8624229646006584,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_9mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       9.6548,
+       28.43206,
+       44.83046,
+       62.01125999999999,
+       83.72160000000001
+      ],
+      [
+       5.06786,
+       17.320880000000002,
+       33.116640000000004,
+       49.67832,
+       68.288
+      ],
+      [
+       4.4423,
+       15.676780000000003,
+       31.62444,
+       48.721320000000006,
+       66.84949999999999
+      ],
+      [
+       4.54606,
+       14.974020000000001,
+       28.39762,
+       43.33316,
+       61.21626666666666
+      ]
+     ],
+     "scale": 1.2474488135485549,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_7mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       7.12008,
+       18.9947,
+       31.00958,
+       44.812979999999996,
+       63.66023333333334
+      ],
+      [
+       5.85788,
+       17.47518,
+       28.30372,
+       41.41346,
+       59.532266666666665
+      ],
+      [
+       5.231280000000001,
+       17.28642,
+       27.97242,
+       38.70752,
+       53.87706666666667
+      ],
+      [
+       3.2913799999999993,
+       12.040280000000001,
+       21.55384,
+       32.35326,
+       47.136799999999994
+      ]
+     ],
+     "scale": 0.9199502163038897,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "probe-cal",
+   "numeric_settings": {
+    "voxels_per_diameter": 4.0,
+    "dt": 0.001,
+    "speed": 0.1,
+    "settle_time": 0.2,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "max_worlds": 8,
+    "max_particles": 8000000,
+    "half_x": 0.11,
+    "half_y": 0.08,
+    "bed_depth": 0.2,
+    "gap": 0.005,
+    "max_depth": 0.1,
+    "probe_length": 0.15,
+    "mesh_segments": 64,
+    "flat_collider": "cylinder"
+   },
+   "qualification": {
+    "dt_s": 0.001,
+    "refined_dt_s": 0.0005,
+    "max_iterations": 1000,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.573576436351046,
+       "cohesion": 2000.0
+      },
+      "values": [
+       15.33,
+       23.91,
+       34.56,
+       40.07,
+       48.01,
+       7.67,
+       16.67,
+       25.87,
+       33.03,
+       37.25
+      ],
+      "values_refined": [
+       15.66,
+       24.76,
+       35.09,
+       41.47,
+       49.68,
+       8.12,
+       17.3,
+       26.73,
+       34.52,
+       36.63
+      ],
+      "max_change": 1.6718597412109375,
+      "max_relative_change_pct": 5.8519807045771755,
+      "max_change_scales": 0.7470987722845456
+     },
+     {
+      "parameters": {
+       "friction": 0.5,
+       "cohesion": 10000.0
+      },
+      "values": [
+       50.77,
+       83.72,
+       105.49,
+       120.33,
+       128.6,
+       29.03,
+       57.43,
+       82.92,
+       98.97,
+       112.5
+      ],
+      "values_refined": [
+       55.18,
+       85.59,
+       113.02,
+       128.09,
+       143.85,
+       30.58,
+       63.14,
+       91.54,
+       107.92,
+       117.44
+      ],
+      "max_change": 15.248641967773438,
+      "max_relative_change_pct": 11.857323649103858,
+      "max_change_scales": 3.1919223041538
+     },
+     {
+      "parameters": {
+       "friction": 0.7999999999999999,
+       "cohesion": 30000.0
+      },
+      "values": [
+       228.15,
+       327.3,
+       372.9,
+       424.69,
+       464.38,
+       111.13,
+       242.54,
+       316.04,
+       353.7,
+       384.73
+      ],
+      "values_refined": [
+       324.99,
+       556.6,
+       639.07,
+       668.95,
+       700.22,
+       145.03,
+       323.45,
+       477.94,
+       527.65,
+       563.79
+      ],
+      "max_change": 266.1721496582031,
+      "max_relative_change_pct": 71.3791034623239,
+      "max_change_scales": 76.15062650230479
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null
+  },
+  {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.573576436351046,
+    "cohesion": 2000.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "38918cc14b3f7c8d7315",
+      "feature_difference_max": 7.913323753687408,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.31622776601683794
+   },
+   "experiments": {
+    "probe_train_11mm": {
+     "role": "train",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       10.7623,
+       30.815140000000003,
+       52.34516,
+       73.24063999999998,
+       94.9686
+      ],
+      [
+       4.65098,
+       18.29232,
+       36.96548,
+       55.999379999999995,
+       75.26663333333335
+      ]
+     ],
+     "scale": 1.3905433945864867,
+     "baseline": [
+      [
+       15.658468246459961,
+       24.759788513183594,
+       35.094520568847656,
+       41.474979400634766,
+       49.68430709838867
+      ],
+      [
+       8.1207857131958,
+       17.30203628540039,
+       26.733652114868164,
+       34.521278381347656,
+       36.626834869384766
+      ]
+     ],
+     "calibrated": null
+    },
+    "probe_holdout_11mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       6.6748400000000006,
+       23.2271,
+       44.439980000000006,
+       65.45914,
+       87.63486666666667
+      ],
+      [
+       6.09628,
+       22.063920000000003,
+       43.02106,
+       64.1941,
+       86.31223333333334
+      ]
+     ],
+     "scale": 0.8624229646006584,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_9mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       9.6548,
+       28.43206,
+       44.83046,
+       62.01125999999999,
+       83.72160000000001
+      ],
+      [
+       5.06786,
+       17.320880000000002,
+       33.116640000000004,
+       49.67832,
+       68.288
+      ],
+      [
+       4.4423,
+       15.676780000000003,
+       31.62444,
+       48.721320000000006,
+       66.84949999999999
+      ],
+      [
+       4.54606,
+       14.974020000000001,
+       28.39762,
+       43.33316,
+       61.21626666666666
+      ]
+     ],
+     "scale": 1.2474488135485549,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_7mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       7.12008,
+       18.9947,
+       31.00958,
+       44.812979999999996,
+       63.66023333333334
+      ],
+      [
+       5.85788,
+       17.47518,
+       28.30372,
+       41.41346,
+       59.532266666666665
+      ],
+      [
+       5.231280000000001,
+       17.28642,
+       27.97242,
+       38.70752,
+       53.87706666666667
+      ],
+      [
+       3.2913799999999993,
+       12.040280000000001,
+       21.55384,
+       32.35326,
+       47.136799999999994
+      ]
+     ],
+     "scale": 0.9199502163038897,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "probe-cal2",
+   "numeric_settings": {
+    "voxels_per_diameter": 4.0,
+    "dt": 0.0005,
+    "speed": 0.1,
+    "settle_time": 0.2,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "max_worlds": 8,
+    "max_particles": 8000000,
+    "half_x": 0.11,
+    "half_y": 0.08,
+    "bed_depth": 0.2,
+    "gap": 0.005,
+    "max_depth": 0.1,
+    "probe_length": 0.15,
+    "mesh_segments": 64,
+    "flat_collider": "cylinder"
+   },
+   "qualification": {
+    "dt_s": 0.0005,
+    "refined_dt_s": 0.00025,
+    "max_iterations": 1000,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.573576436351046,
+       "cohesion": 2000.0
+      },
+      "values": [
+       15.66,
+       24.76,
+       35.09,
+       41.47,
+       49.68,
+       8.12,
+       17.3,
+       26.73,
+       34.52,
+       36.63
+      ],
+      "values_refined": [
+       16.23,
+       26.39,
+       35.83,
+       42.03,
+       51.45,
+       8.39,
+       17.81,
+       27.03,
+       34.4,
+       37.11
+      ],
+      "max_change": 1.76177978515625,
+      "max_relative_change_pct": 6.586610236602608,
+      "max_change_scales": 0.5415971613949204
+     },
+     {
+      "parameters": {
+       "friction": 0.5125,
+       "cohesion": 7500.0
+      },
+      "values": [
+       44.64,
+       68.18,
+       87.88,
+       103.88,
+       115.56,
+       23.94,
+       49.12,
+       72.45,
+       85.78,
+       93.83
+      ],
+      "values_refined": [
+       45.03,
+       67.69,
+       90.54,
+       105.88,
+       121.17,
+       25.07,
+       50.45,
+       73.95,
+       87.86,
+       94.38
+      ],
+      "max_change": 5.6048736572265625,
+      "max_relative_change_pct": 4.850082524592336,
+      "max_change_scales": 1.880664691220551
+     },
+     {
+      "parameters": {
+       "friction": 0.7375,
+       "cohesion": 22500.0
+      },
+      "values": [
+       221.36,
+       384.41,
+       444.24,
+       470.03,
+       516.75,
+       106.15,
+       230.23,
+       341.01,
+       378.94,
+       404.16
+      ],
+      "values_refined": [
+       256.16,
+       410.58,
+       452.64,
+       481.13,
+       551.88,
+       114.04,
+       251.81,
+       363.71,
+       395.65,
+       430.8
+      ],
+      "max_change": 35.13092041015625,
+      "max_relative_change_pct": 15.719414653917706,
+      "max_change_scales": 25.024126923965472
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null
+  },
+  {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.573576436351046,
+    "cohesion": 2000.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "9bd28339cfc1d7bc9d41",
+      "feature_difference_max": 4.111611679728341,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.31622776601683794
+   },
+   "experiments": {
+    "probe_train_11mm": {
+     "role": "train",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       10.7623,
+       30.815140000000003,
+       52.34516,
+       73.24063999999998,
+       94.9686
+      ],
+      [
+       4.65098,
+       18.29232,
+       36.96548,
+       55.999379999999995,
+       75.26663333333335
+      ]
+     ],
+     "scale": 1.3905433945864867,
+     "baseline": [
+      [
+       16.23174476623535,
+       26.3906192779541,
+       35.83150863647461,
+       42.02913284301758,
+       51.446075439453125
+      ],
+      [
+       8.391827583312988,
+       17.813095092773438,
+       27.0312442779541,
+       34.39649200439453,
+       37.11423873901367
+      ]
+     ],
+     "calibrated": null
+    },
+    "probe_holdout_11mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       6.6748400000000006,
+       23.2271,
+       44.439980000000006,
+       65.45914,
+       87.63486666666667
+      ],
+      [
+       6.09628,
+       22.063920000000003,
+       43.02106,
+       64.1941,
+       86.31223333333334
+      ]
+     ],
+     "scale": 0.8624229646006584,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_9mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       9.6548,
+       28.43206,
+       44.83046,
+       62.01125999999999,
+       83.72160000000001
+      ],
+      [
+       5.06786,
+       17.320880000000002,
+       33.116640000000004,
+       49.67832,
+       68.288
+      ],
+      [
+       4.4423,
+       15.676780000000003,
+       31.62444,
+       48.721320000000006,
+       66.84949999999999
+      ],
+      [
+       4.54606,
+       14.974020000000001,
+       28.39762,
+       43.33316,
+       61.21626666666666
+      ]
+     ],
+     "scale": 1.2474488135485549,
+     "baseline": null,
+     "calibrated": null
+    },
+    "probe_holdout_7mm": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "reference": [
+      [
+       7.12008,
+       18.9947,
+       31.00958,
+       44.812979999999996,
+       63.66023333333334
+      ],
+      [
+       5.85788,
+       17.47518,
+       28.30372,
+       41.41346,
+       59.532266666666665
+      ],
+      [
+       5.231280000000001,
+       17.28642,
+       27.97242,
+       38.70752,
+       53.87706666666667
+      ],
+      [
+       3.2913799999999993,
+       12.040280000000001,
+       21.55384,
+       32.35326,
+       47.136799999999994
+      ]
+     ],
+     "scale": 0.9199502163038897,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "probe-cal3",
+   "numeric_settings": {
+    "voxels_per_diameter": 4.0,
+    "dt": 0.00025,
+    "speed": 0.1,
+    "settle_time": 0.2,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "max_worlds": 8,
+    "max_particles": 8000000,
+    "half_x": 0.11,
+    "half_y": 0.08,
+    "bed_depth": 0.2,
+    "gap": 0.005,
+    "max_depth": 0.1,
+    "probe_length": 0.15,
+    "mesh_segments": 64,
+    "flat_collider": "cylinder"
+   },
+   "qualification": {
+    "dt_s": 0.00025,
+    "refined_dt_s": 0.000125,
+    "max_iterations": 1000,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.573576436351046,
+       "cohesion": 2000.0
+      },
+      "values": [
+       16.23,
+       26.39,
+       35.83,
+       42.03,
+       51.45,
+       8.39,
+       17.81,
+       27.03,
+       34.4,
+       37.11
+      ],
+      "values_refined": [
+       17.06,
+       26.59,
+       36.73,
+       42.86,
+       53.26,
+       8.72,
+       18.32,
+       27.63,
+       34.82,
+       37.28
+      ],
+      "max_change": 1.8184738159179688,
+      "max_relative_change_pct": 5.074776363028954,
+      "max_change_scales": 0.5923761530283326
+     },
+     {
+      "parameters": {
+       "friction": 0.5125,
+       "cohesion": 7500.0
+      },
+      "values": [
+       45.03,
+       67.69,
+       90.54,
+       105.88,
+       121.17,
+       25.07,
+       50.45,
+       73.95,
+       87.86,
+       94.38
+      ],
+      "values_refined": [
+       46.18,
+       69.09,
+       91.27,
+       110.16,
+       125.7,
+       25.67,
+       51.32,
+       75.0,
+       88.7,
+       94.1
+      ],
+      "max_change": 4.53759765625,
+      "max_relative_change_pct": 4.042382930090427,
+      "max_change_scales": 0.9970373427850628
+     },
+     {
+      "parameters": {
+       "friction": 0.7375,
+       "cohesion": 22500.0
+      },
+      "values": [
+       256.16,
+       410.58,
+       452.64,
+       481.13,
+       551.88,
+       114.04,
+       251.81,
+       363.71,
+       395.65,
+       430.8
+      ],
+      "values_refined": [
+       274.24,
+       392.14,
+       468.07,
+       507.99,
+       569.97,
+       119.19,
+       263.67,
+       369.49,
+       412.83,
+       434.72
+      ],
+      "max_change": 26.859832763671875,
+      "max_relative_change_pct": 7.058026731348632,
+      "max_change_scales": 13.002057762092319
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null
+  }
+ ],
  "calibration": {
   "acceptance": "rejected_numerics",
   "termination_reason": "numerical_config_unavailable",
@@ -415,8 +1356,8 @@
    "passed": false,
    "probes": [
     {
-     "template": "38918cc14b3f7c8d7315",
-     "feature_difference_max": 7.913323753687408,
+     "template": "9bd28339cfc1d7bc9d41",
+     "feature_difference_max": 4.111611679728341,
      "passed": false
     }
    ],
@@ -448,18 +1389,18 @@
     "scale": 1.3905433945864867,
     "baseline": [
      [
-      15.658468246459961,
-      24.759788513183594,
-      35.094520568847656,
-      41.474979400634766,
-      49.68430709838867
+      16.23174476623535,
+      26.3906192779541,
+      35.83150863647461,
+      42.02913284301758,
+      51.446075439453125
      ],
      [
-      8.1207857131958,
-      17.30203628540039,
-      26.733652114868164,
-      34.521278381347656,
-      36.626834869384766
+      8.391827583312988,
+      17.813095092773438,
+      27.0312442779541,
+      34.39649200439453,
+      37.11423873901367
      ]
     ],
     "calibrated": null
@@ -574,9 +1515,139 @@
     "baseline": null,
     "calibrated": null
    }
-  }
+  },
+  "run": "probe-cal3",
+  "numeric_settings": {
+   "voxels_per_diameter": 4.0,
+   "dt": 0.00025,
+   "speed": 0.1,
+   "settle_time": 0.2,
+   "max_iterations": 1000,
+   "tolerance": 1e-05,
+   "max_worlds": 8,
+   "max_particles": 8000000,
+   "half_x": 0.11,
+   "half_y": 0.08,
+   "bed_depth": 0.2,
+   "gap": 0.005,
+   "max_depth": 0.1,
+   "probe_length": 0.15,
+   "mesh_segments": 64,
+   "flat_collider": "cylinder"
+  },
+  "qualification": {
+   "dt_s": 0.00025,
+   "refined_dt_s": 0.000125,
+   "max_iterations": 1000,
+   "passed": false,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "friction": 0.573576436351046,
+      "cohesion": 2000.0
+     },
+     "values": [
+      16.23,
+      26.39,
+      35.83,
+      42.03,
+      51.45,
+      8.39,
+      17.81,
+      27.03,
+      34.4,
+      37.11
+     ],
+     "values_refined": [
+      17.06,
+      26.59,
+      36.73,
+      42.86,
+      53.26,
+      8.72,
+      18.32,
+      27.63,
+      34.82,
+      37.28
+     ],
+     "max_change": 1.8184738159179688,
+     "max_relative_change_pct": 5.074776363028954,
+     "max_change_scales": 0.5923761530283326
+    },
+    {
+     "parameters": {
+      "friction": 0.5125,
+      "cohesion": 7500.0
+     },
+     "values": [
+      45.03,
+      67.69,
+      90.54,
+      105.88,
+      121.17,
+      25.07,
+      50.45,
+      73.95,
+      87.86,
+      94.38
+     ],
+     "values_refined": [
+      46.18,
+      69.09,
+      91.27,
+      110.16,
+      125.7,
+      25.67,
+      51.32,
+      75.0,
+      88.7,
+      94.1
+     ],
+     "max_change": 4.53759765625,
+     "max_relative_change_pct": 4.042382930090427,
+     "max_change_scales": 0.9970373427850628
+    },
+    {
+     "parameters": {
+      "friction": 0.7375,
+      "cohesion": 22500.0
+     },
+     "values": [
+      256.16,
+      410.58,
+      452.64,
+      481.13,
+      551.88,
+      114.04,
+      251.81,
+      363.71,
+      395.65,
+      430.8
+     ],
+     "values_refined": [
+      274.24,
+      392.14,
+      468.07,
+      507.99,
+      569.97,
+      119.19,
+      263.67,
+      369.49,
+      412.83,
+      434.72
+     ],
+     "max_change": 26.859832763671875,
+     "max_relative_change_pct": 7.058026731348632,
+     "max_change_scales": 13.002057762092319
+    }
+   ]
+  },
+  "search_trials": 0,
+  "invalid_search_trials": 0,
+  "best_search_candidate": null
  },
  "sources_sha256": {
-  "summary.json": "7da32f1ee0527909ee9067301e2ed7d07643e7361e7f81f95182971a5696864c"
+  "summary.json": "5e9e4ef1689693adaf89a4fc53acefa36b3bdc556b90206960b344dad116cf2f"
  }
 }

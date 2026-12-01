@@ -74,40 +74,825 @@
    ]
   }
  },
- "calibration": {
-  "acceptance": "rejected_numerics",
-  "parameters": null,
-  "validation": null,
-  "train_measured": [
-   [
-    132.8,
-    195.7,
-    265.8,
-    386.1,
-    480.1,
-    589.8
-   ]
-  ],
-  "train_calibrated": [],
-  "holdout_measured": [
-   [
-    76.6,
-    100.3,
-    133.7,
-    218.4,
-    326.1,
-    419.0
+ "calibration_runs": [
+  {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.5668461228867404,
+    "cohesion": 0.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "7ea11a03de134c809b47",
+      "feature_difference_max": 6.280143951891228,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.4082482904638631
+   },
+   "experiments": {
+    "plate_train": {
+     "role": "train",
+     "times": [
+      0.0
+     ],
+     "reference": [
+      [
+       132.80857142857144,
+       195.7195238095238,
+       265.8138095238095,
+       386.05666666666673,
+       480.1295238095238,
+       589.8390909090909
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": [
+      [
+       13.344128608703613,
+       16.747745513916016,
+       21.33000373840332,
+       30.98731803894043,
+       41.19717788696289,
+       50.50100326538086
+      ]
+     ],
+     "calibrated": null
+    },
+    "plate_holdout": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       76.59857142857143,
+       100.29476190476191,
+       133.70666666666668,
+       218.41428571428574,
+       326.07761904761907,
+       418.99363636363637
+      ],
+      [
+       186.07142857142858,
+       340.6395238095237,
+       479.8866666666666,
+       543.6419047619047,
+       601.3333333333333,
+       659.9736363636363
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "plate-cal",
+   "numeric_settings": {
+    "voxel_size": 0.01,
+    "dt": 0.001,
+    "speed": 0.016,
+    "settle_time": 0.2,
+    "max_iterations": 250,
+    "tolerance": 1e-05,
+    "max_worlds": 4,
+    "half_width": 0.6,
+    "bed_depth": 0.5,
+    "gap": 0.002,
+    "max_depth": 0.08,
+    "plate_diameter": 0.15
+   },
+   "qualification": {
+    "dt_s": 0.001,
+    "refined_dt_s": 0.0005,
+    "max_iterations": 250,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.5668461228867404,
+       "cohesion": 0.0
+      },
+      "values": [
+       13.34,
+       16.75,
+       21.33,
+       30.99,
+       41.17,
+       50.53
+      ],
+      "values_refined": [
+       14.07,
+       17.54,
+       22.33,
+       32.27,
+       42.36,
+       52.7
+      ],
+      "max_change": 2.1694793701171875,
+      "max_relative_change_pct": 5.4305525747564865,
+      "max_change_scales": 0.07231597900390653
+     },
+     {
+      "parameters": {
+       "friction": 0.525,
+       "cohesion": 7500.0
+      },
+      "values": [
+       197.26,
+       224.0,
+       241.28,
+       279.81,
+       310.7,
+       338.27
+      ],
+      "values_refined": [
+       206.79,
+       234.23,
+       251.99,
+       288.52,
+       322.47,
+       352.85
+      ],
+      "max_change": 14.580535888671875,
+      "max_relative_change_pct": 4.832542451128363,
+      "max_change_scales": 0.48601786295572774
+     },
+     {
+      "parameters": {
+       "friction": 0.775,
+       "cohesion": 22500.0
+      },
+      "values": [
+       886.9,
+       1182.1,
+       1479.02,
+       1782.67,
+       1994.6,
+       2153.27
+      ],
+      "values_refined": [
+       1348.39,
+       1604.98,
+       1832.92,
+       2049.59,
+       2260.29,
+       2359.78
+      ],
+      "max_change": 461.49444580078125,
+      "max_relative_change_pct": 52.03454745040783,
+      "max_change_scales": 15.383148193359373
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null
+  },
+  {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.5668461228867404,
+    "cohesion": 0.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "058c3b0e9d6557979a43",
+      "feature_difference_max": 1.2787228171530352,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.4082482904638631
+   },
+   "experiments": {
+    "plate_train": {
+     "role": "train",
+     "times": [
+      0.0
+     ],
+     "reference": [
+      [
+       132.80857142857144,
+       195.7195238095238,
+       265.8138095238095,
+       386.05666666666673,
+       480.1295238095238,
+       589.8390909090909
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": [
+      [
+       15.372505187988281,
+       19.033119201660156,
+       23.774654388427734,
+       34.01780700683594,
+       44.87044906616211,
+       56.09526824951172
+      ]
+     ],
+     "calibrated": null
+    },
+    "plate_holdout": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       76.59857142857143,
+       100.29476190476191,
+       133.70666666666668,
+       218.41428571428574,
+       326.07761904761907,
+       418.99363636363637
+      ],
+      [
+       186.07142857142858,
+       340.6395238095237,
+       479.8866666666666,
+       543.6419047619047,
+       601.3333333333333,
+       659.9736363636363
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "plate-cal2",
+   "numeric_settings": {
+    "voxel_size": 0.01,
+    "dt": 0.0005,
+    "speed": 0.05,
+    "settle_time": 0.2,
+    "max_iterations": 250,
+    "tolerance": 1e-05,
+    "max_worlds": 4,
+    "half_width": 0.6,
+    "bed_depth": 0.5,
+    "gap": 0.002,
+    "max_depth": 0.08,
+    "plate_diameter": 0.15
+   },
+   "qualification": {
+    "dt_s": 0.0005,
+    "refined_dt_s": 0.00025,
+    "max_iterations": 250,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.5668461228867404,
+       "cohesion": 0.0
+      },
+      "values": [
+       15.37,
+       19.03,
+       23.77,
+       34.02,
+       44.87,
+       56.1
+      ],
+      "values_refined": [
+       16.31,
+       20.1,
+       24.86,
+       35.62,
+       46.78,
+       58.03
+      ],
+      "max_change": 1.9307975769042969,
+      "max_relative_change_pct": 6.084703745337872,
+      "max_change_scales": 0.06435991923014167
+     },
+     {
+      "parameters": {
+       "friction": 0.5375,
+       "cohesion": 5000.0
+      },
+      "values": [
+       153.15,
+       173.65,
+       186.17,
+       214.24,
+       242.53,
+       264.52
+      ],
+      "values_refined": [
+       157.5,
+       178.09,
+       189.69,
+       218.69,
+       246.38,
+       268.03
+      ],
+      "max_change": 4.45159912109375,
+      "max_relative_change_pct": 2.839514770599827,
+      "max_change_scales": 0.14838663736979193
+     },
+     {
+      "parameters": {
+       "friction": 0.7125,
+       "cohesion": 15000.0
+      },
+      "values": [
+       793.03,
+       920.24,
+       999.82,
+       1134.88,
+       1266.11,
+       1370.49
+      ],
+      "values_refined": [
+       864.21,
+       1014.2,
+       1070.18,
+       1214.77,
+       1347.17,
+       1447.18
+      ],
+      "max_change": 93.966552734375,
+      "max_relative_change_pct": 10.211123230983855,
+      "max_change_scales": 3.1322184244791687
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null
+  },
+  {
+   "acceptance": "no_feasible_candidate",
+   "termination_reason": "generation_budget_exhausted",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.5668461228867404,
+    "cohesion": 0.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": 2,
+    "raw_dimension": 2,
+    "conclusive": true,
+    "singular_values": [
+     46.56683928194304,
+     13.740240258685391
+    ]
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": true,
+    "probes": [
+     {
+      "template": "ad704c1258e490af1072",
+      "feature_difference_max": 0.16182087795917433,
+      "passed": true
+     }
+    ],
+    "tolerance": 0.4082482904638631
+   },
+   "experiments": {
+    "plate_train": {
+     "role": "train",
+     "times": [
+      0.0
+     ],
+     "reference": [
+      [
+       132.80857142857144,
+       195.7195238095238,
+       265.8138095238095,
+       386.05666666666673,
+       480.1295238095238,
+       589.8390909090909
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": [
+      [
+       16.316587448120117,
+       20.10883140563965,
+       24.922609329223633,
+       35.60625457763672,
+       46.86026382446289,
+       58.026248931884766
+      ]
+     ],
+     "calibrated": null
+    },
+    "plate_holdout": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       76.59857142857143,
+       100.29476190476191,
+       133.70666666666668,
+       218.41428571428574,
+       326.07761904761907,
+       418.99363636363637
+      ],
+      [
+       186.07142857142858,
+       340.6395238095237,
+       479.8866666666666,
+       543.6419047619047,
+       601.3333333333333,
+       659.9736363636363
+      ]
+     ],
+     "scale": 30.0,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "plate-cal3",
+   "numeric_settings": {
+    "voxel_size": 0.01,
+    "dt": 0.00025,
+    "speed": 0.05,
+    "settle_time": 0.2,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "max_worlds": 4,
+    "half_width": 0.6,
+    "bed_depth": 0.5,
+    "gap": 0.002,
+    "max_depth": 0.08,
+    "plate_diameter": 0.15
+   },
+   "qualification": {
+    "dt_s": 0.00025,
+    "refined_dt_s": 0.000125,
+    "max_iterations": 1000,
+    "passed": true,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.5668461228867404,
+       "cohesion": 0.0
+      },
+      "values": [
+       16.32,
+       20.11,
+       24.92,
+       35.61,
+       46.87,
+       58.02
+      ],
+      "values_refined": [
+       17.33,
+       21.26,
+       26.27,
+       37.17,
+       48.98,
+       60.0
+      ],
+      "max_change": 2.114238739013672,
+      "max_relative_change_pct": 6.2144989935719375,
+      "max_change_scales": 0.07047462463378937
+     },
+     {
+      "parameters": {
+       "friction": 0.5375,
+       "cohesion": 5000.0
+      },
+      "values": [
+       158.19,
+       178.67,
+       190.56,
+       219.81,
+       247.97,
+       268.35
+      ],
+      "values_refined": [
+       160.26,
+       180.61,
+       192.87,
+       221.84,
+       250.04,
+       269.88
+      ],
+      "max_change": 2.3103179931640625,
+      "max_relative_change_pct": 1.3102182652123595,
+      "max_change_scales": 0.07701059977213535
+     },
+     {
+      "parameters": {
+       "friction": 0.7125,
+       "cohesion": 15000.0
+      },
+      "values": [
+       900.91,
+       1047.87,
+       1105.25,
+       1249.86,
+       1381.53,
+       1434.56
+      ],
+      "values_refined": [
+       910.92,
+       1052.21,
+       1109.9,
+       1257.84,
+       1393.42,
+       1424.54
+      ],
+      "max_change": 11.891357421875,
+      "max_relative_change_pct": 1.11057823276961,
+      "max_change_scales": 0.39637858072916593
+     }
+    ]
+   },
+   "search_trials": 60,
+   "invalid_search_trials": 0,
+   "best_search_candidate": {
+    "trial": "trial-00006-00003",
+    "parameters": {
+     "friction": 0.7878839215228398,
+     "cohesion": 1141.4563914353098
+    },
+    "objective": 7.623789698563944,
+    "normalized_rmse": 2.761121094512869,
+    "max_error_scales": 4.932970510771781,
+    "train_predicted": [
+     [
+      203.7,
+      237.6,
+      261.5,
+      323.1,
+      387.9,
+      441.8
+     ]
+    ]
+   },
+   "train_methods": [
+    4
    ],
-   [
-    186.1,
-    340.6,
-    479.9,
-    543.6,
-    601.3,
-    660.0
+   "holdout_methods": [
+    3,
+    5
    ]
+  }
+ ],
+ "calibration": {
+  "acceptance": "no_feasible_candidate",
+  "termination_reason": "generation_budget_exhausted",
+  "parameters": null,
+  "baseline_parameters": {
+   "friction": 0.5668461228867404,
+   "cohesion": 0.0
+  },
+  "validation": null,
+  "training_retest": null,
+  "identifiability": {
+   "rank": 2,
+   "raw_dimension": 2,
+   "conclusive": true,
+   "singular_values": [
+    46.56683928194304,
+    13.740240258685391
+   ]
+  },
+  "numerical": {
+   "mode": "refinement",
+   "scope": "declared_refinements",
+   "passed": true,
+   "probes": [
+    {
+     "template": "ad704c1258e490af1072",
+     "feature_difference_max": 0.16182087795917433,
+     "passed": true
+    }
+   ],
+   "tolerance": 0.4082482904638631
+  },
+  "experiments": {
+   "plate_train": {
+    "role": "train",
+    "times": [
+     0.0
+    ],
+    "reference": [
+     [
+      132.80857142857144,
+      195.7195238095238,
+      265.8138095238095,
+      386.05666666666673,
+      480.1295238095238,
+      589.8390909090909
+     ]
+    ],
+    "scale": 30.0,
+    "baseline": [
+     [
+      16.316587448120117,
+      20.10883140563965,
+      24.922609329223633,
+      35.60625457763672,
+      46.86026382446289,
+      58.026248931884766
+     ]
+    ],
+    "calibrated": null
+   },
+   "plate_holdout": {
+    "role": "validation",
+    "times": [
+     0.0,
+     1.0
+    ],
+    "reference": [
+     [
+      76.59857142857143,
+      100.29476190476191,
+      133.70666666666668,
+      218.41428571428574,
+      326.07761904761907,
+      418.99363636363637
+     ],
+     [
+      186.07142857142858,
+      340.6395238095237,
+      479.8866666666666,
+      543.6419047619047,
+      601.3333333333333,
+      659.9736363636363
+     ]
+    ],
+    "scale": 30.0,
+    "baseline": null,
+    "calibrated": null
+   }
+  },
+  "run": "plate-cal3",
+  "numeric_settings": {
+   "voxel_size": 0.01,
+   "dt": 0.00025,
+   "speed": 0.05,
+   "settle_time": 0.2,
+   "max_iterations": 1000,
+   "tolerance": 1e-05,
+   "max_worlds": 4,
+   "half_width": 0.6,
+   "bed_depth": 0.5,
+   "gap": 0.002,
+   "max_depth": 0.08,
+   "plate_diameter": 0.15
+  },
+  "qualification": {
+   "dt_s": 0.00025,
+   "refined_dt_s": 0.000125,
+   "max_iterations": 1000,
+   "passed": true,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "friction": 0.5668461228867404,
+      "cohesion": 0.0
+     },
+     "values": [
+      16.32,
+      20.11,
+      24.92,
+      35.61,
+      46.87,
+      58.02
+     ],
+     "values_refined": [
+      17.33,
+      21.26,
+      26.27,
+      37.17,
+      48.98,
+      60.0
+     ],
+     "max_change": 2.114238739013672,
+     "max_relative_change_pct": 6.2144989935719375,
+     "max_change_scales": 0.07047462463378937
+    },
+    {
+     "parameters": {
+      "friction": 0.5375,
+      "cohesion": 5000.0
+     },
+     "values": [
+      158.19,
+      178.67,
+      190.56,
+      219.81,
+      247.97,
+      268.35
+     ],
+     "values_refined": [
+      160.26,
+      180.61,
+      192.87,
+      221.84,
+      250.04,
+      269.88
+     ],
+     "max_change": 2.3103179931640625,
+     "max_relative_change_pct": 1.3102182652123595,
+     "max_change_scales": 0.07701059977213535
+    },
+    {
+     "parameters": {
+      "friction": 0.7125,
+      "cohesion": 15000.0
+     },
+     "values": [
+      900.91,
+      1047.87,
+      1105.25,
+      1249.86,
+      1381.53,
+      1434.56
+     ],
+     "values_refined": [
+      910.92,
+      1052.21,
+      1109.9,
+      1257.84,
+      1393.42,
+      1424.54
+     ],
+     "max_change": 11.891357421875,
+     "max_relative_change_pct": 1.11057823276961,
+     "max_change_scales": 0.39637858072916593
+    }
+   ]
+  },
+  "search_trials": 60,
+  "invalid_search_trials": 0,
+  "best_search_candidate": {
+   "trial": "trial-00006-00003",
+   "parameters": {
+    "friction": 0.7878839215228398,
+    "cohesion": 1141.4563914353098
+   },
+   "objective": 7.623789698563944,
+   "normalized_rmse": 2.761121094512869,
+   "max_error_scales": 4.932970510771781,
+   "train_predicted": [
+    [
+     203.7,
+     237.6,
+     261.5,
+     323.1,
+     387.9,
+     441.8
+    ]
+   ]
+  },
+  "train_methods": [
+   4
   ],
-  "holdout_calibrated": []
+  "holdout_methods": [
+   3,
+   5
+  ]
  },
  "checks": {
   "base": {
@@ -1358,6 +2143,6 @@
   80.0
  ],
  "sources_sha256": {
-  "summary.json": "7da32f1ee0527909ee9067301e2ed7d07643e7361e7f81f95182971a5696864c"
+  "summary.json": "5e9e4ef1689693adaf89a4fc53acefa36b3bdc556b90206960b344dad116cf2f"
  }
 }

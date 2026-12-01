@@ -128,6 +128,87 @@
       0.3824593529942728
      ]
     },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": true,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.5224985647159488,
+        "mu_c": 0.5224985647159488,
+        "mu_dense": 0.5224985647159488
+       },
+       "values": [
+        134.13,
+        136.03,
+        139.86,
+        143.39,
+        147.48
+       ],
+       "values_refined": [
+        136.0,
+        140.27,
+        144.63,
+        147.59,
+        149.04
+       ],
+       "max_change": 4.7718548065302855,
+       "max_relative_change_pct": 3.4119869670324876,
+       "max_change_scales": 0.2240307420906235
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        101.33,
+        102.41,
+        104.38,
+        108.34,
+        112.03
+       ],
+       "values_refined": [
+        102.95,
+        108.11,
+        110.16,
+        112.53,
+        115.73
+       ],
+       "max_change": 5.788503527565226,
+       "max_relative_change_pct": 5.568186185246149,
+       "max_change_scales": 0.2717607289936727
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        604.37,
+        611.32,
+        653.77,
+        677.1,
+        698.07
+       ],
+       "values_refined": [
+        615.49,
+        626.89,
+        635.55,
+        685.15,
+        699.48
+       ],
+       "max_change": 18.215868884019187,
+       "max_relative_change_pct": 2.786287226858264,
+       "max_change_scales": 0.8552051119257817
+      }
+     ]
+    },
     "budget_usage": {
      "baseline": {
       "trials": 1,
@@ -162,6 +243,87 @@
      "tolerance": 0.4472135954999579,
      "difference_max": [
       0.3824592101359183
+     ]
+    },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": true,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.5224985647159488,
+        "mu_c": 0.5224985647159488,
+        "mu_dense": 0.5224985647159488
+       },
+       "values": [
+        134.13,
+        136.03,
+        139.86,
+        143.39,
+        147.48
+       ],
+       "values_refined": [
+        136.0,
+        140.27,
+        144.63,
+        147.59,
+        149.04
+       ],
+       "max_change": 4.771855011669572,
+       "max_relative_change_pct": 3.411987178113618,
+       "max_change_scales": 0.22403075172157627
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        101.33,
+        102.41,
+        104.38,
+        108.34,
+        112.03
+       ],
+       "values_refined": [
+        102.95,
+        108.11,
+        110.16,
+        112.53,
+        115.73
+       ],
+       "max_change": 5.78850345958088,
+       "max_relative_change_pct": 5.568184237930729,
+       "max_change_scales": 0.27176072580191923
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        604.37,
+        611.32,
+        653.77,
+        677.1,
+        698.07
+       ],
+       "values_refined": [
+        615.49,
+        626.89,
+        635.55,
+        685.15,
+        699.48
+       ],
+       "max_change": 18.21586207992607,
+       "max_relative_change_pct": 2.7862861649100346,
+       "max_change_scales": 0.85520479248479
+      }
      ]
     },
     "budget_usage": {
@@ -212,6 +374,87 @@
      "tolerance": 0.4472135954999579,
      "difference_max": [
       0.3824592636142423
+     ]
+    },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": true,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.5224985647159488,
+        "mu_c": 0.5224985647159488,
+        "mu_dense": 0.5224985647159488
+       },
+       "values": [
+        134.13,
+        136.03,
+        139.86,
+        143.39,
+        147.48
+       ],
+       "values_refined": [
+        136.0,
+        140.27,
+        144.63,
+        147.59,
+        149.04
+       ],
+       "max_change": 4.771853769682394,
+       "max_relative_change_pct": 3.4119862642464582,
+       "max_change_scales": 0.22403069341231904
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        101.33,
+        102.41,
+        104.38,
+        108.34,
+        112.03
+       ],
+       "values_refined": [
+        102.95,
+        108.11,
+        110.16,
+        112.53,
+        115.73
+       ],
+       "max_change": 5.7885036626219915,
+       "max_relative_change_pct": 5.5681828625382845,
+       "max_change_scales": 0.2717607353343658
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        604.37,
+        611.32,
+        653.77,
+        677.1,
+        698.07
+       ],
+       "values_refined": [
+        615.49,
+        626.89,
+        635.55,
+        685.15,
+        699.48
+       ],
+       "max_change": 18.215864627004862,
+       "max_relative_change_pct": 2.7862865922619107,
+       "max_change_scales": 0.8552049120659577
+      }
      ]
     },
     "budget_usage": {
@@ -266,6 +509,87 @@
      "tolerance": 0.4472135954999579,
      "difference_max": [
       0.38245935370854767
+     ]
+    },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": true,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.5224985647159488,
+        "mu_c": 0.5224985647159488,
+        "mu_dense": 0.5224985647159488
+       },
+       "values": [
+        134.13,
+        136.03,
+        139.86,
+        143.39,
+        147.48
+       ],
+       "values_refined": [
+        136.0,
+        140.27,
+        144.63,
+        147.59,
+        149.04
+       ],
+       "max_change": 4.7718506797429825,
+       "max_relative_change_pct": 3.4119839505495353,
+       "max_change_scales": 0.22403054834474068
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        101.33,
+        102.41,
+        104.38,
+        108.34,
+        112.03
+       ],
+       "values_refined": [
+        102.95,
+        108.11,
+        110.16,
+        112.53,
+        115.73
+       ],
+       "max_change": 5.788502085971899,
+       "max_relative_change_pct": 5.568185085044686,
+       "max_change_scales": 0.2717606613132348
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        604.37,
+        611.32,
+        653.77,
+        677.1,
+        698.07
+       ],
+       "values_refined": [
+        615.49,
+        626.89,
+        635.55,
+        685.15,
+        699.48
+       ],
+       "max_change": 18.215868918038836,
+       "max_relative_change_pct": 2.7862871983091675,
+       "max_change_scales": 0.8552051135229489
+      }
      ]
     },
     "budget_usage": {
@@ -557,6 +881,87 @@
       1.9809422136375687
      ]
     },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": false,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.4051415867798625,
+        "mu_c": 0.4051415867798625,
+        "mu_dense": 0.4051415867798625
+       },
+       "values": [
+        58.71,
+        58.87,
+        60.25,
+        65.02,
+        64.06
+       ],
+       "values_refined": [
+        68.66,
+        69.05,
+        70.89,
+        73.53,
+        74.24
+       ],
+       "max_change": 10.64329297110369,
+       "max_relative_change_pct": 17.666462200792353,
+       "max_change_scales": 1.1695926341872185
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        102.04,
+        104.54,
+        108.63,
+        110.95,
+        113.19
+       ],
+       "values_refined": [
+        104.5,
+        108.75,
+        111.59,
+        114.26,
+        115.92
+       ],
+       "max_change": 4.2077620749403195,
+       "max_relative_change_pct": 4.02491161195464,
+       "max_change_scales": 0.4623914368066278
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        619.01,
+        635.01,
+        650.79,
+        650.81,
+        692.46
+       ],
+       "values_refined": [
+        614.17,
+        629.07,
+        677.74,
+        691.12,
+        699.68
+       ],
+       "max_change": 40.308645187651905,
+       "max_relative_change_pct": 6.193615891525073,
+       "max_change_scales": 4.429521449192515
+      }
+     ]
+    },
     "budget_usage": {
      "baseline": {
       "trials": 1,
@@ -747,6 +1152,81 @@
       85.10819837767005
      ]
     },
+    "qualification": {
+     "dt_s": 0.001,
+     "refined_dt_s": 0.0005,
+     "max_iterations": 250,
+     "passed": false,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_c": 0.5849576749872154,
+        "slope_loose": 0.0,
+        "slope_dense": 0.0
+       },
+       "values": [
+        174.51,
+        183.86,
+        197.64,
+        207.56
+       ],
+       "values_refined": [
+        182.83,
+        194.77,
+        207.12,
+        217.32
+       ],
+       "max_change": 10.916843686036941,
+       "max_relative_change_pct": 5.937671853058024,
+       "max_change_scales": 0.7376245733808737
+      },
+      {
+       "parameters": {
+        "mu_c": 0.4875,
+        "slope_loose": 3.75,
+        "slope_dense": 7.5
+       },
+       "values": [
+        13.99,
+        69.27,
+        261.38,
+        853.55
+       ],
+       "values_refined": [
+        26.14,
+        82.49,
+        276.99,
+        814.15
+       ],
+       "max_change": 39.399703857879445,
+       "max_relative_change_pct": 86.88930419333786,
+       "max_change_scales": 2.662142152559422
+      },
+      {
+       "parameters": {
+        "mu_c": 0.7625,
+        "slope_loose": 11.25,
+        "slope_dense": 22.5
+       },
+       "values": [
+        15.55,
+        265.27,
+        1494.9,
+        602.79
+       ],
+       "values_refined": [
+        15.92,
+        283.86,
+        3012.85,
+        3121.99
+       ],
+       "max_change": 2519.2026719790338,
+       "max_relative_change_pct": 417.92366927355056,
+       "max_change_scales": 170.2163967553401
+      }
+     ]
+    },
     "budget_usage": {
      "baseline": {
       "trials": 1,
@@ -772,6 +1252,81 @@
      "tolerance": 0.5,
      "difference_max": [
       0.8824604264138962
+     ]
+    },
+    "qualification": {
+     "dt_s": 0.0005,
+     "refined_dt_s": 0.00025,
+     "max_iterations": 1000,
+     "passed": false,
+     "limit_scales": 1.0,
+     "probes": [
+      {
+       "parameters": {
+        "mu_loose": 0.5849576749872154,
+        "mu_c": 0.5849576749872154,
+        "mu_dense": 0.5849576749872154
+       },
+       "values": [
+        186.44,
+        193.42,
+        209.1,
+        220.51
+       ],
+       "values_refined": [
+        186.59,
+        199.08,
+        208.73,
+        224.98
+       ],
+       "max_change": 5.652014738879274,
+       "max_relative_change_pct": 2.9220949821357367,
+       "max_change_scales": 0.38189288776211505
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.475,
+        "mu_c": 0.475,
+        "mu_dense": 0.475
+       },
+       "values": [
+        95.76,
+        101.18,
+        106.67,
+        112.88
+       ],
+       "values_refined": [
+        98.78,
+        104.16,
+        110.1,
+        116.94
+       ],
+       "max_change": 4.060124795053838,
+       "max_relative_change_pct": 3.5969162230329754,
+       "max_change_scales": 0.2743327564225595
+      },
+      {
+       "parameters": {
+        "mu_loose": 0.825,
+        "mu_c": 0.825,
+        "mu_dense": 0.825
+       },
+       "values": [
+        573.69,
+        602.79,
+        655.29,
+        697.98
+       ],
+       "values_refined": [
+        589.62,
+        628.91,
+        669.35,
+        703.93
+       ],
+       "max_change": 26.120828621851388,
+       "max_relative_change_pct": 4.333331708736021,
+       "max_change_scales": 1.7649208528277924
+      }
      ]
     },
     "budget_usage": {
@@ -911,6 +1466,6 @@
   }
  },
  "sources_sha256": {
-  "summary.json": "7da32f1ee0527909ee9067301e2ed7d07643e7361e7f81f95182971a5696864c"
+  "summary.json": "5e9e4ef1689693adaf89a4fc53acefa36b3bdc556b90206960b344dad116cf2f"
  }
 }

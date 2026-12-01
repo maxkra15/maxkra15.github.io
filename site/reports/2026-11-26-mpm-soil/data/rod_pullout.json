@@ -365,6 +365,63 @@
     "baseline": null,
     "calibrated": null
    }
+  },
+  "qualification": {
+   "dt_s": 0.001,
+   "refined_dt_s": 0.0005,
+   "max_iterations": 1000,
+   "passed": true,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "rod_friction": 0.3838640350354158
+     },
+     "values": [
+      0.85,
+      1.99
+     ],
+     "values_refined": [
+      0.84,
+      2.04
+     ],
+     "max_change": 0.049511128898157564,
+     "max_relative_change_pct": 2.4880018566110884,
+     "max_change_scales": 0.058871734718380045
+    },
+    {
+     "parameters": {
+      "rod_friction": 0.4229485053762257
+     },
+     "values": [
+      0.91,
+      2.13
+     ],
+     "values_refined": [
+      0.9,
+      2.17
+     ],
+     "max_change": 0.04907936520738865,
+     "max_relative_change_pct": 2.3091007341553116,
+     "max_change_scales": 0.0583583415070018
+    },
+    {
+     "parameters": {
+      "rod_friction": 1.8914832180063519
+     },
+     "values": [
+      0.92,
+      1.78
+     ],
+     "values_refined": [
+      0.99,
+      1.81
+     ],
+     "max_change": 0.0651188127780229,
+     "max_relative_change_pct": 7.049167017080071,
+     "max_change_scales": 0.14617017458591092
+    }
+   ]
   }
  },
  "calibration": {
@@ -519,7 +576,130 @@
    }
   },
   "search_trials": 30,
-  "invalid_search_trials": 10
+  "invalid_search_trials": 10,
+  "qualification": {
+   "dt_s": 0.0005,
+   "refined_dt_s": 0.00025,
+   "max_iterations": 1000,
+   "passed": true,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "friction": 0.49999999999999994,
+      "rod_friction": 0.3838640350354158
+     },
+     "values": [
+      0.84,
+      2.04
+     ],
+     "values_refined": [
+      0.83,
+      1.79
+     ],
+     "max_change": 0.24855895672631667,
+     "max_relative_change_pct": 12.187209424847644,
+     "max_change_scales": 0.29555167268289656
+    },
+    {
+     "parameters": {
+      "friction": 0.5375,
+      "rod_friction": 0.29906975624424414
+     },
+     "values": [
+      0.69,
+      1.81
+     ],
+     "values_refined": [
+      0.64,
+      1.39
+     ],
+     "max_change": 0.4212517466793122,
+     "max_relative_change_pct": 23.29073445258668,
+     "max_change_scales": 0.5008938723891936
+    },
+    {
+     "parameters": {
+      "friction": 0.8125,
+      "rod_friction": 0.668740304976422
+     },
+     "values": [
+      0.84,
+      4.39
+     ],
+     "values_refined": [
+      0.86,
+      4.1
+     ],
+     "max_change": 0.2902520420983077,
+     "max_relative_change_pct": 6.617450566029848,
+     "max_change_scales": 0.3451272795461449
+    }
+   ]
+  }
+ },
+ "calibration_1ms": {
+  "acceptance": "rejected_numerics",
+  "qualification": {
+   "dt_s": 0.001,
+   "refined_dt_s": 0.0005,
+   "max_iterations": 1000,
+   "passed": false,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "friction": 0.49999999999999994,
+      "rod_friction": 0.3838640350354158
+     },
+     "values": [
+      0.85,
+      1.99
+     ],
+     "values_refined": [
+      0.84,
+      2.04
+     ],
+     "max_change": 0.0495110370485472,
+     "max_relative_change_pct": 2.487997071905479,
+     "max_change_scales": 0.05887162550362285
+    },
+    {
+     "parameters": {
+      "friction": 0.5375,
+      "rod_friction": 0.29906975624424414
+     },
+     "values": [
+      0.7,
+      1.63
+     ],
+     "values_refined": [
+      0.69,
+      1.81
+     ],
+     "max_change": 0.1770020188309076,
+     "max_relative_change_pct": 10.847940790228439,
+     "max_change_scales": 0.21046613416279014
+    },
+    {
+     "parameters": {
+      "friction": 0.8125,
+      "rod_friction": 0.668740304976422
+     },
+     "values": [
+      0.86,
+      2.72
+     ],
+     "values_refined": [
+      0.84,
+      4.39
+     ],
+     "max_change": 1.6615891618410386,
+     "max_relative_change_pct": 60.98532844820343,
+     "max_change_scales": 1.9757302756730544
+    }
+   ]
+  }
  },
  "corner_check": {
   "parameters": {
@@ -617,6 +797,6 @@
   ]
  },
  "sources_sha256": {
-  "summary.json": "7da32f1ee0527909ee9067301e2ed7d07643e7361e7f81f95182971a5696864c"
+  "summary.json": "5e9e4ef1689693adaf89a4fc53acefa36b3bdc556b90206960b344dad116cf2f"
  }
 }
