@@ -296,7 +296,7 @@
    "cloud_control": "rft-sweep-poppy-lp reproduces the published 78-point poppy-seed LP sweep to within 0.00033 N/cm^3 (RMS 0.00006)"
   },
   "osmo_revision_3": {
-   "service": "NVIDIA OSMO, one task per job on NVIDIA L40S GPUs (48 GB): one GPU per job, eight for sand_and_soil/rod-sand-cal6, four for rod-sand-cal4 and -cal5, two for rod-sand-best, probe-cal3 and plate-cal3",
+   "service": "NVIDIA OSMO, one task per job on NVIDIA L40S GPUs (48 GB): one GPU per job, eight for sand_and_soil/rod-sand-cal6 and plate-compaction, four for rod-sand-cal4 and -cal5, two for rod-sand-best, probe-cal3 and plate-cal3",
    "environment": "Newton 9deb629, newton-calibration c52a6ce plus the examples/mpm_soil case, Warp 1.20.0.dev20261120, Python 3.12",
    "scripts": "scripts/osmo-rev3/",
    "jobs": {
@@ -717,9 +717,31 @@
      "max_hours": 26,
      "gpus": 2,
      "outcome": "no_feasible_candidate"
+    },
+    "sand_and_soil/plate-compaction": {
+     "kind": "plate_calibrate",
+     "wall_seconds": 112077.6,
+     "material": "compaction",
+     "numeric": {
+      "dt": 0.00025,
+      "max_iterations": 1000,
+      "devices": [
+       "cuda:0",
+       "cuda:1",
+       "cuda:2",
+       "cuda:3",
+       "cuda:4",
+       "cuda:5",
+       "cuda:6",
+       "cuda:7"
+      ]
+     },
+     "max_hours": 36,
+     "gpus": 8,
+     "outcome": "no_feasible_candidate"
     }
    },
-   "superseded": "where a job exists in several versions, the report uses the latest (highest suffix); earlier versions ran with settings corrected later (three-anchor packing law, 0.5 ms, 1000 iterations, narrower bounds). rod-sand-cal3 exhausted its 6 h budget during the sensitivity analysis and was rerun as rod-sand-cal4 with a 16 h budget, its batches spread over four GPUs. rod-sand-cal4 searched in the rotated combination coordinates of the sensitivity analysis, where 16 of 30 search trials decoded outside the bounds (rejected_training); rod-sand-cal5 searched the parameter box itself with up to 8 generations of 6 and was rejected in training with its search not converged; rod-sand-best simulated its best law at every packing as a diagnostic; rod-sand-cal6 (revision 4) repeated the calibration with 12 candidates per generation and up to 15 generations and was rejected in validation. probe-cal3 and plate-cal3 repeated the loam and moist-sand calibrations at 0.25 ms with 1000 iterations after probe-cal2 and plate-cal2 failed the time-step check at 0.5 ms; plate-compaction calibrates (still running when this record was written) the compaction-hardening material of the moist sand on methods 3 and 5 on eight GPUs (a second model, not a version of plate-cal3)."
+   "superseded": "where a job exists in several versions, the report uses the latest (highest suffix); earlier versions ran with settings corrected later (three-anchor packing law, 0.5 ms, 1000 iterations, narrower bounds). rod-sand-cal3 exhausted its 6 h budget during the sensitivity analysis and was rerun as rod-sand-cal4 with a 16 h budget, its batches spread over four GPUs. rod-sand-cal4 searched in the rotated combination coordinates of the sensitivity analysis, where 16 of 30 search trials decoded outside the bounds (rejected_training); rod-sand-cal5 searched the parameter box itself with up to 8 generations of 6 and was rejected in training with its search not converged; rod-sand-best simulated its best law at every packing as a diagnostic; rod-sand-cal6 (revision 4) repeated the calibration with 12 candidates per generation and up to 15 generations and was rejected in validation. probe-cal3 and plate-cal3 repeated the loam and moist-sand calibrations at 0.25 ms with 1000 iterations after probe-cal2 and plate-cal2 failed the time-step check at 0.5 ms; plate-compaction calibrated the compaction-hardening material of the moist sand on methods 3 and 5 on eight GPUs (a second model, not a version of plate-cal3)."
   }
  },
  "derived_files": {
@@ -743,7 +765,7 @@
   "rod_intrusion.json": "rod intrusion: measured and simulated slopes per packing, calibration records with the time-step check at each probe point, and the diagnostic sweep of the best sand law",
   "rod_pullout.json": "rod pull-out: measured and simulated peak forces, calibration records with the time-step check at each probe point, the check at the stiffest corner of the calibration box",
   "probe_penetration.json": "probe penetration: measured and simulated forces at 20-100 mm per tip and diameter, records of the calibrations at 1, 0.5 and 0.25 ms with their time-step checks",
-  "plate_sinkage.json": "plate sinkage: measured mean curves, lab-parameter predictions, friction-cohesion grid, sensitivity checks, records of the friction-cohesion calibrations at 1, 0.5 and 0.25 ms with their time-step checks and best search candidate",
+  "plate_sinkage.json": "plate sinkage: measured mean curves, lab-parameter predictions, friction-cohesion grid, sensitivity checks, records of the friction-cohesion calibrations at 1, 0.5 and 0.25 ms with their time-step checks and best search candidate, and of the compaction-hardening calibration",
   "exploratory_runs.json": "exploratory runs behind the plate half-width check, the dilatancy and compaction-hardening trials (1 ms, at most 250 iterations) and the box of the compaction-hardening calibration (0.5 ms, 250 iterations)"
  },
  "scripts": {
@@ -792,7 +814,7 @@
   "Revision 3 runs use at most 1000 rheology iterations, except the plate sinkage predictions and checks of experiment E (250; 1000 changes them by less than 1 %), whose 0.25 ms calibrations use 1000; revisions 1 and 2 used 250 (Section 3.1 quantifies the difference).",
   "The compaction-hardening box of experiment E was chosen after seven parameter sets were simulated on the training methods 3 and 5 only (data/exploratory_runs.json, group plate_compaction_box); method 4 was not simulated with this material before the calibration."
  ],
- "revised": "2026-12-01",
+ "revised": "2026-12-02",
  "revisions": [
   {
    "date": "2026-11-26",
@@ -817,6 +839,10 @@
   {
    "date": "2026-12-01",
    "summary": "loam and moist-sand calibrations repeated at 0.25 ms; compaction-hardening calibration of the moist sand declared (running); time-step changes reported in observation scales (the paper had given them divided by sqrt(n))"
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "result of the compaction-hardening calibration of the moist sand (no feasible candidate)"
   }
  ],
  "videos": {

@@ -358,13 +358,19 @@ def figure_plate_sinkage():
         ("best friction–cohesion candidate, trained on method 4 (none feasible)", "D", 3.5, AMBER, AMBER),
     ]
     if compaction:
-        acceptance = data["compaction"].get("acceptance")
-        name = "compaction model" if released else "best compaction candidate"
+        record = data["compaction"]
         note = {"accepted": "accepted", "rejected_validation": "rejected in validation",
-                "rejected_training": "rejected in training", "no_feasible_candidate": "none feasible"}.get(acceptance)
-        entries.append((f"{name}{f' ({note})' if note else ''}: training", "s", 3.5, TEAL, TEAL))
-        if any(role == "holdout" for _, role in compaction.values()):
-            entries.append(("held out", "s", 3.5, "white", TEAL))
+                "rejected_training": "rejected in training", "no_feasible_candidate": "none feasible"}.get(
+            record.get("acceptance"))
+        note = f" ({note})" if note else ""
+        if released:
+            entries.append((f"compaction-hardening model{note}: training", "s", 3.5, TEAL, TEAL))
+            if any(role == "holdout" for _, role in compaction.values()):
+                entries.append(("held out", "s", 3.5, "white", TEAL))
+        else:
+            methods = " and ".join(str(m) for m in record["train_methods"])
+            entries.append((f"best compaction-hardening candidate, trained on methods {methods}{note}", "s", 3.5, TEAL,
+                            TEAL))
     marker_legend(figure, entries, ncol=2)
     save(figure, "plate-sinkage", "Plate sinkage in moist Cullinan sand.")
 

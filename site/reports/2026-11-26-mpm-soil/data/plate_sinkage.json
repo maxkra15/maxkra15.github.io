@@ -894,6 +894,295 @@
    5
   ]
  },
+ "compaction": {
+  "acceptance": "no_feasible_candidate",
+  "termination_reason": "generation_budget_exhausted",
+  "parameters": null,
+  "baseline_parameters": {
+   "friction": 0.5668461228867404,
+   "cohesion": 3000.0,
+   "yield_pressure": 200000.0,
+   "hardening": 15.0,
+   "reference_density": 1330.0
+  },
+  "validation": null,
+  "training_retest": null,
+  "identifiability": {
+   "rank": 5,
+   "raw_dimension": 5,
+   "conclusive": true,
+   "singular_values": [
+    65.20451653784002,
+    8.263959550136276,
+    3.5848765712725177,
+    1.938834970141935,
+    0.6271074451744696
+   ]
+  },
+  "numerical": {
+   "mode": "refinement",
+   "scope": "declared_refinements",
+   "passed": true,
+   "probes": [
+    {
+     "template": "458e3c45ae95f66263ab",
+     "feature_difference_max": 0.1241634322198264,
+     "passed": true
+    }
+   ],
+   "tolerance": 0.2886751345948129
+  },
+  "experiments": {
+   "plate_train": {
+    "role": "train",
+    "times": [
+     0.0,
+     1.0
+    ],
+    "reference": [
+     [
+      76.59857142857143,
+      100.29476190476191,
+      133.70666666666668,
+      218.41428571428574,
+      326.07761904761907,
+      418.99363636363637
+     ],
+     [
+      186.07142857142858,
+      340.6395238095237,
+      479.8866666666666,
+      543.6419047619047,
+      601.3333333333333,
+      659.9736363636363
+     ]
+    ],
+    "scale": 30.0,
+    "baseline": [
+     [
+      73.85045623779297,
+      81.43917846679688,
+      87.8513412475586,
+      100.1147689819336,
+      111.8545150756836,
+      120.63958740234375
+     ],
+     [
+      399.9139099121094,
+      444.1210021972656,
+      463.1749267578125,
+      526.2145385742188,
+      569.7778930664062,
+      610.7206420898438
+     ]
+    ],
+    "calibrated": null
+   },
+   "plate_holdout": {
+    "role": "validation",
+    "times": [
+     0.0
+    ],
+    "reference": [
+     [
+      132.80857142857144,
+      195.7195238095238,
+      265.8138095238095,
+      386.05666666666673,
+      480.1295238095238,
+      589.8390909090909
+     ]
+    ],
+    "scale": 30.0,
+    "baseline": null,
+    "calibrated": null
+   }
+  },
+  "run": "plate-compaction",
+  "numeric_settings": {
+   "voxel_size": 0.01,
+   "dt": 0.00025,
+   "speed": 0.05,
+   "settle_time": 0.2,
+   "max_iterations": 1000,
+   "tolerance": 1e-05,
+   "max_worlds": 4,
+   "half_width": 0.6,
+   "bed_depth": 0.5,
+   "gap": 0.002,
+   "max_depth": 0.08,
+   "plate_diameter": 0.15
+  },
+  "qualification": {
+   "dt_s": 0.00025,
+   "refined_dt_s": 0.000125,
+   "max_iterations": 1000,
+   "passed": true,
+   "limit_scales": 1.0,
+   "probes": [
+    {
+     "parameters": {
+      "friction": 0.5668461228867404,
+      "cohesion": 3000.0,
+      "yield_pressure": 200000.00000000006,
+      "hardening": 15.0,
+      "reference_density": 1330.0
+     },
+     "values": [
+      73.85,
+      81.44,
+      87.85,
+      100.11,
+      111.85,
+      120.64,
+      399.91,
+      444.12,
+      463.17,
+      526.21,
+      569.78,
+      610.72
+     ],
+     "values_refined": [
+      75.24,
+      82.84,
+      89.07,
+      101.31,
+      113.25,
+      122.15,
+      403.25,
+      446.57,
+      467.6,
+      529.46,
+      573.14,
+      612.65
+     ],
+     "max_change": 4.425628662109375,
+     "max_relative_change_pct": 1.8852287879606466,
+     "max_change_scales": 0.14752095540364588
+    },
+    {
+     "parameters": {
+      "friction": 0.525,
+      "cohesion": 2000.0,
+      "yield_pressure": 88913.9705019461,
+      "hardening": 7.476743906106102,
+      "reference_density": 1310.0
+     },
+     "values": [
+      27.06,
+      29.77,
+      33.23,
+      37.88,
+      42.89,
+      46.59,
+      79.01,
+      86.66,
+      93.7,
+      105.47,
+      116.5,
+      124.93
+     ],
+     "values_refined": [
+      27.77,
+      30.49,
+      33.98,
+      38.81,
+      43.87,
+      47.26,
+      80.53,
+      88.09,
+      95.03,
+      106.77,
+      118.1,
+      125.71
+     ],
+     "max_change": 1.6000289916992188,
+     "max_relative_change_pct": 2.6371741916664027,
+     "max_change_scales": 0.053334299723305854
+    },
+    {
+     "parameters": {
+      "friction": 0.675,
+      "cohesion": 6000.0,
+      "yield_pressure": 281170.66259517457,
+      "hardening": 16.71850762441054,
+      "reference_density": 1350.0
+     },
+     "values": [
+      109.27,
+      118.78,
+      132.54,
+      152.68,
+      168.86,
+      183.36,
+      871.39,
+      942.15,
+      1033.91,
+      1156.75,
+      1248.4,
+      1326.66
+     ],
+     "values_refined": [
+      111.2,
+      121.09,
+      134.77,
+      155.64,
+      169.94,
+      184.13,
+      878.78,
+      952.48,
+      1045.46,
+      1169.66,
+      1248.12,
+      1329.69
+     ],
+     "max_change": 12.9034423828125,
+     "max_relative_change_pct": 1.9463352616392982,
+     "max_change_scales": 0.43011474609374767
+    }
+   ]
+  },
+  "search_trials": 150,
+  "invalid_search_trials": 0,
+  "best_search_candidate": {
+   "trial": "trial-00013-00006",
+   "parameters": {
+    "friction": 0.7474433284544005,
+    "cohesion": 6992.070673565761,
+    "yield_pressure": 242405.27926713042,
+    "hardening": 7.750386870134901,
+    "reference_density": 1293.5707698122797
+   },
+   "objective": 9.696784960024841,
+   "normalized_rmse": 3.1139661141420345,
+   "max_error_scales": 6.556315540132068,
+   "train_predicted": [
+    [
+     131.1,
+     145.0,
+     163.4,
+     189.2,
+     209.5,
+     224.9
+    ],
+    [
+     382.8,
+     418.2,
+     467.2,
+     533.5,
+     584.6,
+     620.9
+    ]
+   ]
+  },
+  "train_methods": [
+   3,
+   5
+  ],
+  "holdout_methods": [
+   4
+  ]
+ },
  "checks": {
   "base": {
    "predicted": [
@@ -2143,6 +2432,6 @@
   80.0
  ],
  "sources_sha256": {
-  "summary.json": "5e9e4ef1689693adaf89a4fc53acefa36b3bdc556b90206960b344dad116cf2f"
+  "summary.json": "10e743a10e45dde50e847aea991dceb4d88fd9a6e2c95a9bbf32b31a7f3885a3"
  }
 }
