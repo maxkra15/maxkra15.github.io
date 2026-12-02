@@ -85,7 +85,7 @@
   <header><a href="../../" class="by">Maximilian Krause</a><a href="../../">Research reports</a></header>
   <main id="main">
     <div class="intro">
-      <p class="date">Research preview · <time datetime="2026-11-30">30 November 2026</time></p>
+      <p class="date">Research preview · <time datetime="2026-12-02">2 December 2026</time></p>
       <h1>Moving earth with AMMI</h1>
       <p class="lede"><strong>Autonomous Material Moving Intelligence</strong> coordinates machines working on the same terrain. In this simulated quarry, a truck and a wheel loader deliver material to a receiving pit. A terrain survey tells the fleet how much soil is still needed and where the excavator can move it.</p>
     </div>
@@ -99,7 +99,7 @@
     </figure>
     <p class="chapters"><strong>Jump to an action</strong> &nbsp; <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=0">0:00 First scoop</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=24">0:24 Pipe and second scoop</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=49.9">0:49 Truck tip</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=59.9">0:59 Two loader trips</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=91.9">1:31 Skid-steer cleanup</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=112.4">1:52 Measured fill</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-quarry-film-2026-11-30/ammi-quarry-150s-1080p.mp4#t=123.4">2:03 Grading sweep</a></p>
 
-    <nav aria-label="In this report"><a href="#architecture">How AMMI works</a><a href="#demo">Quarry demonstration</a><a href="#learning">RL and controllers</a><a href="#soil-model">Analytical soil</a><a href="#machines">Machines</a><a href="#research">Research context</a></nav>
+    <nav aria-label="In this report"><a href="#architecture">How AMMI works</a><a href="#demo">Quarry demonstration</a><a href="#alpasquad">AlpaSquad coordination</a><a href="#learning">RL and controllers</a><a href="#soil-model">Analytical soil</a><a href="#machines">Machines</a><a href="#research">Research context</a></nav>
 
     <section id="architecture">
       <h2>From a site plan to a bucket of soil</h2>
@@ -117,7 +117,7 @@
       <p>These measurements come from one headless run. In a separate three-machine run, the planner selected eight operations across an excavator, a truck and a skid steer. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-planner-mission.mp4">Watch the three-machine planner run · 34 s</a></p><p>The quarry film above uses an authored job sequence, local feedback and supervised finishing decisions. Its soil contacts and vehicle motions come from simulation.</p>
     </section>
 
-    <section id="studies"><h2>Inside the worksite</h2><p>Explore the fleet demonstration, the excavation learning task and the experiments that compare fast soil dynamics with particle simulation.</p></section>
+    <section id="studies"><h2>Inside the worksite</h2><p>Explore the fleet demonstration, a two-machine mission with a language-model director, the excavation learning task and the experiments that compare fast soil dynamics with particle simulation.</p></section>
     <details class="study" id="demo"><summary><span><span class="study-title">Quarry demonstration</span><span class="study-caption">Two excavator cuts, truck and loader deliveries, spill recovery and a measured final grade.</span></span></summary><div class="study-body">
     <section id="behaviors">
       <h2>The worksite in action</h2>
@@ -188,6 +188,30 @@
     </section>
 
     </div></details>
+<details class="study" id="alpasquad">
+  <summary><span><span class="study-title">AlpaSquad and a shared quarry mission</span><span class="study-caption">How an excavator and a truck agree on a handoff, and how AMMI checks that the soil arrived.</span></span></summary>
+  <div class="study-body">
+    <p>Ask the team to deliver one scoop to a marked pocket. The excavator knows what it lifted. The truck knows whether it is parked under the bucket. The director needs both observations to decide when to load, when to drive and when the job is done.</p>
+    <p>AlpaSquad is a framework for coordinating robots with different capabilities on a shared mission. AMMI accepts machine requests in its format through an adapter. In the live quarry trials, AMMI’s own coordinator ran GPT‑6.2 SOL in three roles, handing control to one role at a time. The local controllers read machine state and acted at 30 Hz.</p>
+    <h3>Who controls what?</h3>
+    <dl class="fleet">
+      <div><dt>Director</dt><dd>Reads the shared site board, assigns an objective to a machine and decides whether the measured result satisfies the operator’s request.</dd></div>
+      <div><dt>Excavator</dt><dd>Inspects its load, requests a cut and transfers soil to a waiting truck. In this experiment a controller selects a cut from the surveyed source and follows inverse-kinematic bucket targets.</dd></div>
+      <div><dt>Truck</dt><dd>Reserves the loading stand while stopped, signals readiness, releases the hold after loading, drives to the surveyed dock and tips. Its route follower uses pose and lidar feedback.</dd></div>
+      <div><dt>Shared worksite</dt><dd>Checks which machine can act and rejects a request based on a stale site revision. Loading also requires the truck’s active hold. Retrying a completed command with the same request ID returns its recorded result, preventing a second tip.</dd></div>
+    </dl>
+    <h3>One load, from cut to settlement</h3>
+    <div class="borrow-views">
+      <figure><a href="figures/alpasquad-cut.webp"><img src="figures/alpasquad-cut.webp" width="800" height="400" loading="lazy" alt="The excavator curls its bucket in the surveyed sand with the truck parked behind it."></a><figcaption>Cut the source and measure what the bucket lifts.</figcaption></figure>
+      <figure><a href="figures/alpasquad-load.webp"><img src="figures/alpasquad-load.webp" width="800" height="400" loading="lazy" alt="The excavator opens its bucket above the parked truck bed."></a><figcaption>The truck shares its loading hold. The excavator uses it to load that truck.</figcaption></figure>
+      <figure><a href="figures/alpasquad-tip.webp"><img src="figures/alpasquad-tip.webp" width="800" height="400" loading="lazy" alt="The truck tips sand into the narrow receiving pocket from its edge."></a><figcaption>After docking, tip once and count the tagged grains that settle inside.</figcaption></figure>
+    </div>
+    <p>These frames show Narrow Pocket, one of four held-out layouts. All 941 grains tagged in the truck bed reached the pocket, delivering <strong>315.05 kg</strong>. The closest tire stayed 0.31 m from the edge. Two other runs lifted less than the required 35 kg. On the fourth, a loaded truck reached the dock 5.88° off heading against a 5° limit, so the controller withheld tipping. Each layout ran once.</p>
+    <p>Tagging grains earlier answers a different question. In a separate Near Sand mission, the bucket lifted 466.04 kg. Of those original grains, 461.02 kg reached the bed and the same 461.02 kg settled in the pocket. This lets the director report how much of the excavated scoop arrived even when other soil is already present.</p>
+    <h3>How an external AlpaSquad team could share the site</h3>
+    <p>The next integration step is to connect an independently running AlpaSquad team to the same observations and machine tools. Its director could assign the haul while AMMI continues to own the vehicle controllers, loading hold and material accounting. A first comparison would repeat identical starts with each coordinator and measure original scoop mass delivered, docking failures and recoveries. Adding a second truck would then test whether two workers can contend for one loading stand, cancel an assignment and hand it over safely.</p>
+  </div>
+</details>
 <details class="study" id="learning">
   <summary><span><span class="study-title">RL and controller environments</span><span class="study-caption">What the policies observe, which movements they learn and how well they transfer.</span></span></summary>
   <div class="study-body">
