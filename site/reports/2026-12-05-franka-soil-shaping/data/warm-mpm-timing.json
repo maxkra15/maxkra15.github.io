@@ -1,0 +1,253 @@
+{
+  "solver": "streaming_mpm",
+  "source": "2f2723049b5edafdc2db39a2747d143ca331fd5f",
+  "flat_snapshot_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "population": {
+    "nodes": 12,
+    "gpus_per_node": 2,
+    "gpu_model": "NVIDIA L40",
+    "envs_per_gpu": 4,
+    "collection_steps_per_env": 8
+  },
+  "seed": 30214,
+  "configured_iterations": 5000,
+  "sample": {
+    "first_step_inclusive": 50,
+    "last_step_inclusive": 74,
+    "recorded": 25,
+    "rows": [
+      {
+        "Performance/learning_time": 0.05606698989868164,
+        "Loss/critic": 4.562263488769531,
+        "Loss/actor": 0.1541573703289032,
+        "_step": 50,
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4230546951293945
+      },
+      {
+        "_step": 51,
+        "Performance/steps_per_second": 531,
+        "Performance/collection_time": 1.395496129989624,
+        "Performance/learning_time": 0.04988718032836914,
+        "Loss/critic": 4.558227062225342,
+        "Loss/actor": 0.15170571208000183
+      },
+      {
+        "Performance/steps_per_second": 523,
+        "Performance/collection_time": 1.4214425086975098,
+        "Performance/learning_time": 0.046278953552246094,
+        "Loss/critic": 4.5603790283203125,
+        "Loss/actor": 0.1552734673023224,
+        "_step": 52
+      },
+      {
+        "_step": 53,
+        "Performance/steps_per_second": 520,
+        "Performance/collection_time": 1.4237151145935059,
+        "Performance/learning_time": 0.052160024642944336,
+        "Loss/critic": 4.560291290283203,
+        "Loss/actor": 0.1588711440563202
+      },
+      {
+        "_step": 54,
+        "Performance/steps_per_second": 525,
+        "Performance/collection_time": 1.4118521213531494,
+        "Performance/learning_time": 0.04984641075134277,
+        "Loss/critic": 4.55886173248291,
+        "Loss/actor": 0.16195443272590637
+      },
+      {
+        "_step": 55,
+        "Performance/steps_per_second": 525,
+        "Performance/collection_time": 1.4129652976989746,
+        "Performance/learning_time": 0.04800057411193848,
+        "Loss/critic": 4.559967994689941,
+        "Loss/actor": 0.16371870040893555
+      },
+      {
+        "Performance/steps_per_second": 526,
+        "Performance/collection_time": 1.4122397899627686,
+        "Performance/learning_time": 0.04770040512084961,
+        "Loss/critic": 4.556550025939941,
+        "Loss/actor": 0.16535766422748566,
+        "_step": 56
+      },
+      {
+        "_step": 57,
+        "Performance/steps_per_second": 529,
+        "Performance/collection_time": 1.4060029983520508,
+        "Performance/learning_time": 0.04438138008117676,
+        "Loss/critic": 4.554487705230713,
+        "Loss/actor": 0.16830730438232422
+      },
+      {
+        "Loss/actor": 0.16796477138996124,
+        "_step": 58,
+        "Performance/steps_per_second": 535,
+        "Performance/collection_time": 1.391754150390625,
+        "Performance/learning_time": 0.04308032989501953,
+        "Loss/critic": 4.5527873039245605
+      },
+      {
+        "Performance/steps_per_second": 525,
+        "Performance/collection_time": 1.4146323204040527,
+        "Performance/learning_time": 0.04619646072387695,
+        "Loss/critic": 4.545011520385742,
+        "Loss/actor": 0.17459967732429504,
+        "_step": 59
+      },
+      {
+        "Performance/learning_time": 0.05033135414123535,
+        "Loss/critic": 4.542270660400391,
+        "Loss/actor": 0.1736435890197754,
+        "_step": 60,
+        "Performance/steps_per_second": 532,
+        "Performance/collection_time": 1.390716314315796
+      },
+      {
+        "_step": 61,
+        "Performance/steps_per_second": 524,
+        "Performance/collection_time": 1.412285327911377,
+        "Performance/learning_time": 0.05095219612121582,
+        "Loss/critic": 4.545159339904785,
+        "Loss/actor": 0.17822173237800598
+      },
+      {
+        "Loss/actor": 0.18280711770057678,
+        "_step": 62,
+        "Performance/steps_per_second": 524,
+        "Performance/collection_time": 1.4194903373718262,
+        "Performance/learning_time": 0.04600024223327637,
+        "Loss/critic": 4.548665523529053
+      },
+      {
+        "Performance/steps_per_second": 527,
+        "Performance/collection_time": 1.4121384620666504,
+        "Performance/learning_time": 0.045063018798828125,
+        "Loss/critic": 4.5428667068481445,
+        "Loss/actor": 0.1803969442844391,
+        "_step": 63
+      },
+      {
+        "Performance/steps_per_second": 526,
+        "Performance/collection_time": 1.4119641780853271,
+        "Performance/learning_time": 0.04632902145385742,
+        "Loss/critic": 4.538835525512695,
+        "Loss/actor": 0.18605148792266846,
+        "_step": 64
+      },
+      {
+        "_step": 65,
+        "Performance/steps_per_second": 521,
+        "Performance/collection_time": 1.4246695041656494,
+        "Performance/learning_time": 0.047980546951293945,
+        "Loss/critic": 4.533702373504639,
+        "Loss/actor": 0.18666169047355652
+      },
+      {
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4301741123199463,
+        "Performance/learning_time": 0.04815220832824707,
+        "Loss/critic": 4.539093971252441,
+        "Loss/actor": 0.19164326786994934,
+        "_step": 66
+      },
+      {
+        "_step": 67,
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4278087615966797,
+        "Performance/learning_time": 0.049916744232177734,
+        "Loss/critic": 4.541731834411621,
+        "Loss/actor": 0.19411727786064148
+      },
+      {
+        "Loss/critic": 4.540203094482422,
+        "Loss/actor": 0.1943250149488449,
+        "_step": 68,
+        "Performance/steps_per_second": 520,
+        "Performance/collection_time": 1.4279210567474365,
+        "Performance/learning_time": 0.04703974723815918
+      },
+      {
+        "Loss/actor": 0.20083549618721008,
+        "_step": 69,
+        "Performance/steps_per_second": 520,
+        "Performance/collection_time": 1.4305012226104736,
+        "Performance/learning_time": 0.04510998725891113,
+        "Loss/critic": 4.533962249755859
+      },
+      {
+        "_step": 70,
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4296410083770752,
+        "Performance/learning_time": 0.048912763595581055,
+        "Loss/critic": 4.53647518157959,
+        "Loss/actor": 0.20222137868404388
+      },
+      {
+        "_step": 71,
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4306342601776123,
+        "Performance/learning_time": 0.048887014389038086,
+        "Loss/critic": 4.534505844116211,
+        "Loss/actor": 0.20114575326442719
+      },
+      {
+        "Performance/steps_per_second": 519,
+        "Performance/collection_time": 1.4306256771087646,
+        "Performance/learning_time": 0.049036264419555664,
+        "Loss/critic": 4.534947872161865,
+        "Loss/actor": 0.20695552229881287,
+        "_step": 72
+      },
+      {
+        "_step": 73,
+        "Performance/steps_per_second": 518,
+        "Performance/collection_time": 1.4318325519561768,
+        "Performance/learning_time": 0.0485684871673584,
+        "Loss/critic": 4.533600807189941,
+        "Loss/actor": 0.2047044038772583
+      },
+      {
+        "_step": 74,
+        "Performance/steps_per_second": 514,
+        "Performance/collection_time": 1.4444677829742432,
+        "Performance/learning_time": 0.049224853515625,
+        "Loss/critic": 4.534510135650635,
+        "Loss/actor": 0.20873451232910156
+      }
+    ],
+    "medians": {
+      "Performance/steps_per_second": 523,
+      "Performance/collection_time": 1.4214425086975098,
+      "Performance/learning_time": 0.04815220832824707,
+      "Loss/critic": 4.5428667068481445,
+      "Loss/actor": 0.1803969442844391,
+      "median_control_steps_per_s_per_gpu": 21.791666666666668
+    }
+  },
+  "history_locator": {
+    "entity": "nvidia-isaac",
+    "project": "franka_sandshape",
+    "run_id": "franka-soil-warm-mpm-1",
+    "performance_metric_keys": [
+      "Performance/steps_per_second",
+      "Performance/collection_time",
+      "Performance/learning_time",
+      "Loss/critic",
+      "Loss/actor"
+    ]
+  },
+  "latest_at_observation": {
+    "Capture/actor_graphs": 1,
+    "Capture/learner_graphs": 1,
+    "Capture/replay_graph": 1,
+    "Soil/completed_episodes": 95,
+    "Soil/final_mae_mm": 0.19251753370228566,
+    "Soil/initial_mae_mm": 0.13372027203440667,
+    "Soil/invalid_rate": 0,
+    "Soil/relative_improvement": -0.5649093113447491,
+    "Soil/success_rate": 0,
+    "_step": 138
+  }
+}

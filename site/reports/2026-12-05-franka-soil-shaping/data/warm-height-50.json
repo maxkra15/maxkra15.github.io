@@ -1,0 +1,63 @@
+{
+  "run_id": "franka-soil-warm-height-1",
+  "training_model": "height",
+  "scoring_model": "HeightField",
+  "iteration": 50,
+  "checkpoint_sha256": "ef13f53b63cb7751e0257300fbda7d52e4125d1cbcb92ba97940dddc64d13425",
+  "trained_actor_lr": 1e-07,
+  "primitive": {
+    "model": "HeightField",
+    "seed": 42,
+    "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+    "checkpoint_sha256": "ef13f53b63cb7751e0257300fbda7d52e4125d1cbcb92ba97940dddc64d13425",
+    "zero": {
+      "cases": 64,
+      "successes": 0,
+      "invalid": 0,
+      "initial_mae_mm": 0.15803688764572144,
+      "final_mae_mm": 0.15803690254688263,
+      "mean_relative_improvement": -7.078051567077637e-08
+    },
+    "teacher": {
+      "cases": 64,
+      "successes": 64,
+      "invalid": 0,
+      "initial_mae_mm": 0.15803688764572144,
+      "final_mae_mm": 0.00435993354767561,
+      "mean_relative_improvement": 0.97502601146698
+    },
+    "policy": {
+      "cases": 64,
+      "successes": 64,
+      "invalid": 0,
+      "initial_mae_mm": 0.15803688764572144,
+      "final_mae_mm": 0.046872202306985855,
+      "mean_relative_improvement": 0.6961658596992493
+    },
+    "shuffled": {
+      "cases": 64,
+      "successes": 3,
+      "invalid": 0,
+      "initial_mae_mm": 0.15803688764572144,
+      "final_mae_mm": 0.14826005697250366,
+      "mean_relative_improvement": -0.01155073195695877
+    }
+  },
+  "procedural_heldout": {
+    "model": "HeightField",
+    "controller": "integrated",
+    "split": "heldout",
+    "seed": 42,
+    "policy": "model_50.pt",
+    "checkpoint_sha256": "ef13f53b63cb7751e0257300fbda7d52e4125d1cbcb92ba97940dddc64d13425",
+    "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+    "mpm_window": null,
+    "n": 64,
+    "success_count": 0,
+    "invalid_count": 0,
+    "mean_initial_mae_mm": 0.1362632974050939,
+    "mean_final_mae_mm": 1.077672598999925
+  },
+  "procedural_zero_final_mm": 0.1362632989184931,
+  "procedural_cases_better_than_zero": 0
+}
