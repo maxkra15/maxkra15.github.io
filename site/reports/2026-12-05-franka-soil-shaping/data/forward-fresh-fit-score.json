@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "fit_cases": 192,
+  "updates": 10000,
+  "loss": 0.0006983541534282267,
+  "checkpoint_sha256": "086f28cdd55e3c49d88010fae1aad7b49c3d915a984adda3325bb7e0936846d2",
+  "zero": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.1580352932214737,
+    "final_mae_mm": 0.1580352932214737,
+    "mean_relative_improvement": -6.891787052154541e-08
+  },
+  "teacher": {
+    "cases": 64,
+    "successes": 64,
+    "invalid": 0,
+    "initial_mae_mm": 0.1580352932214737,
+    "final_mae_mm": 0.004274123348295689,
+    "mean_relative_improvement": 0.9757142066955566
+  },
+  "policy": {
+    "cases": 64,
+    "successes": 59,
+    "invalid": 0,
+    "initial_mae_mm": 0.1580352932214737,
+    "final_mae_mm": 0.049278706312179565,
+    "mean_relative_improvement": 0.6826906204223633
+  },
+  "shuffled": {
+    "cases": 64,
+    "successes": 4,
+    "invalid": 0,
+    "initial_mae_mm": 0.1580352932214737,
+    "final_mae_mm": 0.1568591296672821,
+    "mean_relative_improvement": -0.09149552881717682
+  }
+}

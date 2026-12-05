@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "checkpoint_sha256": "66d8aaacb16aee4c8f7ccab295630e35111b52e9f915e06e10162d5ee79e7706",
+  "zero": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15803688764572144,
+    "final_mae_mm": 0.15803690254688263,
+    "mean_relative_improvement": -7.078051567077637e-08
+  },
+  "teacher": {
+    "cases": 64,
+    "successes": 64,
+    "invalid": 0,
+    "initial_mae_mm": 0.15803688764572144,
+    "final_mae_mm": 0.004374377429485321,
+    "mean_relative_improvement": 0.9749350547790527
+  },
+  "policy": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15803688764572144,
+    "final_mae_mm": 0.1128896027803421,
+    "mean_relative_improvement": 0.25076985359191895
+  },
+  "shuffled": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15803688764572144,
+    "final_mae_mm": 0.14177487790584564,
+    "mean_relative_improvement": 0.103293776512146
+  }
+}

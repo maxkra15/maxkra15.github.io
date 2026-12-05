@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "curriculum": "forward",
+  "policy_method": "phase",
+  "num_envs": 256,
+  "fit_cases": 192,
+  "fit_updates_per_round": 2500,
+  "dagger_rounds": 3,
+  "tracking_jitter": 0.0,
+  "loss": null,
+  "training_rollouts": [],
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "zero": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15801380574703217,
+    "final_mae_mm": 0.15801382064819336,
+    "mean_relative_improvement": -6.51925802230835e-08
+  },
+  "teacher": {
+    "cases": 64,
+    "successes": 64,
+    "invalid": 0,
+    "initial_mae_mm": 0.15801380574703217,
+    "final_mae_mm": 0.004280414432287216,
+    "mean_relative_improvement": 0.9756539463996887
+  },
+  "policy": {
+    "cases": 64,
+    "successes": 63,
+    "invalid": 0,
+    "initial_mae_mm": 0.15801380574703217,
+    "final_mae_mm": 0.04659642279148102,
+    "mean_relative_improvement": 0.7035948038101196
+  },
+  "shuffled": {
+    "cases": 64,
+    "successes": 6,
+    "invalid": 0,
+    "initial_mae_mm": 0.15801380574703217,
+    "final_mae_mm": 0.15694758296012878,
+    "mean_relative_improvement": -0.09505409002304077
+  }
+}

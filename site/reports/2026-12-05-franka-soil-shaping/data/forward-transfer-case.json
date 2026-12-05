@@ -1,0 +1,24 @@
+{
+  "case_id": 192,
+  "full_bed_size_cm": [
+    56,
+    70
+  ],
+  "crop_x_cm": [
+    42.25,
+    65.0
+  ],
+  "crop_y_cm": [
+    -12.5,
+    10.0
+  ],
+  "shared_color_limits_mm": [
+    -12,
+    12
+  ],
+  "height_field_mae_mm": 0.030188575387001038,
+  "streaming_mpm_mae_mm": 0.07540156692266464,
+  "initial_mae_mm": 0.13632409274578094,
+  "height_field_controls": 125,
+  "mpm_controls": 240
+}

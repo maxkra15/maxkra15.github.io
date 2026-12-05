@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "30268f9208ff9281389dbb3b204610324f4b0a77301ecef196f88e8c2350403c",
+  "bed_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "target_sha256": "72bd638e77e69b47fbb465861c0080596802937f97645d5d503aeceab452fd83",
+  "case_ids": [
+    192,
+    213,
+    234,
+    255
+  ],
+  "N": 4,
+  "zero": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.11391083896160126,
+    "final_mae_mm": 0.11390991508960724,
+    "mean_relative_improvement": 6.3478946685791016e-06
+  },
+  "policy": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.11391083896160126,
+    "final_mae_mm": 0.0635388046503067,
+    "mean_relative_improvement": 0.4429647922515869
+  },
+  "teacher": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.11391083896160126,
+    "final_mae_mm": 0.06338757276535034,
+    "mean_relative_improvement": 0.4443857669830322
+  },
+  "shuffled": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.11391083896160126,
+    "final_mae_mm": 0.10974789410829544,
+    "mean_relative_improvement": 0.008977949619293213
+  }
+}
