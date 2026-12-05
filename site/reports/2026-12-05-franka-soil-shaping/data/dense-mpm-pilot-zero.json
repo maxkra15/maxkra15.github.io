@@ -1,0 +1,57 @@
+{
+  "model": "MPM",
+  "controller": "integrated",
+  "split": "heldout",
+  "seed": 42,
+  "policy": "zero",
+  "checkpoint_sha256": null,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "mpm_window": {
+    "particle_capacity_per_tray": 100000,
+    "footprint_budget_per_tray": 66000,
+    "samples_per_cell_edge": 2.0
+  },
+  "n": 4,
+  "success_count": 0,
+  "invalid_count": 0,
+  "mean_initial_mae_mm": 0.1278081964701414,
+  "mean_final_mae_mm": 0.12782415561378002,
+  "cases": [
+    {
+      "case": 0,
+      "family": 4,
+      "initial_mae_mm": 0.09466750174760818,
+      "final_mae_mm": 0.09468913823366165,
+      "success": false,
+      "invalid": false,
+      "controls": 240
+    },
+    {
+      "case": 1,
+      "family": 3,
+      "initial_mae_mm": 0.1807279735803604,
+      "final_mae_mm": 0.18075281381607056,
+      "success": false,
+      "invalid": false,
+      "controls": 240
+    },
+    {
+      "case": 2,
+      "family": 3,
+      "initial_mae_mm": 0.13949713110923767,
+      "final_mae_mm": 0.13950204849243164,
+      "success": false,
+      "invalid": false,
+      "controls": 240
+    },
+    {
+      "case": 3,
+      "family": 4,
+      "initial_mae_mm": 0.09634017944335938,
+      "final_mae_mm": 0.09635262191295624,
+      "success": false,
+      "invalid": false,
+      "controls": 240
+    }
+  ]
+}

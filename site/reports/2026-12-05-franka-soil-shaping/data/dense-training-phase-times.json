@@ -1,0 +1,58 @@
+{
+  "controls": 40,
+  "environments": 4,
+  "phase_control_range": [
+    65,
+    104
+  ],
+  "total_instrumented_wall_ms_per_control": 833.9849696800229,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "physics_owns_decimation": false,
+  "mean_per_control": {
+    "prepare joint commands and tile update": {
+      "calls_per_control": 1.0,
+      "event_ms": 1.8631367944180965,
+      "host_ms": 0.6910956217325293
+    },
+    "write joint targets": {
+      "calls_per_control": 4.0,
+      "event_ms": 0.023758399509824814,
+      "host_ms": 0.26803186046890914
+    },
+    "scene write": {
+      "calls_per_control": 4.0,
+      "event_ms": 0.038515200605615973,
+      "host_ms": 0.14342740323627368
+    },
+    "native rigid and MPM solve": {
+      "calls_per_control": 4.0,
+      "event_ms": 816.7660488128662,
+      "host_ms": 0.3485481720417738
+    },
+    "scene update": {
+      "calls_per_control": 4.0,
+      "event_ms": 0.032854399888310584,
+      "host_ms": 0.19252069323556498
+    },
+    "surface, reward and success": {
+      "calls_per_control": 1.0,
+      "event_ms": 0.5490871980786324,
+      "host_ms": 0.17669144581304863
+    },
+    "reward readout": {
+      "calls_per_control": 1.0,
+      "event_ms": 0.00035440000356175007,
+      "host_ms": 0.0004389192326925695
+    },
+    "eager reset scan": {
+      "calls_per_control": 1.0,
+      "event_ms": 13.867797660827637,
+      "host_ms": 828.2509972457774
+    },
+    "observation assembly": {
+      "calls_per_control": 1.0,
+      "event_ms": 0.03016800028271973,
+      "host_ms": 0.3401974798180163
+    }
+  }
+}
