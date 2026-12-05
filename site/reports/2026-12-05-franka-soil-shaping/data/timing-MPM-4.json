@@ -1,0 +1,59 @@
+{
+  "model": "MPM",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "envs": 4,
+  "controls_per_window": 8,
+  "first_window": 6,
+  "last_window": 13,
+  "transitions": 256,
+  "transitions_per_s": 39.273365480374615,
+  "collection_only_per_s": 39.416522511530175,
+  "capture_counts": {
+    "actor_graphs": 1.0,
+    "replay_graph": 1.0,
+    "learner_graphs": 0.0
+  },
+  "peak_process_mib": null,
+  "windows": [
+    {
+      "window": 6,
+      "collection_s": 0.8243005275726318,
+      "optimizer_s": 0.0029582977294921875
+    },
+    {
+      "window": 7,
+      "collection_s": 0.8049666881561279,
+      "optimizer_s": 0.002955913543701172
+    },
+    {
+      "window": 8,
+      "collection_s": 0.8044359683990479,
+      "optimizer_s": 0.0029604434967041016
+    },
+    {
+      "window": 9,
+      "collection_s": 0.8110077381134033,
+      "optimizer_s": 0.002959012985229492
+    },
+    {
+      "window": 10,
+      "collection_s": 0.8126139640808105,
+      "optimizer_s": 0.002959012985229492
+    },
+    {
+      "window": 11,
+      "collection_s": 0.8174455165863037,
+      "optimizer_s": 0.002960681915283203
+    },
+    {
+      "window": 12,
+      "collection_s": 0.8094363212585449,
+      "optimizer_s": 0.002958536148071289
+    },
+    {
+      "window": 13,
+      "collection_s": 0.8105316162109375,
+      "optimizer_s": 0.002962350845336914
+    }
+  ]
+}

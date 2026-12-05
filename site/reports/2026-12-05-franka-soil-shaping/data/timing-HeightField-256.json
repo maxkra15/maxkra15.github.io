@@ -1,0 +1,149 @@
+{
+  "model": "HeightField",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "envs": 256,
+  "controls_per_window": 8,
+  "first_window": 10,
+  "last_window": 35,
+  "transitions": 53248,
+  "transitions_per_s": 36570.03104431862,
+  "collection_only_per_s": 38811.433697005756,
+  "capture_counts": {
+    "actor_graphs": 2.0,
+    "replay_graph": 1.0,
+    "learner_graphs": 1.0
+  },
+  "peak_process_mib": null,
+  "windows": [
+    {
+      "window": 10,
+      "collection_s": 0.050844430923461914,
+      "optimizer_s": 0.004480838775634766
+    },
+    {
+      "window": 11,
+      "collection_s": 0.04916644096374512,
+      "optimizer_s": 0.0031409263610839844
+    },
+    {
+      "window": 12,
+      "collection_s": 0.04882550239562988,
+      "optimizer_s": 0.003099679946899414
+    },
+    {
+      "window": 13,
+      "collection_s": 0.06998705863952637,
+      "optimizer_s": 0.0035483837127685547
+    },
+    {
+      "window": 14,
+      "collection_s": 0.07478809356689453,
+      "optimizer_s": 0.0033636093139648438
+    },
+    {
+      "window": 15,
+      "collection_s": 0.049516916275024414,
+      "optimizer_s": 0.003098011016845703
+    },
+    {
+      "window": 16,
+      "collection_s": 0.04825258255004883,
+      "optimizer_s": 0.0030815601348876953
+    },
+    {
+      "window": 17,
+      "collection_s": 0.047112464904785156,
+      "optimizer_s": 0.0030815601348876953
+    },
+    {
+      "window": 18,
+      "collection_s": 0.046117305755615234,
+      "optimizer_s": 0.0031006336212158203
+    },
+    {
+      "window": 19,
+      "collection_s": 0.08079957962036133,
+      "optimizer_s": 0.0036890506744384766
+    },
+    {
+      "window": 20,
+      "collection_s": 0.0554661750793457,
+      "optimizer_s": 0.003463268280029297
+    },
+    {
+      "window": 21,
+      "collection_s": 0.0498502254486084,
+      "optimizer_s": 0.003130674362182617
+    },
+    {
+      "window": 22,
+      "collection_s": 0.04893207550048828,
+      "optimizer_s": 0.0031447410583496094
+    },
+    {
+      "window": 23,
+      "collection_s": 0.05038142204284668,
+      "optimizer_s": 0.0031461715698242188
+    },
+    {
+      "window": 24,
+      "collection_s": 0.05046796798706055,
+      "optimizer_s": 0.0032434463500976562
+    },
+    {
+      "window": 25,
+      "collection_s": 0.05252885818481445,
+      "optimizer_s": 0.0031518936157226562
+    },
+    {
+      "window": 26,
+      "collection_s": 0.07680678367614746,
+      "optimizer_s": 0.0031745433807373047
+    },
+    {
+      "window": 27,
+      "collection_s": 0.047910451889038086,
+      "optimizer_s": 0.003124713897705078
+    },
+    {
+      "window": 28,
+      "collection_s": 0.045775651931762695,
+      "optimizer_s": 0.0030841827392578125
+    },
+    {
+      "window": 29,
+      "collection_s": 0.05078744888305664,
+      "optimizer_s": 0.003070354461669922
+    },
+    {
+      "window": 30,
+      "collection_s": 0.05293750762939453,
+      "optimizer_s": 0.0031158924102783203
+    },
+    {
+      "window": 31,
+      "collection_s": 0.04185318946838379,
+      "optimizer_s": 0.003075838088989258
+    },
+    {
+      "window": 32,
+      "collection_s": 0.04670143127441406,
+      "optimizer_s": 0.003145456314086914
+    },
+    {
+      "window": 33,
+      "collection_s": 0.044858694076538086,
+      "optimizer_s": 0.0031502246856689453
+    },
+    {
+      "window": 34,
+      "collection_s": 0.04590177536010742,
+      "optimizer_s": 0.00308990478515625
+    },
+    {
+      "window": 35,
+      "collection_s": 0.04539680480957031,
+      "optimizer_s": 0.003093242645263672
+    }
+  ]
+}

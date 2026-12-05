@@ -1,0 +1,49 @@
+{
+  "mode": [
+    "zero",
+    "reference_tape"
+  ],
+  "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "episode_controls": 240,
+  "receipt_fields": [
+    "initial_goal_mae_mm",
+    "final_goal_mae_mm",
+    "success",
+    "invalid",
+    "controls"
+  ],
+  "receipts": [
+    [
+      0.09728267788887024,
+      0.18565352261066437,
+      0.0,
+      0.0,
+      240.0
+    ],
+    [
+      0.09728267788887024,
+      0.94761723279953,
+      0.0,
+      0.0,
+      240.0
+    ]
+  ],
+  "peak_any_abs_change_mm": [
+    11.411651611328125,
+    25.57242202758789
+  ],
+  "final_mean_abs_change_mm": [
+    0.10047226399183273,
+    0.85389643907547
+  ],
+  "graph_bindings": 1,
+  "tile_bindings": 2,
+  "episode_totals": [
+    2.0,
+    0.0,
+    0.0,
+    0.19456534087657928,
+    1.1332706809043884,
+    -9.649255275726318
+  ]
+}
