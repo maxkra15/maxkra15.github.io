@@ -1,0 +1,101 @@
+{
+  "controls_sha256": "224fa4f78de12694493038ab4dab0155736d696749b47e6ce757edd35d1deb45",
+  "dense_full_stream_matched_first_180_controls": true,
+  "warm_settle_beyond_tape_controls": 60,
+  "stream_final_after_settle": {
+    "peak_excavation_mm": -13.677854537963867,
+    "peak_deposition_mm": 8.982196807861328,
+    "n_excavation_beyond_2mm": 11,
+    "n_deposition_beyond_2mm": 13,
+    "sensed_cut_volume_ml": 45.98542022705078,
+    "sensed_fill_volume_ml": 35.50911331176758
+  },
+  "stream_peak_total_with_support": 61804,
+  "stream_population": 901320,
+  "rows": {
+    "32": {
+      "full": {
+        "peak_excavation_mm": -0.13761967420578003,
+        "peak_deposition_mm": -0.011660158634185791,
+        "n_excavation_beyond_2mm": 0,
+        "n_deposition_beyond_2mm": 0,
+        "sensed_cut_volume_ml": 15.659445762634277,
+        "sensed_fill_volume_ml": 0.0
+      },
+      "stream": {
+        "peak_excavation_mm": -0.0018104910850524902,
+        "peak_deposition_mm": 0.0,
+        "n_excavation_beyond_2mm": 0,
+        "n_deposition_beyond_2mm": 0,
+        "sensed_cut_volume_ml": 0.013397075235843658,
+        "sensed_fill_volume_ml": 0.0
+      },
+      "n_changed_union": 0,
+      "changed_rms_mm": 0,
+      "whole_mae_mm": 0.03991338983178139
+    },
+    "100": {
+      "full": {
+        "peak_excavation_mm": -15.71882152557373,
+        "peak_deposition_mm": 15.54897403717041,
+        "n_excavation_beyond_2mm": 14,
+        "n_deposition_beyond_2mm": 12,
+        "sensed_cut_volume_ml": 72.40620422363281,
+        "sensed_fill_volume_ml": 51.1785888671875
+      },
+      "stream": {
+        "peak_excavation_mm": -15.089936256408691,
+        "peak_deposition_mm": 16.752124786376953,
+        "n_excavation_beyond_2mm": 11,
+        "n_deposition_beyond_2mm": 14,
+        "sensed_cut_volume_ml": 49.464134216308594,
+        "sensed_fill_volume_ml": 61.27985382080078
+      },
+      "n_changed_union": 29,
+      "changed_rms_mm": 2.2120542526245117,
+      "whole_mae_mm": 0.11234484612941742
+    },
+    "128": {
+      "full": {
+        "peak_excavation_mm": -16.175188064575195,
+        "peak_deposition_mm": 8.650362014770508,
+        "n_excavation_beyond_2mm": 16,
+        "n_deposition_beyond_2mm": 11,
+        "sensed_cut_volume_ml": 70.700927734375,
+        "sensed_fill_volume_ml": 29.961074829101562
+      },
+      "stream": {
+        "peak_excavation_mm": -13.62346076965332,
+        "peak_deposition_mm": 9.136289596557617,
+        "n_excavation_beyond_2mm": 11,
+        "n_deposition_beyond_2mm": 14,
+        "sensed_cut_volume_ml": 43.606998443603516,
+        "sensed_fill_volume_ml": 36.038856506347656
+      },
+      "n_changed_union": 30,
+      "changed_rms_mm": 1.5464601516723633,
+      "whole_mae_mm": 0.09482748806476593
+    },
+    "180": {
+      "full": {
+        "peak_excavation_mm": -16.3593807220459,
+        "peak_deposition_mm": 8.453451156616211,
+        "n_excavation_beyond_2mm": 15,
+        "n_deposition_beyond_2mm": 11,
+        "sensed_cut_volume_ml": 70.6771011352539,
+        "sensed_fill_volume_ml": 29.099802017211914
+      },
+      "stream": {
+        "peak_excavation_mm": -13.677854537963867,
+        "peak_deposition_mm": 8.982196807861328,
+        "n_excavation_beyond_2mm": 11,
+        "n_deposition_beyond_2mm": 13,
+        "sensed_cut_volume_ml": 45.98529815673828,
+        "sensed_fill_volume_ml": 35.50911331176758
+      },
+      "n_changed_union": 28,
+      "changed_rms_mm": 1.4816110134124756,
+      "whole_mae_mm": 0.09066816419363022
+    }
+  }
+}

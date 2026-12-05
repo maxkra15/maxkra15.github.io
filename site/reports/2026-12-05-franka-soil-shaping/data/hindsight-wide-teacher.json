@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "num_envs": 256,
+  "fit_cases": 192,
+  "fit_updates_per_round": 2500,
+  "dagger_rounds": 3,
+  "loss": null,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "zero": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.1617889702320099,
+    "final_mae_mm": 0.1617889702320099,
+    "mean_relative_improvement": -7.450580596923828e-08
+  },
+  "teacher": {
+    "cases": 64,
+    "successes": 64,
+    "invalid": 0,
+    "initial_mae_mm": 0.1617889702320099,
+    "final_mae_mm": 0.00348487077280879,
+    "mean_relative_improvement": 0.9819494485855103
+  },
+  "policy": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.1617889702320099,
+    "final_mae_mm": 0.4222870469093323,
+    "mean_relative_improvement": -1.546822190284729
+  },
+  "shuffled": {
+    "cases": 64,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.1617889702320099,
+    "final_mae_mm": 0.5012822151184082,
+    "mean_relative_improvement": -2.5861735343933105
+  }
+}
