@@ -1,0 +1,33 @@
+{
+  "model": "HeightField",
+  "controller": "integrated",
+  "split": "heldout",
+  "seed": 42,
+  "policy": "model_199.pt",
+  "checkpoint_sha256": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66",
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "mpm_window": null,
+  "n": 64,
+  "success_count": 0,
+  "invalid_count": 0,
+  "mean_initial_mae_mm": 0.1362632974050939,
+  "mean_final_mae_mm": 1.1030067476676777,
+  "families": {
+    "4": {
+      "n": 32,
+      "success": 0,
+      "better_than_zero": 0,
+      "initial": 0.11917891330085695,
+      "final": 0.7812330869492143
+    },
+    "3": {
+      "n": 32,
+      "success": 0,
+      "better_than_zero": 0,
+      "initial": 0.15334768150933087,
+      "final": 1.424780408386141
+    }
+  },
+  "zero_mae_mm": 0.1362632989184931,
+  "better_than_zero": 0
+}

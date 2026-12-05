@@ -1,0 +1,46 @@
+{
+  "model": "HeightField",
+  "seed": 42,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "checkpoint_sha256": "dc40782e0d157c298ae9cd46a45666678523d0014890496fa4f97512283de6f4",
+  "zero": {
+    "cases": 128,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.17559054493904114,
+    "mean_relative_improvement": -7.264316082000732e-08
+  },
+  "teacher": {
+    "cases": 128,
+    "successes": 128,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.002499412978067994,
+    "mean_relative_improvement": 0.9874163866043091
+  },
+  "policy": {
+    "cases": 128,
+    "successes": 128,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.044777702540159225,
+    "mean_relative_improvement": 0.746729850769043
+  },
+  "shuffled": {
+    "cases": 128,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.17694351077079773,
+    "mean_relative_improvement": -0.053013384342193604
+  },
+  "opposite_bend": {
+    "cases": 128,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.14958947896957397,
+    "mean_relative_improvement": 0.15879185497760773
+  }
+}

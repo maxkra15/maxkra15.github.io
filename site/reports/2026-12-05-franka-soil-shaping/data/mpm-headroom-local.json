@@ -1,0 +1,230 @@
+{
+  "shared_gpu": "NVIDIA RTX PRO 6000 Blackwell, four dense trays, 50 real SAC windows each. Timed samples are final eight windows plus optimizer. Concurrent unrelated users varied; first wide run also overlapped a stress-control job. Process memory is measured independently; do not use local timings as isolated speedup.",
+  "source_fault": {
+    "workflow": "franka-soil-warm-mpm-1",
+    "rank": 14,
+    "world": 1,
+    "effective_seed": 30228,
+    "required": 102214,
+    "slots": 100000,
+    "last_logged_window": 278
+  },
+  "new_pool": 140000,
+  "footprint": 66000,
+  "small_sparse": [
+    16384,
+    1024,
+    32,
+    16
+  ],
+  "reference_pool": 100000,
+  "reference_sparse": [
+    65536,
+    2048,
+    128,
+    64
+  ],
+  "runs": {
+    "headroom": [
+      {
+        "envs": 4,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 615.71.09",
+        "model": "streaming_mpm",
+        "exit_code": 0,
+        "peak_process_mib": 5772,
+        "measured_last_windows": 8,
+        "controls_per_window": 32,
+        "collection_s": [
+          0.699,
+          0.564,
+          0.527,
+          0.543,
+          0.649,
+          0.662,
+          0.519,
+          0.526
+        ],
+        "optimizer_s": [
+          0.006,
+          0.004,
+          0.003,
+          0.003,
+          0.007,
+          0.008,
+          0.003,
+          0.008
+        ],
+        "actor_control_steps_s": 54.595862657283,
+        "e2e_control_steps_s": 54.11118156837878,
+        "other_processes": 7
+      },
+      {
+        "envs": 4,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 615.71.09",
+        "model": "streaming_mpm",
+        "exit_code": 0,
+        "peak_process_mib": 5772,
+        "measured_last_windows": 8,
+        "controls_per_window": 32,
+        "collection_s": [
+          0.955,
+          0.962,
+          0.992,
+          1.055,
+          0.973,
+          0.976,
+          0.962,
+          0.98
+        ],
+        "optimizer_s": [
+          0.012,
+          0.012,
+          0.008,
+          0.01,
+          0.008,
+          0.012,
+          0.009,
+          0.018
+        ],
+        "actor_control_steps_s": 32.59070655633355,
+        "e2e_control_steps_s": 32.225579053373615,
+        "other_processes": 4
+      }
+    ],
+    "wide": [
+      {
+        "envs": 4,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 615.71.09",
+        "model": "streaming_mpm",
+        "exit_code": 0,
+        "peak_process_mib": 9932,
+        "measured_last_windows": 8,
+        "controls_per_window": 32,
+        "collection_s": [
+          1.971,
+          1.986,
+          1.95,
+          1.977,
+          1.991,
+          1.936,
+          1.896,
+          1.942
+        ],
+        "optimizer_s": [
+          0.004,
+          0.007,
+          0.008,
+          0.008,
+          0.003,
+          0.008,
+          0.006,
+          0.004
+        ],
+        "actor_control_steps_s": 16.358872771423094,
+        "e2e_control_steps_s": 16.308848824616167,
+        "other_processes": 7
+      },
+      {
+        "envs": 4,
+        "hardware": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, 615.71.09",
+        "model": "streaming_mpm",
+        "exit_code": 0,
+        "peak_process_mib": 9932,
+        "measured_last_windows": 8,
+        "controls_per_window": 32,
+        "collection_s": [
+          3.141,
+          2.788,
+          2.99,
+          3.087,
+          3.086,
+          3.032,
+          2.941,
+          2.385
+        ],
+        "optimizer_s": [
+          0.015,
+          0.011,
+          0.016,
+          0.014,
+          0.014,
+          0.012,
+          0.008,
+          0.011
+        ],
+        "actor_control_steps_s": 10.91684434968017,
+        "e2e_control_steps_s": 10.870026750456457,
+        "other_processes": 6
+      }
+    ]
+  },
+  "stress": {
+    "reserve140-stress": {
+      "control": 216,
+      "peak": [
+        61804,
+        61804,
+        61804,
+        61804
+      ],
+      "total": [
+        901320,
+        901320,
+        901320,
+        901320
+      ],
+      "invalid_or_terminated": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "max_actual_tip_displacement_m": [
+        0.13960705697536469,
+        0.16976076364517212,
+        0.18988105654716492,
+        0.19992029666900635
+      ],
+      "max_surface_change_m": [
+        0.01380183920264244,
+        0.013004079461097717,
+        0.01361788809299469,
+        0.015626482665538788
+      ]
+    },
+    "reserve140-fast-stress": {
+      "control": 216,
+      "peak": [
+        65373,
+        64791,
+        75334,
+        68532
+      ],
+      "total": [
+        901320,
+        901320,
+        901320,
+        901320
+      ],
+      "invalid_or_terminated": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "max_actual_tip_displacement_m": [
+        0.14589345455169678,
+        0.17856405675411224,
+        0.19527709484100342,
+        0.20905368030071259
+      ],
+      "max_surface_change_m": [
+        0.025397077202796936,
+        0.021559294313192368,
+        0.027134642004966736,
+        0.01801402121782303
+      ]
+    }
+  },
+  "limitations": "Rapid-reversal stress at native controls exceeded 75,000. The exact failed stochastic trajectory and its particle state were not saved. Headroom above one observed fault does not ensure all future trajectories fit."
+}

@@ -1,0 +1,28 @@
+{
+  "checkpoint_sha256": "b2979116c49428c1461c03f27752a48148020d9577e09976ccf7d8af98f2b687",
+  "cases": 128,
+  "deterministic": {
+    "cases": 128,
+    "successes": 128,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.04543260484933853,
+    "mean_relative_improvement": 0.7433329820632935
+  },
+  "stochastic-42": {
+    "cases": 128,
+    "successes": 125,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.056463196873664856,
+    "mean_relative_improvement": 0.6773843765258789
+  },
+  "stochastic-71": {
+    "cases": 128,
+    "successes": 128,
+    "invalid": 0,
+    "initial_mae_mm": 0.17559054493904114,
+    "final_mae_mm": 0.056000322103500366,
+    "mean_relative_improvement": 0.6808170080184937
+  }
+}

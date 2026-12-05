@@ -1,0 +1,299 @@
+{
+  "workflow": "franka-soil-batch-scale-1",
+  "condition": "Five fresh processes in sequence on the same dedicated L40 each ran 50 native warm-start SAC windows, with eight real 30 Hz controls per world and four optimizer minibatches of 256 per window. Each throughput equals control transitions in windows 38 through 49 divided by measured native collection plus optimization time. Collection-only rate excludes optimization. Both exclude process startup. Changing the number of worlds changes the sampled transition-to-optimizer-update ratio. These rates do not measure sample efficiency or final policy quality. The MPM compact profile can overflow on broader physical motions.",
+  "config": {
+    "gpu": {
+      "uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "name": "NVIDIA L40",
+      "driver": "580.95.05",
+      "total_mib": 49140
+    },
+    "assets_sha256": {
+      "flat": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "checkpoint": "40da2776c19373611b42a025774254e88043b593d2e53449aabea69fca3739a4",
+      "goals": "dd5eef9f1d2576378fb4db70d3c35c46f615c8d641f16ab188c138defd90045c"
+    },
+    "source_revision": "2f2723049b5edafdc2db39a2747d143ca331fd5f",
+    "order": [
+      "M8",
+      "M4",
+      "H256",
+      "H512",
+      "H1024"
+    ],
+    "profiles": {
+      "M8": {
+        "model": "MPM",
+        "worlds": 8
+      },
+      "M4": {
+        "model": "MPM",
+        "worlds": 4
+      },
+      "H256": {
+        "model": "HeightField",
+        "worlds": 256
+      },
+      "H512": {
+        "model": "HeightField",
+        "worlds": 512
+      },
+      "H1024": {
+        "model": "HeightField",
+        "worlds": 1024
+      }
+    },
+    "footprint": 66000,
+    "SAC_updates_per_window": 4,
+    "minibatch": 256,
+    "steps_per_world_per_window": 8,
+    "slot_capacity": 75000,
+    "sparse": [
+      16384,
+      1024,
+      32,
+      16
+    ],
+    "seed": 42,
+    "native_windows_per_run": 50
+  },
+  "summary": {
+    "M8": {
+      "warm_control_steps_per_s": [
+        70.83563918096291
+      ],
+      "reported_peak_memory_mib": [
+        8010
+      ],
+      "peak_device_mib": [
+        8020
+      ],
+      "mean_warm_control_steps_per_s": 70.83563918096291
+    },
+    "M4": {
+      "warm_control_steps_per_s": [
+        77.06201083684527
+      ],
+      "reported_peak_memory_mib": [
+        5802
+      ],
+      "peak_device_mib": [
+        5812
+      ],
+      "mean_warm_control_steps_per_s": 77.06201083684527
+    },
+    "H256": {
+      "warm_control_steps_per_s": [
+        37867.48844375963
+      ],
+      "reported_peak_memory_mib": [
+        3442
+      ],
+      "peak_device_mib": [
+        3452
+      ],
+      "mean_warm_control_steps_per_s": 37867.48844375963
+    },
+    "H512": {
+      "warm_control_steps_per_s": [
+        71338.17126269956
+      ],
+      "reported_peak_memory_mib": [
+        3630
+      ],
+      "peak_device_mib": [
+        3640
+      ],
+      "mean_warm_control_steps_per_s": 71338.17126269956
+    },
+    "H1024": {
+      "warm_control_steps_per_s": [
+        118296.02888086642
+      ],
+      "reported_peak_memory_mib": [
+        3922
+      ],
+      "peak_device_mib": [
+        3932
+      ],
+      "mean_warm_control_steps_per_s": 118296.02888086642
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "profile": "M8",
+      "gpu_uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "baseline_device_mib": 1,
+      "exit_code": 0,
+      "process_elapsed_s": 263.81927555054426,
+      "peak_device_mib": 8020,
+      "peak_process_mib": 8010,
+      "reported_memory_mib": 8010,
+      "memory_basis": "matched trainer process group",
+      "steady": {
+        "iterations": [
+          38,
+          49
+        ],
+        "transitions": 768,
+        "collection_s": 10.794,
+        "optimizer_s": 0.048,
+        "collection_control_steps_per_s": 71.15063924402446,
+        "training_control_steps_per_s": 70.83563918096291
+      },
+      "last_capture_receipt": {
+        "iteration": 49,
+        "total_transitions": 3200,
+        "collection_s": 0.892,
+        "optimizer_s": 0.004,
+        "actor_graphs": 1,
+        "replay_graph": 1,
+        "learner_graphs": 1,
+        "episodes": 8.0,
+        "success_rate": 0.0,
+        "invalid_rate": 0.0
+      }
+    },
+    {
+      "run": 2,
+      "profile": "M4",
+      "gpu_uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "baseline_device_mib": 1,
+      "exit_code": 0,
+      "process_elapsed_s": 46.655278738588095,
+      "peak_device_mib": 5812,
+      "peak_process_mib": 5802,
+      "reported_memory_mib": 5802,
+      "memory_basis": "matched trainer process group",
+      "steady": {
+        "iterations": [
+          38,
+          49
+        ],
+        "transitions": 384,
+        "collection_s": 4.935,
+        "optimizer_s": 0.048,
+        "collection_control_steps_per_s": 77.8115501519757,
+        "training_control_steps_per_s": 77.06201083684527
+      },
+      "last_capture_receipt": {
+        "iteration": 49,
+        "total_transitions": 1600,
+        "collection_s": 0.409,
+        "optimizer_s": 0.004,
+        "actor_graphs": 1,
+        "replay_graph": 1,
+        "learner_graphs": 1,
+        "episodes": 4.0,
+        "success_rate": 0.0,
+        "invalid_rate": 0.0
+      }
+    },
+    {
+      "run": 3,
+      "profile": "H256",
+      "gpu_uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "baseline_device_mib": 1,
+      "exit_code": 0,
+      "process_elapsed_s": 47.93136738613248,
+      "peak_device_mib": 3452,
+      "peak_process_mib": 3442,
+      "reported_memory_mib": 3442,
+      "memory_basis": "matched trainer process group",
+      "steady": {
+        "iterations": [
+          38,
+          49
+        ],
+        "transitions": 24576,
+        "collection_s": 0.601,
+        "optimizer_s": 0.048,
+        "collection_control_steps_per_s": 40891.846921797005,
+        "training_control_steps_per_s": 37867.48844375963
+      },
+      "last_capture_receipt": {
+        "iteration": 49,
+        "total_transitions": 102400,
+        "collection_s": 0.048,
+        "optimizer_s": 0.004,
+        "actor_graphs": 1,
+        "replay_graph": 1,
+        "learner_graphs": 1,
+        "episodes": 256.0,
+        "success_rate": 0.0,
+        "invalid_rate": 0.0
+      }
+    },
+    {
+      "run": 4,
+      "profile": "H512",
+      "gpu_uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "baseline_device_mib": 1,
+      "exit_code": 0,
+      "process_elapsed_s": 19.05241784080863,
+      "peak_device_mib": 3640,
+      "peak_process_mib": 3630,
+      "reported_memory_mib": 3630,
+      "memory_basis": "matched trainer process group",
+      "steady": {
+        "iterations": [
+          38,
+          49
+        ],
+        "transitions": 49152,
+        "collection_s": 0.641,
+        "optimizer_s": 0.048,
+        "collection_control_steps_per_s": 76680.1872074883,
+        "training_control_steps_per_s": 71338.17126269956
+      },
+      "last_capture_receipt": {
+        "iteration": 49,
+        "total_transitions": 204800,
+        "collection_s": 0.053,
+        "optimizer_s": 0.004,
+        "actor_graphs": 1,
+        "replay_graph": 1,
+        "learner_graphs": 1,
+        "episodes": 512.0,
+        "success_rate": 0.0,
+        "invalid_rate": 0.0
+      }
+    },
+    {
+      "run": 5,
+      "profile": "H1024",
+      "gpu_uuid": "GPU-bb99b97c-21c1-f10d-a7ce-204e2b7b4879",
+      "baseline_device_mib": 1,
+      "exit_code": 0,
+      "process_elapsed_s": 20.18289690464735,
+      "peak_device_mib": 3932,
+      "peak_process_mib": 3922,
+      "reported_memory_mib": 3922,
+      "memory_basis": "matched trainer process group",
+      "steady": {
+        "iterations": [
+          38,
+          49
+        ],
+        "transitions": 98304,
+        "collection_s": 0.783,
+        "optimizer_s": 0.048,
+        "collection_control_steps_per_s": 125547.89272030651,
+        "training_control_steps_per_s": 118296.02888086642
+      },
+      "last_capture_receipt": {
+        "iteration": 49,
+        "total_transitions": 409600,
+        "collection_s": 0.064,
+        "optimizer_s": 0.004,
+        "actor_graphs": 1,
+        "replay_graph": 1,
+        "learner_graphs": 1,
+        "episodes": 1025.0,
+        "success_rate": 0.0009756,
+        "invalid_rate": 0.0
+      }
+    }
+  ]
+}

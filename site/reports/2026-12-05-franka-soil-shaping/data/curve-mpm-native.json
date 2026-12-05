@@ -1,0 +1,145 @@
+{
+  "model": "MPM",
+  "seed": 42,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "checkpoint_sha256": "e64ac015a5905fba109804c2f4fa8d132291da3963892ff953d3b02a05037b43",
+  "policy": {
+    "cases": 4,
+    "successes": 2,
+    "invalid": 0,
+    "initial_mae_mm": 0.09941008687019348,
+    "final_mae_mm": 0.0414431169629097,
+    "mean_relative_improvement": 0.5909059047698975
+  },
+  "teacher": {
+    "cases": 4,
+    "successes": 4,
+    "invalid": 0,
+    "initial_mae_mm": 0.09941008687019348,
+    "final_mae_mm": 0.009704705327749252,
+    "mean_relative_improvement": 0.8984041213989258
+  },
+  "zero": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.09941008687019348,
+    "final_mae_mm": 0.09940998256206512,
+    "mean_relative_improvement": 4.023313522338867e-07
+  },
+  "target_source": "heldout streaming MPM teacher",
+  "case_ids": [
+    512,
+    513,
+    638,
+    639
+  ],
+  "paired_opposite_bends": [
+    [
+      512,
+      513
+    ],
+    [
+      638,
+      639
+    ]
+  ],
+  "case_results": {
+    "policy": {
+      "initial_mae_mm": [
+        0.08373498916625977,
+        0.08262784034013748,
+        0.11493729799985886,
+        0.11634021997451782
+      ],
+      "final_mae_mm": [
+        0.031417012214660645,
+        0.02875605970621109,
+        0.05227137356996536,
+        0.0533280149102211
+      ],
+      "success": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        122,
+        122,
+        240,
+        240
+      ]
+    },
+    "teacher": {
+      "initial_mae_mm": [
+        0.08373498916625977,
+        0.08262784034013748,
+        0.11493729799985886,
+        0.11634021997451782
+      ],
+      "final_mae_mm": [
+        0.012591632083058357,
+        0.008506756275892258,
+        0.007057721260935068,
+        0.010662714019417763
+      ],
+      "success": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        121,
+        121,
+        121,
+        121
+      ]
+    },
+    "zero": {
+      "initial_mae_mm": [
+        0.08373498916625977,
+        0.08262784034013748,
+        0.11493729799985886,
+        0.11634021997451782
+      ],
+      "final_mae_mm": [
+        0.08373574912548065,
+        0.08262760192155838,
+        0.11493873596191406,
+        0.1163378581404686
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    }
+  }
+}
