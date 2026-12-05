@@ -1,0 +1,61 @@
+{
+  "model": "MPM",
+  "case_id": [
+    512,
+    513,
+    530,
+    531,
+    548,
+    549,
+    566,
+    567,
+    584,
+    585,
+    602,
+    603,
+    620,
+    621,
+    638,
+    639
+  ],
+  "heldout_sha256": "d56117d09ddbe62835051444c64dc297854d41d2fa945a81f326f1f0fece93c2",
+  "checkpoint_sha256": {
+    "learned": "f108341dfda9b4024e89b0a85e10b6221155aa9f4219c1e8cec506f2216a6e04"
+  },
+  "learned": {
+    "successes": 16,
+    "invalid": 0,
+    "cases": 16,
+    "initial_mae_mm": 0.09061305224895477,
+    "final_mae_mm": 0.017092283815145493,
+    "mean_relative_improvement": 0.8092172741889954,
+    "particles_range": [
+      901320,
+      901320
+    ]
+  },
+  "opposite_bend": {
+    "successes": 0,
+    "invalid": 0,
+    "cases": 16,
+    "initial_mae_mm": 0.09061305224895477,
+    "final_mae_mm": 0.07418080419301987,
+    "mean_relative_improvement": 0.18307706713676453,
+    "particles_range": [
+      901320,
+      901320
+    ]
+  },
+  "shuffled": {
+    "successes": 0,
+    "invalid": 0,
+    "cases": 16,
+    "initial_mae_mm": 0.09061305224895477,
+    "final_mae_mm": 0.08651186525821686,
+    "mean_relative_improvement": 0.04210015386343002,
+    "particles_range": [
+      901320,
+      901320
+    ]
+  }
+}

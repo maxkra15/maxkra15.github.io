@@ -3,7 +3,6 @@
   "step": 199,
   "model": "HeightField",
   "checkpoint_sha": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66",
-  "goal_sha": "2acbc8b12297a61883836cb7a6ccdc9fe3d9c6362d42661b634105b9aec78449",
   "episodes": 121462,
   "successes": 36865,
   "invalid": 0,
@@ -74,5 +73,7 @@
     "Soil/relative_improvement": -1.1286957075683948,
     "Soil/success_rate": 0.2968855262476033,
     "_step": 199
-  }
+  },
+  "evaluation_targets_sha256": "2acbc8b12297a61883836cb7a6ccdc9fe3d9c6362d42661b634105b9aec78449",
+  "training_goals_sha256": "1f801b962c6c20e59748066cfc5eb2003b9f28d7eb3348da9e328b531b1d40fc"
 }

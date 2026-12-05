@@ -1,0 +1,81 @@
+{
+  "job": "franka-soil-calibrated-mpm-1",
+  "step": 199,
+  "model": "MPM",
+  "checkpoint_sha": "f108341dfda9b4024e89b0a85e10b6221155aa9f4219c1e8cec506f2216a6e04",
+  "episodes": 540,
+  "successes": 271,
+  "invalid": 6,
+  "episode_windows": [
+    {
+      "Soil/invalid_rate": 0,
+      "_step": 24,
+      "Soil/completed_episodes": 36,
+      "Soil/success_rate": 1
+    },
+    {
+      "Soil/success_rate": 0.39285714285714285,
+      "Soil/invalid_rate": 0.011904761904761904,
+      "_step": 49,
+      "Soil/completed_episodes": 84
+    },
+    {
+      "_step": 74,
+      "Soil/completed_episodes": 58,
+      "Soil/success_rate": 0.39655172413793105,
+      "Soil/invalid_rate": 0.017241379310344827
+    },
+    {
+      "Soil/completed_episodes": 65,
+      "Soil/success_rate": 0.5230769230769231,
+      "Soil/invalid_rate": 0,
+      "_step": 99
+    },
+    {
+      "Soil/completed_episodes": 82,
+      "Soil/success_rate": 0.3902439024390244,
+      "Soil/invalid_rate": 0,
+      "_step": 124
+    },
+    {
+      "Soil/success_rate": 0.5,
+      "Soil/invalid_rate": 0.03225806451612903,
+      "_step": 149,
+      "Soil/completed_episodes": 62
+    },
+    {
+      "Soil/completed_episodes": 72,
+      "Soil/success_rate": 0.5833333333333334,
+      "Soil/invalid_rate": 0.027777777777777776,
+      "_step": 174
+    },
+    {
+      "_step": 199,
+      "Soil/completed_episodes": 81,
+      "Soil/success_rate": 0.49382716049382713,
+      "Soil/invalid_rate": 0
+    }
+  ],
+  "summary": {
+    "Capture/actor_graphs": 1,
+    "Capture/learner_graphs": 1,
+    "Capture/replay_graph": 1,
+    "Loss/actor": 0.01990615390241146,
+    "Loss/alpha": -0.0006711790920235217,
+    "Loss/critic": 4.278298377990723,
+    "MPM/particle_capacity": 140000,
+    "MPM/peak_particle_demand": 100606,
+    "Performance/collection_time": 0.4188716411590576,
+    "Performance/learning_time": 0.026162385940551758,
+    "Performance/steps_per_second": 1150,
+    "Soil/completed_episodes": 81,
+    "Soil/final_mae_mm": 0.08588450648074533,
+    "Soil/initial_mae_mm": 0.10986676867361422,
+    "Soil/invalid_rate": 0,
+    "Soil/relative_improvement": 0.2696699654614484,
+    "Soil/success_rate": 0.49382716049382713,
+    "_step": 199
+  },
+  "evaluation_targets_sha256": "d56117d09ddbe62835051444c64dc297854d41d2fa945a81f326f1f0fece93c2",
+  "training_goals_sha256": "a7d75f90fad08da6aed15b2d61e758c0dc9ccfa7f032b7537af24be431f6a149"
+}

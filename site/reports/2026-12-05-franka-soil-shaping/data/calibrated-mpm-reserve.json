@@ -1,0 +1,54 @@
+{
+  "ranks": 16,
+  "rank_reduction": "maximum",
+  "logged_windows": [
+    {
+      "_step": 0,
+      "MPM/peak_particle_demand": 61812,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "_step": 24,
+      "MPM/peak_particle_demand": 64825,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "_step": 49,
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "_step": 74,
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "MPM/particle_capacity": 140000,
+      "_step": 99,
+      "MPM/peak_particle_demand": 100606
+    },
+    {
+      "_step": 124,
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "_step": 149,
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000
+    },
+    {
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000,
+      "_step": 174
+    },
+    {
+      "_step": 199,
+      "MPM/peak_particle_demand": 100606,
+      "MPM/particle_capacity": 140000
+    }
+  ],
+  "peak_demand": 100606,
+  "capacity": 140000,
+  "last_index": 199
+}
