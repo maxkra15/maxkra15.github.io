@@ -1,0 +1,48 @@
+{
+  "checkpoint": {
+    "source": "b7e584869e748ff51e494a2ff596ba99ec4e399b",
+    "run_id": "franka-soil-dense-height-2",
+    "run_state": "finished",
+    "file": "model_4999.pt",
+    "bytes": 22495861,
+    "sha256": "dbe98ecd4c505b1026a463aaa16169d80f96fd63f4dcac25c8d5be697dff1b28",
+    "iteration": 4999
+  },
+  "heldout": {
+    "n": 64,
+    "seed": 42,
+    "initial_mm": 0.1362632974050939,
+    "policy_final_mm": 0.1362632989184931,
+    "zero_final_mm": 0.1362632989184931,
+    "policy_success": 0,
+    "zero_success": 0,
+    "policy_invalid": 0,
+    "zero_invalid": 0,
+    "paired_better": 0,
+    "paired_equal": 64
+  },
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "training_windows_with_episodes": 166,
+  "training_episodes_with_metrics": 1359872,
+  "training_successes": 0,
+  "training_invalid": 0,
+  "last_reported": {
+    "Capture/actor_graphs": 2,
+    "Capture/learner_graphs": 1,
+    "Capture/replay_graph": 1,
+    "Loss/actor": -0.2235473394393921,
+    "Loss/alpha": 0.016002202406525612,
+    "Loss/critic": 1.1522817611694336,
+    "Performance/collection_time": 0.04073333740234375,
+    "Performance/learning_time": 0.03693389892578125,
+    "Performance/steps_per_second": 843804,
+    "Soil/completed_episodes": 8192,
+    "Soil/final_mae_mm": 0.12194982512392016,
+    "Soil/initial_mae_mm": 0.10785038327139773,
+    "Soil/invalid_rate": 0,
+    "Soil/relative_improvement": -0.14389723589556525,
+    "Soil/success_rate": 0,
+    "_runtime": 509.055566134,
+    "_step": 4999
+  }
+}

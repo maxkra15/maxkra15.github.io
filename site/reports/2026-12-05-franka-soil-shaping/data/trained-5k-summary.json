@@ -1,0 +1,77 @@
+{
+  "run": {
+    "wandb_id": "franka-soil-shape-height-2",
+    "wandb_state": "finished",
+    "source": "59485a48327b05eb21cec538394d6a03fd1c56b9",
+    "seed": 30214,
+    "population": {
+      "nodes": 4,
+      "gpus_per_node": 4,
+      "gpu_model": "NVIDIA L40",
+      "envs_per_gpu": 256,
+      "collection_steps_per_env": 8
+    },
+    "flat_snapshot_sha256": "67921662c5372ecaaced68fc878bf92161f6b41e148b6cb08788aa49bca2a240",
+    "final_iteration_zero_based": 4999,
+    "total_iterations": 5000,
+    "collected_control_steps": 163840000,
+    "runtime_s_in_wandb": 465.545109828,
+    "last_reported_metrics": {
+      "Capture/actor_graphs": 2,
+      "Capture/learner_graphs": 1,
+      "Capture/replay_graph": 1,
+      "Loss/actor": -0.21993505954742432,
+      "Loss/alpha": 0.016007691621780396,
+      "Loss/critic": 1.1416130065917969,
+      "Performance/collection_time": 0.042145729064941406,
+      "Performance/learning_time": 0.02723860740661621,
+      "Performance/steps_per_second": 472267,
+      "Soil/completed_episodes": 4096,
+      "Soil/final_mae_mm": 0.11805974391609197,
+      "Soil/initial_mae_mm": 0.10795815721667168,
+      "Soil/invalid_rate": 0,
+      "Soil/relative_improvement": -0.09510354670055676,
+      "Soil/success_rate": 0,
+      "Training/mean_episode_length": 240,
+      "Training/mean_reward": -0.012410595811535217,
+      "_runtime": 465.545109828,
+      "_step": 4999
+    }
+  },
+  "checkpoint": {
+    "run_id": "franka-soil-shape-height-2",
+    "file": "model_4999.pt",
+    "bytes": 22495861,
+    "sha256": "df7aca23773a2c85b4f469310c3e6acf27bc13b2352abcc5c2bf0193780354f2",
+    "iteration": 4999
+  },
+  "indexed_training_episodes": {
+    "recorded_windows": 166,
+    "recorded_episodes": 679936,
+    "recorded_successes": 0,
+    "recorded_invalid": 0,
+    "max_recorded_rate": 0
+  },
+  "heldout": {
+    "seed": 42,
+    "num_cases": 64,
+    "split": "heldout",
+    "controller": "integrated",
+    "initial_mean_mae_mm": 0.1362632974050939,
+    "policy_final_mean_mae_mm": 0.13626329868566245,
+    "zero_final_mean_mae_mm": 0.13626329868566245,
+    "policy_success": 0,
+    "zero_success": 0,
+    "policy_invalid": 0,
+    "zero_invalid": 0,
+    "equal_final_errors": 64
+  },
+  "post_warmup_window_medians": {
+    "Performance/steps_per_second": 446212,
+    "Performance/collection_time": 0.04488801956176758,
+    "Performance/learning_time": 0.028476238250732422,
+    "Loss/critic": 4.515316963195801,
+    "Loss/actor": -0.05182227864861488,
+    "median_control_steps_per_s_per_gpu": 27888.25
+  }
+}

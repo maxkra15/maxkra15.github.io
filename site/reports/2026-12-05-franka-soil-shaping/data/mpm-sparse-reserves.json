@@ -1,0 +1,207 @@
+{
+  "gpu_model": "RTX PRO 6000 Blackwell Workstation Edition",
+  "trays": 4,
+  "seed": 42,
+  "training_windows": 44,
+  "time_last_windows": 8,
+  "footprint_particles": 66000,
+  "source": "https://github.com/maxkra15/IsaacLab/commit/2f2723049b5edafdc2db39a2747d143ca331fd5f",
+  "profiles": {
+    "default": {
+      "window_capacity": 100000,
+      "sparse_reserve_per_world": [
+        65536,
+        2048,
+        128,
+        64
+      ],
+      "training": {
+        "exit_code": 0,
+        "peak_process_mib": 9958,
+        "collection_s": [
+          2.425,
+          2.066,
+          2.256,
+          2.816,
+          2.586,
+          2.138,
+          2.189,
+          2.29
+        ],
+        "optimizer_s": [
+          0.013,
+          0.004,
+          0.012,
+          0.011,
+          0.012,
+          0.004,
+          0.011,
+          0.009
+        ],
+        "controls_per_window": 32,
+        "e2e_control_steps_s": 13.586668081944593
+      },
+      "diagonal_comparison": {
+        "tape_sha256": "68995b5348ce2dac2d5c75148d53afe1cc6bd363c2e3e4a429d41aa3b06988f5",
+        "goals": {
+          "100": {
+            "peak_ridge_mm": 10.52875804901123,
+            "peak_cut_mm": -14.774918556213379,
+            "n_ridge_cells_above_2mm": 8,
+            "changed_rms_mm": 2.0504584312438965,
+            "n_changed": 16,
+            "whole_mae_mm": 0.08555441349744797
+          },
+          "128": {
+            "peak_ridge_mm": 15.390254974365234,
+            "peak_cut_mm": -17.31603240966797,
+            "n_ridge_cells_above_2mm": 18,
+            "changed_rms_mm": 1.9047660827636719,
+            "n_changed": 32,
+            "whole_mae_mm": 0.09385766088962555
+          },
+          "180": {
+            "peak_ridge_mm": 9.363219261169434,
+            "peak_cut_mm": -16.3726806640625,
+            "n_ridge_cells_above_2mm": 15,
+            "changed_rms_mm": 1.1997556686401367,
+            "n_changed": 30,
+            "whole_mae_mm": 0.08401894569396973
+          },
+          "240": {
+            "peak_ridge_mm": 9.363219261169434,
+            "peak_cut_mm": -16.37342643737793,
+            "n_ridge_cells_above_2mm": 14,
+            "changed_rms_mm": 1.1832865476608276,
+            "n_changed": 33,
+            "whole_mae_mm": 0.11347682029008865
+          },
+          "312": {
+            "peak_ridge_mm": 9.363219261169434,
+            "peak_cut_mm": -16.547386169433594,
+            "n_ridge_cells_above_2mm": 28,
+            "changed_rms_mm": 1.19659423828125,
+            "n_changed": 58,
+            "whole_mae_mm": 0.139951691031456
+          },
+          "372": {
+            "peak_ridge_mm": 9.363219261169434,
+            "peak_cut_mm": -16.37342643737793,
+            "n_ridge_cells_above_2mm": 27
+          }
+        },
+        "window": {
+          "total_particles": 901320,
+          "hot_particles": 57032,
+          "cold_particles": 844288,
+          "initial_particles": 901320,
+          "support_particles": 15918,
+          "peak_hot_particles": 61812,
+          "modified_archived_tiles": 746,
+          "particle_loads": 559046,
+          "particle_evictions": 440210
+        },
+        "spill_kg": 0.0,
+        "total_material_points": 901320
+      }
+    },
+    "compact": {
+      "window_capacity": 75000,
+      "sparse_reserve_per_world": [
+        16384,
+        1024,
+        32,
+        16
+      ],
+      "training": {
+        "exit_code": 0,
+        "peak_process_mib": 5254,
+        "collection_s": [
+          1.223,
+          1.175,
+          1.214,
+          1.211,
+          1.221,
+          1.226,
+          1.436,
+          1.465
+        ],
+        "optimizer_s": [
+          0.02,
+          0.013,
+          0.017,
+          0.015,
+          0.014,
+          0.019,
+          0.024,
+          0.017
+        ],
+        "controls_per_window": 32,
+        "e2e_control_steps_s": 24.830261881668285
+      },
+      "diagonal_comparison": {
+        "tape_sha256": "68995b5348ce2dac2d5c75148d53afe1cc6bd363c2e3e4a429d41aa3b06988f5",
+        "goals": {
+          "100": {
+            "peak_ridge_mm": 10.552019119262695,
+            "peak_cut_mm": -15.339951515197754,
+            "n_ridge_cells_above_2mm": 8,
+            "changed_rms_mm": 2.218928337097168,
+            "n_changed": 16,
+            "whole_mae_mm": 0.08674930781126022
+          },
+          "128": {
+            "peak_ridge_mm": 15.352517127990723,
+            "peak_cut_mm": -17.294116973876953,
+            "n_ridge_cells_above_2mm": 17,
+            "changed_rms_mm": 2.3080058097839355,
+            "n_changed": 32,
+            "whole_mae_mm": 0.1022799015045166
+          },
+          "180": {
+            "peak_ridge_mm": 9.156562805175781,
+            "peak_cut_mm": -16.27826690673828,
+            "n_ridge_cells_above_2mm": 15,
+            "changed_rms_mm": 1.1593934297561646,
+            "n_changed": 30,
+            "whole_mae_mm": 0.08210258930921555
+          },
+          "240": {
+            "peak_ridge_mm": 9.156562805175781,
+            "peak_cut_mm": -16.294673919677734,
+            "n_ridge_cells_above_2mm": 14,
+            "changed_rms_mm": 1.1436973810195923,
+            "n_changed": 33,
+            "whole_mae_mm": 0.11207359284162521
+          },
+          "312": {
+            "peak_ridge_mm": 9.308963775634766,
+            "peak_cut_mm": -16.727298736572266,
+            "n_ridge_cells_above_2mm": 27,
+            "changed_rms_mm": 1.234373688697815,
+            "n_changed": 57,
+            "whole_mae_mm": 0.13805904984474182
+          },
+          "372": {
+            "peak_ridge_mm": 9.156562805175781,
+            "peak_cut_mm": -16.876020431518555,
+            "n_ridge_cells_above_2mm": 27
+          }
+        },
+        "window": {
+          "total_particles": 901320,
+          "hot_particles": 57032,
+          "cold_particles": 844288,
+          "initial_particles": 901320,
+          "support_particles": 15919,
+          "peak_hot_particles": 61812,
+          "modified_archived_tiles": 747,
+          "particle_loads": 576771,
+          "particle_evictions": 457935
+        },
+        "spill_kg": 0.0,
+        "total_material_points": 901320
+      }
+    }
+  }
+}
