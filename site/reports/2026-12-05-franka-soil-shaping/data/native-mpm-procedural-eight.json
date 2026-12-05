@@ -1,0 +1,189 @@
+{
+  "policy": {
+    "model": "MPM",
+    "controller": "integrated",
+    "split": "heldout",
+    "seed": 42,
+    "policy": "model_0.pt",
+    "checkpoint_sha256": "3523e0724bfff917863e13f52ab34c7859857322c30078afc5559c6d11ea8e2b",
+    "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+    "mpm_window": {
+      "particle_capacity_per_tray": 100000,
+      "footprint_budget_per_tray": 66000,
+      "samples_per_cell_edge": 2.0
+    },
+    "n": 8,
+    "success_count": 0,
+    "invalid_count": 1,
+    "mean_initial_mae_mm": 0.1377754844725132,
+    "mean_final_mae_mm": 0.466580705717206,
+    "cases": [
+      {
+        "case": 0,
+        "family": 4,
+        "initial_mae_mm": 0.09466750174760818,
+        "final_mae_mm": 0.12914340198040009,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 1,
+        "family": 3,
+        "initial_mae_mm": 0.1807279735803604,
+        "final_mae_mm": 0.1825520396232605,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 2,
+        "family": 3,
+        "initial_mae_mm": 0.13949713110923767,
+        "final_mae_mm": 1.0787622928619385,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 3,
+        "family": 4,
+        "initial_mae_mm": 0.09634017944335938,
+        "final_mae_mm": 0.15101371705532074,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 4,
+        "family": 4,
+        "initial_mae_mm": 0.0899292454123497,
+        "final_mae_mm": 0.3555452525615692,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 5,
+        "family": 3,
+        "initial_mae_mm": 0.21287621557712555,
+        "final_mae_mm": 0.23693253099918365,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 6,
+        "family": 3,
+        "initial_mae_mm": 0.15249016880989075,
+        "final_mae_mm": 0.8061750531196594,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 7,
+        "family": 4,
+        "initial_mae_mm": 0.13567546010017395,
+        "final_mae_mm": 0.7925213575363159,
+        "success": false,
+        "invalid": true,
+        "controls": 155
+      }
+    ]
+  },
+  "zero": {
+    "model": "MPM",
+    "controller": "integrated",
+    "split": "heldout",
+    "seed": 42,
+    "policy": "zero",
+    "checkpoint_sha256": null,
+    "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+    "mpm_window": {
+      "particle_capacity_per_tray": 100000,
+      "footprint_budget_per_tray": 66000,
+      "samples_per_cell_edge": 2.0
+    },
+    "n": 8,
+    "success_count": 0,
+    "invalid_count": 0,
+    "mean_initial_mae_mm": 0.1377754844725132,
+    "mean_final_mae_mm": 0.13779127970337868,
+    "cases": [
+      {
+        "case": 0,
+        "family": 4,
+        "initial_mae_mm": 0.09466750174760818,
+        "final_mae_mm": 0.09468913823366165,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 1,
+        "family": 3,
+        "initial_mae_mm": 0.1807279735803604,
+        "final_mae_mm": 0.18075281381607056,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 2,
+        "family": 3,
+        "initial_mae_mm": 0.13949713110923767,
+        "final_mae_mm": 0.13950204849243164,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 3,
+        "family": 4,
+        "initial_mae_mm": 0.09634017944335938,
+        "final_mae_mm": 0.09635262191295624,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 4,
+        "family": 4,
+        "initial_mae_mm": 0.0899292454123497,
+        "final_mae_mm": 0.08995413035154343,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 5,
+        "family": 3,
+        "initial_mae_mm": 0.21287621557712555,
+        "final_mae_mm": 0.21290090680122375,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 6,
+        "family": 3,
+        "initial_mae_mm": 0.15249016880989075,
+        "final_mae_mm": 0.1525019407272339,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      },
+      {
+        "case": 7,
+        "family": 4,
+        "initial_mae_mm": 0.13567546010017395,
+        "final_mae_mm": 0.13567663729190826,
+        "success": false,
+        "invalid": false,
+        "controls": 240
+      }
+    ]
+  },
+  "paired_cases_with_lower_final_mae_than_zero": 0
+}
