@@ -1,0 +1,225 @@
+{
+  "model": "MPM",
+  "seed": 42,
+  "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "checkpoint_sha256": "e64ac015a5905fba109804c2f4fa8d132291da3963892ff953d3b02a05037b43",
+  "zero": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.14960074424743652,
+    "final_mae_mm": 0.1495985984802246,
+    "mean_relative_improvement": 1.4320015907287598e-05
+  },
+  "teacher": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.14960074424743652,
+    "final_mae_mm": 0.07842256873846054,
+    "mean_relative_improvement": 0.4751739501953125
+  },
+  "policy": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.14960074424743652,
+    "final_mae_mm": 0.07686233520507812,
+    "mean_relative_improvement": 0.49096596240997314
+  },
+  "opposite_bend": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.14960074424743652,
+    "final_mae_mm": 0.12599001824855804,
+    "mean_relative_improvement": 0.16935531795024872
+  },
+  "shuffled": {
+    "cases": 4,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.14960074424743652,
+    "final_mae_mm": 0.1434457153081894,
+    "mean_relative_improvement": 0.048438072204589844
+  },
+  "target_source": "heldout HeightField teacher",
+  "case_ids": [
+    512,
+    513,
+    638,
+    639
+  ],
+  "paired_opposite_bends": [
+    [
+      512,
+      513
+    ],
+    [
+      638,
+      639
+    ]
+  ],
+  "case_results": {
+    "opposite_bend": {
+      "initial_mae_mm": [
+        0.11500369012355804,
+        0.11968506127595901,
+        0.17469733953475952,
+        0.1890169084072113
+      ],
+      "final_mae_mm": [
+        0.0866469293832779,
+        0.09664913266897202,
+        0.15021023154258728,
+        0.17045380175113678
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "policy": {
+      "initial_mae_mm": [
+        0.11500369012355804,
+        0.11968506127595901,
+        0.17469733953475952,
+        0.1890169084072113
+      ],
+      "final_mae_mm": [
+        0.05890342593193054,
+        0.056093405932188034,
+        0.08554694801568985,
+        0.10690554976463318
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "shuffled": {
+      "initial_mae_mm": [
+        0.11500369012355804,
+        0.11968506127595901,
+        0.17469733953475952,
+        0.1890169084072113
+      ],
+      "final_mae_mm": [
+        0.11345968395471573,
+        0.09837644547224045,
+        0.1909857988357544,
+        0.1709609478712082
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "teacher": {
+      "initial_mae_mm": [
+        0.11500369012355804,
+        0.11968506127595901,
+        0.17469733953475952,
+        0.1890169084072113
+      ],
+      "final_mae_mm": [
+        0.061492666602134705,
+        0.06251238286495209,
+        0.08937887847423553,
+        0.10030634701251984
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    "zero": {
+      "initial_mae_mm": [
+        0.11500369012355804,
+        0.11968506127595901,
+        0.17469733953475952,
+        0.1890169084072113
+      ],
+      "final_mae_mm": [
+        0.11500094085931778,
+        0.11968465894460678,
+        0.1746940314769745,
+        0.18901480734348297
+      ],
+      "success": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "invalid": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "controls": [
+        240,
+        240,
+        240,
+        240
+      ]
+    }
+  }
+}

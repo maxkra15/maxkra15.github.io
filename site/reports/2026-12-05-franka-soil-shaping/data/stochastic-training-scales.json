@@ -1,0 +1,76 @@
+{
+  "checkpoint_sha256": "40da2776c19373611b42a025774254e88043b593d2e53449aabea69fca3739a4",
+  "cases": 192,
+  "deterministic": {
+    "cases": 192,
+    "successes": 192,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.04612944647669792,
+    "mean_relative_improvement": 0.7071570158004761
+  },
+  "std-0.08-seed-42": {
+    "cases": 192,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.13673339784145355,
+    "mean_relative_improvement": 0.09639589488506317
+  },
+  "std-0.08-seed-71": {
+    "cases": 192,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.13477423787117004,
+    "mean_relative_improvement": 0.1053207516670227
+  },
+  "std-0.04-seed-42": {
+    "cases": 192,
+    "successes": 6,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.10027706623077393,
+    "mean_relative_improvement": 0.34731054306030273
+  },
+  "std-0.04-seed-71": {
+    "cases": 192,
+    "successes": 1,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.09998851269483566,
+    "mean_relative_improvement": 0.34911566972732544
+  },
+  "std-0.02-seed-42": {
+    "cases": 192,
+    "successes": 61,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.07603225857019424,
+    "mean_relative_improvement": 0.5061036348342896
+  },
+  "std-0.02-seed-71": {
+    "cases": 192,
+    "successes": 69,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.07586974650621414,
+    "mean_relative_improvement": 0.5069071054458618
+  },
+  "std-0.01-seed-42": {
+    "cases": 192,
+    "successes": 168,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.05809931084513664,
+    "mean_relative_improvement": 0.6268384456634521
+  },
+  "std-0.01-seed-71": {
+    "cases": 192,
+    "successes": 173,
+    "invalid": 0,
+    "initial_mae_mm": 0.15817628800868988,
+    "final_mae_mm": 0.05726448819041252,
+    "mean_relative_improvement": 0.6317607164382935
+  }
+}

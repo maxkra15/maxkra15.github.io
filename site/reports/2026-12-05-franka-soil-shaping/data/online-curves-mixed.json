@@ -1,0 +1,267 @@
+{
+  "task": "IsaacContrib-Franka-SandShape-HeightField",
+  "checkpoint_initial_sha256": "b2979116c49428c1461c03f27752a48148020d9577e09976ccf7d8af98f2b687",
+  "trays": 256,
+  "actor_lr": 1e-08,
+  "initial_exploration_std": 0.01,
+  "target_entropy_std": 0.01,
+  "initial_alpha": 0.0001,
+  "collection_noise": "held",
+  "max_windows": 1000,
+  "achieved_fraction": 0.5,
+  "registered_episodes": 9434,
+  "registered_successes": 2090,
+  "registered_invalid": 0,
+  "rows": [
+    {
+      "step": 24,
+      "episodes": 80,
+      "successes": 80,
+      "invalid": 0
+    },
+    {
+      "step": 49,
+      "episodes": 313,
+      "successes": 82,
+      "invalid": 0
+    },
+    {
+      "step": 74,
+      "episodes": 192,
+      "successes": 48,
+      "invalid": 0
+    },
+    {
+      "step": 99,
+      "episodes": 284,
+      "successes": 77,
+      "invalid": 0
+    },
+    {
+      "step": 124,
+      "episodes": 298,
+      "successes": 101,
+      "invalid": 0
+    },
+    {
+      "step": 149,
+      "episodes": 184,
+      "successes": 41,
+      "invalid": 0
+    },
+    {
+      "step": 174,
+      "episodes": 266,
+      "successes": 85,
+      "invalid": 0
+    },
+    {
+      "step": 199,
+      "episodes": 297,
+      "successes": 79,
+      "invalid": 0
+    },
+    {
+      "step": 224,
+      "episodes": 149,
+      "successes": 56,
+      "invalid": 0
+    },
+    {
+      "step": 249,
+      "episodes": 308,
+      "successes": 94,
+      "invalid": 0
+    },
+    {
+      "step": 274,
+      "episodes": 293,
+      "successes": 80,
+      "invalid": 0
+    },
+    {
+      "step": 299,
+      "episodes": 161,
+      "successes": 56,
+      "invalid": 0
+    },
+    {
+      "step": 324,
+      "episodes": 297,
+      "successes": 94,
+      "invalid": 0
+    },
+    {
+      "step": 349,
+      "episodes": 309,
+      "successes": 97,
+      "invalid": 0
+    },
+    {
+      "step": 374,
+      "episodes": 155,
+      "successes": 62,
+      "invalid": 0
+    },
+    {
+      "step": 399,
+      "episodes": 307,
+      "successes": 100,
+      "invalid": 0
+    },
+    {
+      "step": 424,
+      "episodes": 289,
+      "successes": 84,
+      "invalid": 0
+    },
+    {
+      "step": 449,
+      "episodes": 160,
+      "successes": 47,
+      "invalid": 0
+    },
+    {
+      "step": 474,
+      "episodes": 302,
+      "successes": 95,
+      "invalid": 0
+    },
+    {
+      "step": 499,
+      "episodes": 281,
+      "successes": 70,
+      "invalid": 0
+    },
+    {
+      "step": 524,
+      "episodes": 148,
+      "successes": 30,
+      "invalid": 0
+    },
+    {
+      "step": 549,
+      "episodes": 288,
+      "successes": 61,
+      "invalid": 0
+    },
+    {
+      "step": 574,
+      "episodes": 279,
+      "successes": 62,
+      "invalid": 0
+    },
+    {
+      "step": 599,
+      "episodes": 154,
+      "successes": 38,
+      "invalid": 0
+    },
+    {
+      "step": 624,
+      "episodes": 280,
+      "successes": 53,
+      "invalid": 0
+    },
+    {
+      "step": 649,
+      "episodes": 262,
+      "successes": 35,
+      "invalid": 0
+    },
+    {
+      "step": 674,
+      "episodes": 158,
+      "successes": 26,
+      "invalid": 0
+    },
+    {
+      "step": 699,
+      "episodes": 273,
+      "successes": 30,
+      "invalid": 0
+    },
+    {
+      "step": 724,
+      "episodes": 256,
+      "successes": 38,
+      "invalid": 0
+    },
+    {
+      "step": 749,
+      "episodes": 145,
+      "successes": 20,
+      "invalid": 0
+    },
+    {
+      "step": 774,
+      "episodes": 269,
+      "successes": 23,
+      "invalid": 0
+    },
+    {
+      "step": 799,
+      "episodes": 254,
+      "successes": 33,
+      "invalid": 0
+    },
+    {
+      "step": 824,
+      "episodes": 164,
+      "successes": 18,
+      "invalid": 0
+    },
+    {
+      "step": 849,
+      "episodes": 267,
+      "successes": 22,
+      "invalid": 0
+    },
+    {
+      "step": 874,
+      "episodes": 238,
+      "successes": 18,
+      "invalid": 0
+    },
+    {
+      "step": 899,
+      "episodes": 153,
+      "successes": 15,
+      "invalid": 0
+    },
+    {
+      "step": 924,
+      "episodes": 261,
+      "successes": 13,
+      "invalid": 0
+    },
+    {
+      "step": 949,
+      "episodes": 240,
+      "successes": 8,
+      "invalid": 0
+    },
+    {
+      "step": 974,
+      "episodes": 157,
+      "successes": 7,
+      "invalid": 0
+    },
+    {
+      "step": 999,
+      "episodes": 263,
+      "successes": 12,
+      "invalid": 0
+    }
+  ],
+  "checkpoint_200": {
+    "iter": 200,
+    "num_critic_updates": 804,
+    "num_env_steps": 1608
+  },
+  "checkpoint_999": {
+    "iter": 999,
+    "num_critic_updates": 4000,
+    "num_env_steps": 8000
+  }
+}

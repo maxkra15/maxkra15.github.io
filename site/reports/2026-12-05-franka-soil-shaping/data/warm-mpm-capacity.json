@@ -1,0 +1,13 @@
+{
+  "workflow": "franka-soil-warm-mpm-1",
+  "iteration_last_recorded": 278,
+  "node_rank": 7,
+  "global_rank": 14,
+  "tray_index": 1,
+  "max_reported_particle_demand": 102214,
+  "allocated_particle_slots_per_tray": 100000,
+  "nominal_tool_footprint_particles": 66000,
+  "grid_spacing_m": 0.006,
+  "material_samples_per_cell_edge": 2,
+  "native_exception": "GPU tile pager world 1: particle reserve exhausted, peak demand 102214, capacity 100000"
+}
