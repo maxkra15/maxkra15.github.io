@@ -1,26 +1,75 @@
 {
-  "before": {
-    "oblique": {
-      "cases": 16,
-      "successes": 12,
-      "invalid": 0
+  "selection": {
+    "selected_checkpoint": {
+      "snapshot": 250,
+      "checkpoint_sha256": "c68b9c93833fc81c64f7b596ab77b69785a0b8f60dce5799a66d3b9a6eeaefbb",
+      "cases": 8,
+      "successes": 0,
+      "invalid": 0,
+      "affected_mae_mm": 4.284242408048836
     },
-    "parallel": {
-      "cases": 16,
-      "successes": 11,
-      "invalid": 0
-    }
+    "metric": "Maximize strict validation successes, then minimize requested-cell MAE, then prefer earliest snapshot. No final target outcome used.",
+    "frozen_snapshot_ids": [
+      250,
+      1000,
+      2500,
+      5039
+    ]
   },
-  "5039": {
-    "oblique": {
-      "cases": 16,
-      "successes": 0,
-      "invalid": 0
+  "conditions": {
+    "before": {
+      "oblique": {
+        "completed": 12,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 1.3834212867618805,
+        "fill_coverage": 0.783558189868927,
+        "cut_coverage": 0.8341456651687622
+      },
+      "parallel": {
+        "completed": 11,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 1.7005107821796752,
+        "fill_coverage": 0.7442832589149475,
+        "cut_coverage": 0.8077512979507446
+      }
     },
-    "parallel": {
-      "cases": 16,
-      "successes": 0,
-      "invalid": 0
+    "250": {
+      "oblique": {
+        "completed": 0,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 4.382249918741032,
+        "fill_coverage": 1.8853590518119745e-05,
+        "cut_coverage": 0.0429936908185482
+      },
+      "parallel": {
+        "completed": 0,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 4.802456996137452,
+        "fill_coverage": 2.94279232093686e-08,
+        "cut_coverage": 0.039341531693935394
+      }
+    },
+    "5039": {
+      "oblique": {
+        "completed": 0,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 4.42413231641358,
+        "fill_coverage": 3.080931776366924e-07,
+        "cut_coverage": 0.014195402152836323
+      },
+      "parallel": {
+        "completed": 0,
+        "cases": 16,
+        "invalid": 0,
+        "affected_mae_mm": 4.847448331513134,
+        "fill_coverage": 2.869222441859165e-07,
+        "cut_coverage": 0.014609640464186668
+      }
     }
   }
 }
