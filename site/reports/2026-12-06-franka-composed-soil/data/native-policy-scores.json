@@ -1,0 +1,317 @@
+{
+  "composed": {
+    "heldout": {
+      "native": {
+        "cases": 48,
+        "successes": 46,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.04820028211300572,
+        "pass1_progress": 0.7722760650018851,
+        "pass2_progress": 0.7316715555886427
+      },
+      "height": {
+        "cases": 48,
+        "successes": 4,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.09323752702524264,
+        "pass1_progress": 0.5756071421007315,
+        "pass2_progress": 0.3534817124406497
+      },
+      "shuffled": {
+        "cases": 48,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.19056629575788975,
+        "pass1_progress": 0.16938702513774237,
+        "pass2_progress": 0.09714374815424283
+      },
+      "zero": {
+        "cases": 48,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.15639455756172538,
+        "pass1_progress": 0.00012409687042236328,
+        "pass2_progress": 2.4388233820597332e-05
+      },
+      "teacher": {
+        "cases": 48,
+        "successes": 48,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.012363373360130936,
+        "pass1_progress": 0.9623313111563524,
+        "pass2_progress": 0.8838910982012749
+      }
+    },
+    "parallel": {
+      "native": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.2063934225589037,
+        "pass1_progress": 0.10470708459615707,
+        "pass2_progress": 0.19813870638608932
+      },
+      "height": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.20937268808484077,
+        "pass1_progress": 0.2423946112394333,
+        "pass2_progress": -0.003918938338756561
+      },
+      "shuffled": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.23266697861254215,
+        "pass1_progress": 0.022346079349517822,
+        "pass2_progress": 0.05838771164417267
+      },
+      "zero": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.17329718731343746,
+        "pass1_progress": 0.00011514872312545776,
+        "pass2_progress": 3.63960862159729e-05
+      },
+      "teacher": {
+        "cases": 8,
+        "successes": 8,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.012594993924722075,
+        "pass1_progress": 0.9464812651276588,
+        "pass2_progress": 0.9245300740003586
+      }
+    }
+  },
+  "broad-head": {
+    "heldout": {
+      "native": {
+        "cases": 16,
+        "successes": 7,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.08220717741642147,
+        "pass1_progress": 0.5504526421427727,
+        "pass2_progress": 0.5727047361433506
+      },
+      "height": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.11469014314934611,
+        "pass1_progress": 0.3548147492110729,
+        "pass2_progress": 0.2976198121905327
+      },
+      "shuffled": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.22362886741757393,
+        "pass1_progress": -0.027700308710336685,
+        "pass2_progress": -0.02466195821762085
+      },
+      "zero": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.14986248267814517,
+        "pass1_progress": 9.112432599067688e-05,
+        "pass2_progress": 5.275756120681763e-05
+      },
+      "teacher": {
+        "cases": 16,
+        "successes": 16,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.010606101539451629,
+        "pass1_progress": 0.9547198265790939,
+        "pass2_progress": 0.9120522774755955
+      }
+    },
+    "parallel": {
+      "native": {
+        "cases": 16,
+        "successes": 5,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.08978782570920885,
+        "pass1_progress": 0.5555595867335796,
+        "pass2_progress": 0.5566231235861778
+      },
+      "height": {
+        "cases": 16,
+        "successes": 2,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.11343361134640872,
+        "pass1_progress": 0.44630447030067444,
+        "pass2_progress": 0.3982742577791214
+      },
+      "shuffled": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.21176889212802052,
+        "pass1_progress": 0.06298498436808586,
+        "pass2_progress": 0.08549411967396736
+      },
+      "zero": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.17356234695762396,
+        "pass1_progress": 9.178370237350464e-05,
+        "pass2_progress": 4.038587212562561e-05
+      },
+      "teacher": {
+        "cases": 16,
+        "successes": 16,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.011637624120339751,
+        "pass1_progress": 0.9561952278017998,
+        "pass2_progress": 0.9204533696174622
+      }
+    }
+  },
+  "broad-landmark": {
+    "heldout": {
+      "landmark": {
+        "cases": 16,
+        "successes": 11,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.05708872980903834,
+        "pass1_progress": 0.7435875684022903,
+        "pass2_progress": 0.6985148005187511
+      },
+      "shuffled": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.25025256630033255,
+        "pass1_progress": -0.09452259913086891,
+        "pass2_progress": -0.0439879335463047
+      },
+      "zero": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14986824849620461,
+        "final_mae_mm": 0.14986248267814517,
+        "pass1_progress": 9.112432599067688e-05,
+        "pass2_progress": 5.275756120681763e-05
+      }
+    },
+    "parallel": {
+      "landmark": {
+        "cases": 16,
+        "successes": 10,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.0769953359849751,
+        "pass1_progress": 0.6166479401290417,
+        "pass2_progress": 0.6548052430152893
+      },
+      "shuffled": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.2280620252713561,
+        "pass1_progress": 0.0055922530591487885,
+        "pass2_progress": 0.08502722531557083
+      },
+      "zero": {
+        "cases": 16,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.17357048206031322,
+        "final_mae_mm": 0.17356234695762396,
+        "pass1_progress": 9.178370237350464e-05,
+        "pass2_progress": 4.038587212562561e-05
+      }
+    },
+    "validation": {
+      "landmark": {
+        "cases": 8,
+        "successes": 6,
+        "invalid": 0,
+        "initial_mae_mm": 0.14928006008267403,
+        "final_mae_mm": 0.05414215521886945,
+        "pass1_progress": 0.702367976307869,
+        "pass2_progress": 0.7027460411190987
+      },
+      "shuffled": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14928006008267403,
+        "final_mae_mm": 0.19249907322227955,
+        "pass1_progress": 0.13629410415887833,
+        "pass2_progress": -0.07254059612751007
+      },
+      "zero": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.14928006008267403,
+        "final_mae_mm": 0.14927245862782001,
+        "pass1_progress": 9.878724813461304e-05,
+        "pass2_progress": 6.608664989471436e-05
+      }
+    }
+  },
+  "composed-sac": {
+    "heldout": {
+      "online": {
+        "cases": 48,
+        "successes": 46,
+        "invalid": 0,
+        "initial_mae_mm": 0.15639958732451,
+        "final_mae_mm": 0.04757403597856561,
+        "pass1_progress": 0.7726446104546388,
+        "pass2_progress": 0.741254078845183
+      }
+    },
+    "parallel": {
+      "online": {
+        "cases": 8,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.1733030043542385,
+        "final_mae_mm": 0.20873072370886803,
+        "pass1_progress": 0.07561130821704865,
+        "pass2_progress": 0.19238512217998505
+      }
+    }
+  },
+  "broad-retention": {
+    "heldout": {
+      "landmark": {
+        "cases": 48,
+        "successes": 47,
+        "final_mae_mm": 0.04058,
+        "invalid": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+  "stage_case_ids": [
+    [
+      267000,
+      267001,
+      267002,
+      267003,
+      267004,
+      267005,
+      267006,
+      267007,
+      267008,
+      267009,
+      267010,
+      267011,
+      267012,
+      267013,
+      267014,
+      267015,
+      267016,
+      267017,
+      267018,
+      267019,
+      267020,
+      267021,
+      267022,
+      267023
+    ],
+    [
+      289001,
+      289038,
+      289075,
+      289112,
+      289149,
+      289186,
+      289223,
+      289260,
+      289297,
+      289334,
+      289371,
+      289408,
+      289445,
+      289482,
+      289519,
+      289556,
+      289593,
+      289630,
+      289667,
+      289704,
+      289741,
+      289778,
+      289815,
+      289852
+    ]
+  ],
+  "controls_per_stage": 216,
+  "goal_frame": "absolute",
+  "teacher": {
+    "stages": [
+      {
+        "successes": 24,
+        "invalid": 0,
+        "mean_error_reduction": 1.0
+      },
+      {
+        "successes": 24,
+        "invalid": 0,
+        "mean_error_reduction": 1.0
+      }
+    ],
+    "both_stages": 24
+  },
+  "policy": {
+    "stages": [
+      {
+        "successes": 21,
+        "invalid": 0,
+        "mean_error_reduction": 0.6952033042907715
+      },
+      {
+        "successes": 0,
+        "invalid": 0,
+        "mean_error_reduction": -0.32926225662231445
+      }
+    ],
+    "both_stages": 0
+  },
+  "wrong-second": {
+    "stages": [
+      {
+        "successes": 21,
+        "invalid": 0,
+        "mean_error_reduction": 0.6953460574150085
+      },
+      {
+        "successes": 0,
+        "invalid": 0,
+        "mean_error_reduction": -0.8574618101119995
+      }
+    ],
+    "both_stages": 0
+  },
+  "hold-second": {
+    "stages": [
+      {
+        "successes": 21,
+        "invalid": 0,
+        "mean_error_reduction": 0.6951292753219604
+      },
+      {
+        "successes": 0,
+        "invalid": 0,
+        "mean_error_reduction": -0.24118825793266296
+      }
+    ],
+    "both_stages": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "job": "franka-soil-generalist-sac-1",
+  "windows": 160,
+  "gpus": 8,
+  "episode_windows": [
+    {
+      "_step": 24,
+      "Soil/completed_episodes": 13,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 1
+    },
+    {
+      "_step": 49,
+      "Soil/completed_episodes": 25,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.24
+    },
+    {
+      "_step": 74,
+      "Soil/completed_episodes": 31,
+      "Soil/invalid_rate": 0.03225806451612903,
+      "Soil/success_rate": 0.45161290322580644
+    },
+    {
+      "_step": 99,
+      "Soil/completed_episodes": 29,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.6206896551724138
+    },
+    {
+      "_step": 124,
+      "Soil/completed_episodes": 37,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.4594594594594595
+    },
+    {
+      "_step": 149,
+      "Soil/completed_episodes": 30,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.4666666666666667
+    }
+  ],
+  "episodes": 165,
+  "successes": 82,
+  "invalid": 1,
+  "episode_counts_through_window": 150,
+  "median_aggregate_rate": 327,
+  "median_per_gpu_rate": 40.875,
+  "initial_optimizer_window": 31,
+  "optimizer_windows": 129,
+  "terminal_summary": {
+    "Capture/actor_graphs": 1,
+    "Capture/learner_graphs": 1,
+    "Capture/replay_graph": 1,
+    "Loss/actor": 0.9162937998771667,
+    "Loss/alpha": -0.014258548617362976,
+    "Loss/critic": 4.40087890625,
+    "MPM/particle_capacity": 160000,
+    "MPM/peak_particle_demand": 69346,
+    "Performance/collection_time": 0.834709644317627,
+    "Performance/learning_time": 0.006985664367675781,
+    "Performance/steps_per_second": 304,
+    "Soil/completed_episodes": 30,
+    "Soil/final_mae_mm": 0.1528847069789966,
+    "Soil/initial_mae_mm": 0.12637836063901584,
+    "Soil/invalid_rate": 0,
+    "Soil/relative_improvement": -0.2903461456298828,
+    "Soil/success_rate": 0.4666666666666667
+  },
+  "url": "https://wandb.ai/nvidia-isaac/franka_sandshape/runs/franka-soil-generalist-sac-1"
+}
