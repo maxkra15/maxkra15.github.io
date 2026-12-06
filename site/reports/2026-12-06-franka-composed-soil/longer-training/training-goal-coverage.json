@@ -1,0 +1,113 @@
+{
+  "method": "Offline comparison of target displacements in the common tray frame on a fixed flat bed. For each target, exhaustively choose the single physical training endpoint with smallest L1 error; threshold only overall progress. Does not score actors, test physical reachability, allow transformation, or require pass-region coverage.",
+  "table": [
+    {
+      "family": "analytic forks",
+      "n": 32,
+      "median_peak_cut_mm": 10.893815994262695,
+      "median_peak_fill_mm": 6.899982452392578,
+      "median_requested_cells": 30.0,
+      "matched": {
+        "7680": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": -0.4508182126957512,
+            "q10": -0.8752386759166398,
+            "q90": -0.05350231468630622,
+            "mean": -0.5051205932664231
+          },
+          "cases_meeting_whole_bed_55pct": 0
+        },
+        "19200": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": -0.392637530252814,
+            "q10": -0.849506561930458,
+            "q90": -0.03762264870781144,
+            "mean": -0.4659976769089692
+          },
+          "cases_meeting_whole_bed_55pct": 0
+        }
+      }
+    },
+    {
+      "family": "analytic corners",
+      "n": 32,
+      "median_peak_cut_mm": 8.466049194335938,
+      "median_peak_fill_mm": 5.912600517272949,
+      "median_requested_cells": 28.5,
+      "matched": {
+        "7680": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": -0.8947257657280309,
+            "q10": -1.3249022980464764,
+            "q90": -0.23682980365441378,
+            "mean": -0.8365219963635715
+          },
+          "cases_meeting_whole_bed_55pct": 0
+        },
+        "19200": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": -0.8411886762107704,
+            "q10": -1.3014899394834585,
+            "q90": -0.18911127284091653,
+            "mean": -0.7929383665945002
+          },
+          "cases_meeting_whole_bed_55pct": 0
+        }
+      }
+    },
+    {
+      "family": "oblique",
+      "n": 256,
+      "median_peak_cut_mm": 12.721059799194336,
+      "median_peak_fill_mm": 11.320043563842773,
+      "median_requested_cells": 39.0,
+      "matched": {
+        "7680": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": 0.6393817293037178,
+            "q10": 0.5502844074109694,
+            "q90": 0.7216250046528253,
+            "mean": 0.6366134866309667
+          },
+          "cases_meeting_whole_bed_55pct": 230
+        },
+        "19200": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": 0.6799006262779285,
+            "q10": 0.5983285815290738,
+            "q90": 0.7639001476968255,
+            "mean": 0.679982667957026
+          },
+          "cases_meeting_whole_bed_55pct": 246
+        }
+      }
+    },
+    {
+      "family": "parallel",
+      "n": 256,
+      "median_peak_cut_mm": 12.348855018615723,
+      "median_peak_fill_mm": 11.391196250915527,
+      "median_requested_cells": 41.0,
+      "matched": {
+        "7680": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": 0.5911121196710056,
+            "q10": 0.49823362171419716,
+            "q90": 0.6674659207511218,
+            "mean": 0.5837709367672415
+          },
+          "cases_meeting_whole_bed_55pct": 183
+        },
+        "19200": {
+          "max_achievable_progress_for_fixed_retrieval": {
+            "median": 0.6220242884834413,
+            "q10": 0.5419491787175501,
+            "q90": 0.6948647401072849,
+            "mean": 0.6178897264532668
+          },
+          "cases_meeting_whole_bed_55pct": 225
+        }
+      }
+    }
+  ]
+}

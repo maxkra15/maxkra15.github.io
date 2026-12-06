@@ -1,0 +1,216 @@
+{
+  "qualified_demonstrations": 16363,
+  "requested_demonstrations": 16384,
+  "selected_update": 32000,
+  "checkpoint_sha256": "b03eaf26cc31be121a250dfcb24e20058526b8fe34363b27474c9b79a00958d3",
+  "panels": {
+    "original": {
+      "n": 128,
+      "old_sha256": "563c05907174a40698add69085969bae18c5e513a9dcc457627a0bdb12feeaa9",
+      "new_sha256": "b03eaf26cc31be121a250dfcb24e20058526b8fe34363b27474c9b79a00958d3",
+      "bed_sha": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "target_sha256": "bc71ed6247778735e77cf03a60ef091df02b93718fad5979022bcff468866720",
+      "conditions": {
+        "hold": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 0.25658990489318967,
+          "requested_mae_mm": 5.812462419271469,
+          "mean_progress": 0.0,
+          "success_by_family": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "old": {
+          "success": 1,
+          "invalid": 0,
+          "full_mae_mm": 1.037911046296358,
+          "requested_mae_mm": 6.652425043284893,
+          "mean_progress": -3.306257724761963,
+          "success_by_family": {
+            "0": 0,
+            "1": 0,
+            "2": 1
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "new": {
+          "success": 120,
+          "invalid": 0,
+          "full_mae_mm": 0.0474142434541136,
+          "requested_mae_mm": 0.9050656808540225,
+          "mean_progress": 0.816473662853241,
+          "success_by_family": {
+            "0": 43,
+            "1": 42,
+            "2": 35
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "teacher": {
+          "success": 128,
+          "invalid": 0,
+          "full_mae_mm": 0.00652304424875183,
+          "requested_mae_mm": 0.13550663425121456,
+          "mean_progress": 0.9765450954437256,
+          "success_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        }
+      }
+    },
+    "mapped": {
+      "n": 128,
+      "old_sha256": "563c05907174a40698add69085969bae18c5e513a9dcc457627a0bdb12feeaa9",
+      "new_sha256": "b03eaf26cc31be121a250dfcb24e20058526b8fe34363b27474c9b79a00958d3",
+      "bed_sha": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "target_sha256": "f042e6d5a998f75ebf51e222195de610e3a2fcb2dce685f6a2eec62754e2ea12",
+      "conditions": {
+        "hold": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 0.2913766074925661,
+          "requested_mae_mm": 5.720186047255993,
+          "mean_progress": 0.0,
+          "success_by_family": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "old": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 1.2648121919482946,
+          "requested_mae_mm": 7.015394978225231,
+          "mean_progress": -3.49424409866333,
+          "success_by_family": {
+            "0": 0,
+            "1": 0,
+            "2": 0
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "new": {
+          "success": 80,
+          "invalid": 0,
+          "full_mae_mm": 0.11067677405662835,
+          "requested_mae_mm": 1.8574821297079325,
+          "mean_progress": 0.6183706521987915,
+          "success_by_family": {
+            "0": 29,
+            "1": 35,
+            "2": 16
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        },
+        "teacher": {
+          "success": 127,
+          "invalid": 0,
+          "full_mae_mm": 0.006467136245191796,
+          "requested_mae_mm": 0.11762157373595983,
+          "mean_progress": 0.9798637628555298,
+          "success_by_family": {
+            "0": 42,
+            "1": 43,
+            "2": 42
+          },
+          "counts_by_family": {
+            "0": 43,
+            "1": 43,
+            "2": 42
+          }
+        }
+      }
+    },
+    "synthetic": {
+      "n": 128,
+      "old_sha256": "563c05907174a40698add69085969bae18c5e513a9dcc457627a0bdb12feeaa9",
+      "new_sha256": "b03eaf26cc31be121a250dfcb24e20058526b8fe34363b27474c9b79a00958d3",
+      "bed_sha": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "target_sha256": "934ff5e5fc2104839c50fdc2e3ba7d4f146fcde9565bfe086ab4d35fc5d1afcc",
+      "conditions": {
+        "hold": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 0.13335570110939443,
+          "requested_mae_mm": 3.873228095471859,
+          "mean_progress": 0.0,
+          "success_by_family": {
+            "3": 0,
+            "4": 0
+          },
+          "counts_by_family": {
+            "3": 64,
+            "4": 64
+          }
+        },
+        "old": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 0.6379988044500351,
+          "requested_mae_mm": 4.6425629407167435,
+          "mean_progress": -4.034886837005615,
+          "success_by_family": {
+            "3": 0,
+            "4": 0
+          },
+          "counts_by_family": {
+            "3": 64,
+            "4": 64
+          }
+        },
+        "new": {
+          "success": 0,
+          "invalid": 0,
+          "full_mae_mm": 0.1258689590031281,
+          "requested_mae_mm": 2.672333037480712,
+          "mean_progress": 0.04479244723916054,
+          "success_by_family": {
+            "3": 0,
+            "4": 0
+          },
+          "counts_by_family": {
+            "3": 64,
+            "4": 64
+          }
+        }
+      }
+    }
+  }
+}
