@@ -661,8 +661,9 @@ def figure_packing_law():
         law = sweeps.get("law_k4")
         if law:
             ax.plot(law["packings"], np.maximum(law["slope_N_per_m"], 3.0), color=TEAL, lw=1.2, zorder=4)
-        calibration = entry.get("calibration")
-        if calibration and calibration.get("train_slopes") and calibration.get("heldout_slopes"):
+        finished = [c for c in entry.get("calibrations", {}).values() if c.get("train_slopes") and c.get("heldout_slopes")]
+        calibration = finished[-1] if finished else None
+        if calibration:
             train, held = rod.split(dataset, medium)
             ax.plot(train, calibration["train_slopes"], "o", ms=3.4, color=AMBER, zorder=6)
             ax.plot(held, calibration["heldout_slopes"], "o", ms=3.4, mfc="white", mec=AMBER, zorder=6)
@@ -682,7 +683,7 @@ def figure_packing_law():
         Line2D([], [], color=STEEL, lw=0.7, label="packing law, k = 1, 2, 8, 16 (sand)"),
         Line2D([], [], color=MUTED, lw=0.6, ls=(0, (2, 2)), label="critical packing (Ruck et al.)"),
     ]
-    if any(e.get("calibration", {}).get("train_slopes") for e in data.values()):
+    if any(c.get("train_slopes") for e in data.values() for c in e.get("calibrations", {}).values()):
         handles.append(Line2D([], [], ls="none", marker="o", ms=3.4, color=AMBER,
                               label="calibrated packing law: training (filled), held out (open)"))
     figure.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=5.8)

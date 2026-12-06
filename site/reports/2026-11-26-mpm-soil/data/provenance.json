@@ -873,6 +873,44 @@
     "cancelled": "two earlier submissions of the friction-cohesion design (8 GPUs) were cancelled while queued; the first carried a setup error (asset baseline with the fixed tool friction)",
     "exploration": "four worlds at the training depth with low soil-tool friction, outside both searches, on the workstation GPU (scripts/followup/explore_subsoiler_tool.py)"
    }
+  },
+  "packing_law": {
+   "description": "packing law of SolverImplicitMPM (friction and dilatancy follow each particle packing fraction), a local change to Newton 9deb629 with defaults that leave the solver unchanged; its 359 implicit-MPM tests and two new tests pass",
+   "newton_files_sha256": {
+    "newton/_src/solvers/implicit_mpm/implicit_mpm_model.py": "ece7eec81c598e2277b0ef18f1a5bfeaddbbabe00b85fd2024ca2e86e72885f5",
+    "newton/_src/solvers/implicit_mpm/implicit_mpm_solver_kernels.py": "dc57d38e873b3a94330f01305bc8fb690711a8626467dd45a7c056ccb16918a0",
+    "newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py": "25b39d589f79ab8ec10d2efd9cf528a1260157fa4a6293e63b8417ef178b196b"
+   },
+   "cloud_overlay_sha256": {
+    "newton/_src/solvers/implicit_mpm/implicit_mpm_model.py": "ece7eec81c598e2277b0ef18f1a5bfeaddbbabe00b85fd2024ca2e86e72885f5",
+    "newton/_src/solvers/implicit_mpm/implicit_mpm_solver_kernels.py": "dc57d38e873b3a94330f01305bc8fb690711a8626467dd45a7c056ccb16918a0",
+    "newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py": "25b39d589f79ab8ec10d2efd9cf528a1260157fa4a6293e63b8417ef178b196b"
+   },
+   "rod_sweeps_osmo": [
+    "rodlaw-sand-k1",
+    "rodlaw-sand-k2",
+    "rodlaw-sand-k8",
+    "rodlaw-sand-k16",
+    "rodlaw-glass-k4",
+    "rodlaw-lhs1-k4",
+    "rod-sand-lit-vr05",
+    "rodlaw-sand-k4-vr05"
+   ],
+   "rod_sweeps_workstation": [
+    "sand constant friction",
+    "sand k = 4"
+   ],
+   "rod_calibrations_osmo": {
+    "rodlaw-sand-cal": "rejected_numerics",
+    "rodlaw-glass-cal": "rejected_numerics",
+    "rodlaw-lhs1-cal": "rejected_numerics",
+    "rodlaw-glass-cal2": "rejected_numerics",
+    "rodlaw-lhs1-cal2": "rejected_numerics",
+    "rodlaw-sand-cal2": "running at this revision",
+    "rodlaw-lhs1-cal3": "running at this revision"
+   },
+   "plate_runs_workstation": "poppy seeds and 0.3 mm glass, close packings: loose friction without the law, with k = 1 and k = 4 (1 ms, 250 iterations), and k = 4 at 0.5 ms with 1000 iterations; close-packed angle and calibrated constant from the case archive",
+   "hardware": "OSMO L40S GPUs (Warp 1.20.0.dev20261120) and the workstation RTX PRO 6000 Blackwell (Warp 1.20.0.dev20261117)"
   }
  },
  "derived_files": {
@@ -900,7 +938,8 @@
   "exploratory_runs.json": "exploratory runs behind the plate half-width check, the dilatancy and compaction-hardening trials (1 ms, at most 250 iterations) and the box of the compaction-hardening calibration (0.5 ms, 250 iterations)",
   "column_collapse.json": "column collapse (H): digitized measurements, free-surface outlines and observations of the predictions at the measured and the calibrated friction, and every calibration attempt with its time-step check, search and validation",
   "subsoiler.json": "subsoiler (I): measured forces and soil, predictions with the DEM-derived soil, the time-step, resolution and share-width checks, both calibration designs with every candidate, and the low-tool-friction diagnostic",
-  "collapse_diagnostics.json": "column-collapse diagnostics: scores, area, packing, speeds and the farthest particle through time for every numerical variant, the free surfaces of the default and corrected predictions, the moving particles at 0.6 s and the sliding-layer test"
+  "collapse_diagnostics.json": "column-collapse diagnostics: scores, area, packing, speeds and the farthest particle through time for every numerical variant, the free surfaces of the default and corrected predictions, the moving particles at 0.6 s and the sliding-layer test",
+  "packing_law.json": "packing law: rod slopes per packing for the constant friction and the law (k sweep, with and without overpacking recovery), every calibration attempt with its time-step probes, and the plate-intrusion predictions of the close packings"
  },
  "scripts": {
   "scripts/export_data.py": "derives data/ from the newton-calibration archive and run directories",
@@ -916,7 +955,8 @@
   "scripts/followup/collapse_diag.py": "one numerical variant of the collapse replica, recorded through time",
   "scripts/followup/sliding_layer.py": "thin layers launched along a rough floor",
   "scripts/followup/calibrate_vr.py": "the collapse calibration repeated with overpacking recovery",
-  "scripts/followup/export_collapse_diagnostics.py": "collects the diagnostics into data/"
+  "scripts/followup/export_collapse_diagnostics.py": "collects the diagnostics into data/",
+  "scripts/followup/export_packing_law.py": "collects the packing-law tests into data/packing_law.json"
  },
  "acceptance_limits": {
   "plate_intrusion": {
@@ -999,6 +1039,10 @@
   {
    "date": "2026-12-06",
    "summary": "subsoiler calibration repeated with fifteen generations (rejected in validation); column-collapse diagnosis: the default discretization loses 4-7 % of the volume, the overpacking recovery restores it, the recalibrated friction is 22.3 deg (Figure 12); Section 4 counts 37 runs"
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "packing law in the solver (Section 3.10, Figure 14): rod sweeps, plate predictions of the close packings and the first calibration attempts; Section 4 counts 42 runs"
   }
  ],
  "videos": {

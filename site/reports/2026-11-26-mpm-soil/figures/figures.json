@@ -144,6 +144,14 @@
    "png": "collapse-diagnostics.png",
    "number": 12,
    "caption": "Column collapse at the measured friction under 19 numerical variants: (a) change of the material's area in the plane of the slab, for the default discretization, half the voxel size, the overpacking recovery (0.05 s) at both voxel sizes, the P1d strain basis and GIMP integration; the circle is the measured final deposit, 1.5 % larger than the column. (b) Farthest particle against time; the measured runout (stars) is the edge of the deposit at least one rod thick, and the dashed line marks when the rods came to rest. (c) Deposit objective against the final runout at 0.61 s for every variant except two unusable ones; the vertical line is the measured runout, the dashed line the acceptance limit."
+  },
+  {
+   "id": "packing-law-rods",
+   "svg": "packing-law-rods.svg",
+   "pdf": "packing-law-rods.pdf",
+   "png": "packing-law-rods.png",
+   "number": 14,
+   "caption": "Rod intrusion (B) with the packing law: slope of the force against depth for (a) silica sand, (b) glass beads and (c) LHS-1, measured (band: one observation scale) and simulated at 0.5 ms with a constant friction from the tabulated angle (dashed) and with the packing law (tabulated angle as critical friction, k = 4, solid); thin lines in (a) for k = 1, 2, 8 and 16. The dotted line marks the critical packing of Ruck et al. (2025)."
   }
  ]
 }
