@@ -1,0 +1,17 @@
+{
+  "requested": 256,
+  "case_ids_range": [
+    5000,
+    5255
+  ],
+  "whole_mm": 0.3285233914474312,
+  "native_requested_mm": 3.147826534475275,
+  "median_native_peak_cut_mm": 12.060010805726051,
+  "median_native_peak_fill_mm": 6.294790655374527,
+  "median_field_peak_cut_mm": 14.850500971078873,
+  "median_field_peak_fill_mm": 13.758447021245956,
+  "median_whole_progress_using_field_map_for_native_goal": -0.03943232559778853,
+  "n_passing_whole55_from_field_map": 0,
+  "joint_reference_rmse_rad": 0.0015792202902957797,
+  "definition": "Qualified training designs only. Each model runs the same Cartesian demonstration design under its own feedback. Compares generated endpoint maps, no inference about real-sand fidelity."
+}
