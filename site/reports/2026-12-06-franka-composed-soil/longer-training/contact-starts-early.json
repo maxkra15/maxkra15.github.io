@@ -1,0 +1,210 @@
+[
+  {
+    "training": "contact",
+    "update": 50,
+    "checkpoint_sha256": "4747ec6388cce8b2da2032776cc7c15b1a68c95f78d9b4e3cac49587c5b33e69",
+    "cases": 64,
+    "seed": 907,
+    "bank_sha256": "75a947187b9f6fcc128164baf3d6c19baa4accbd96df47c69806c660b0d52995",
+    "conditions": {
+      "flat_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "flat_policy": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "contact_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.14353445172309875,
+        "mean_progress": -0.013681091368198395
+      },
+      "contact_home": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.2031031847000122,
+        "mean_progress": -0.9725890755653381
+      },
+      "contact_policy": {
+        "success": 9,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.1282312572002411,
+        "mean_progress": 0.22766143083572388
+      },
+      "contact_wrong_goal": {
+        "success": 9,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.12817290425300598,
+        "mean_progress": 0.22779662907123566
+      }
+    }
+  },
+  {
+    "training": "flat",
+    "update": 50,
+    "checkpoint_sha256": "42704b071bd15eb55f511a241703a4002a86edd9de65e2db0afb57259e34c292",
+    "cases": 64,
+    "seed": 907,
+    "bank_sha256": "75a947187b9f6fcc128164baf3d6c19baa4accbd96df47c69806c660b0d52995",
+    "conditions": {
+      "flat_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "flat_policy": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "contact_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.14353643357753754,
+        "mean_progress": -0.01369345560669899
+      },
+      "contact_home": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.2031038999557495,
+        "mean_progress": -0.9725909233093262
+      },
+      "contact_policy": {
+        "success": 8,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.12905248999595642,
+        "mean_progress": 0.21465176343917847
+      },
+      "contact_wrong_goal": {
+        "success": 8,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.12905284762382507,
+        "mean_progress": 0.21457703411579132
+      }
+    }
+  },
+  {
+    "training": "contact",
+    "update": 500,
+    "checkpoint_sha256": "d87d4bd09653ca191c6760c97bb28425e7af867327a6fad7383f3b2eb4a7f3a4",
+    "cases": 64,
+    "seed": 907,
+    "bank_sha256": "75a947187b9f6fcc128164baf3d6c19baa4accbd96df47c69806c660b0d52995",
+    "conditions": {
+      "flat_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "flat_policy": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "contact_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.14353661239147186,
+        "mean_progress": -0.01369469240307808
+      },
+      "contact_home": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.20310398936271667,
+        "mean_progress": -0.9725927710533142
+      },
+      "contact_policy": {
+        "success": 10,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.12911492586135864,
+        "mean_progress": 0.2199425995349884
+      },
+      "contact_wrong_goal": {
+        "success": 9,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.1287071406841278,
+        "mean_progress": 0.2184651643037796
+      }
+    }
+  },
+  {
+    "training": "flat",
+    "update": 500,
+    "checkpoint_sha256": "d1da227f122231bf8a7337f9490614d8d4a016fdbcfc29c86b2c8c73aeb58c54",
+    "cases": 64,
+    "seed": 907,
+    "bank_sha256": "75a947187b9f6fcc128164baf3d6c19baa4accbd96df47c69806c660b0d52995",
+    "conditions": {
+      "flat_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "flat_policy": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.26808109879493713,
+        "mean_final_mae_mm": 0.2680811285972595,
+        "mean_progress": -6.51925802230835e-08
+      },
+      "contact_hold": {
+        "success": 0,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.1435355544090271,
+        "mean_progress": -0.01368880458176136
+      },
+      "contact_home": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.20310401916503906,
+        "mean_progress": -0.9725940823554993
+      },
+      "contact_policy": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.13245318830013275,
+        "mean_progress": 0.1541171371936798
+      },
+      "contact_wrong_goal": {
+        "success": 5,
+        "invalid": 0,
+        "mean_initial_mae_mm": 0.14739234745502472,
+        "mean_final_mae_mm": 0.13245318830013275,
+        "mean_progress": 0.1541171371936798
+      }
+    }
+  }
+]
