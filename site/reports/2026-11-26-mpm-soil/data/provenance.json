@@ -804,10 +804,29 @@
       "outcome": "rejected_validation",
       "termination": "candidate_space_exhausted",
       "elapsed_s": 413.0971502980101
+     },
+     "collapse-v7-vr05": {
+      "run_directory": "20261206T144300Z-40b24a1c",
+      "design": "v6 with the solver's overpacking recovery (volume_recovery_time 0.05 s)",
+      "outcome": "rejected_validation",
+      "termination": "candidate_space_exhausted",
+      "elapsed_s": 4409.0379473579815
      }
     },
     "sweeps": "collapse_sweep_mu0.3730 and _mu0.4200 at 0.25 ms (data/column_collapse.json)",
-    "video": "media/column-collapse.mp4, rendered with column_collapse.render (prediction from the rods' friction angle)"
+    "video": "media/column-collapse.mp4, rendered with column_collapse.render (prediction from the rods' friction angle)",
+    "diagnostics": {
+     "description": "19 numerical variants at the measured friction (time step, voxel size, solver tolerance, strain and collider bases, transfer and integration schemes, overpacking recovery, floor friction), a velocity snapshot at 0.6 s and isolated sliding layers 1-8 particles thick",
+     "hardware": "workstation, NVIDIA RTX PRO 6000 Blackwell, Warp 1.20.0.dev20261117",
+     "newton": "9deb629 with the packing law of SolverImplicitMPM in the working tree, disabled (default packing_dilatancy 0); the 359 implicit-MPM tests of Newton pass with it",
+     "scripts": [
+      "scripts/followup/collapse_diag.py",
+      "scripts/followup/sliding_layer.py",
+      "scripts/followup/calibrate_vr.py",
+      "scripts/followup/export_collapse_diagnostics.py"
+     ],
+     "rod_check": "rod-sand-lit-vr05 on OSMO: constant friction with the recovery, slopes 4-8 % higher"
+    }
    },
    "subsoiler": {
     "hardware": "NVIDIA OSMO, L40S GPUs, Warp 1.20.0.dev20261120",
@@ -840,11 +859,19 @@
       "gpus": 4,
       "design": "cohesion_tool_friction",
       "outcome": "no_feasible_candidate"
+     },
+     "sand_and_soil/subsoiler-cal-tool2": {
+      "kind": "subsoiler_calibrate",
+      "design": "cohesion_tool_friction",
+      "generations": 15,
+      "batch_size": 8,
+      "wall_seconds": 10631.7,
+      "gpus": 4,
+      "outcome": "rejected_validation"
      }
     },
     "cancelled": "two earlier submissions of the friction-cohesion design (8 GPUs) were cancelled while queued; the first carried a setup error (asset baseline with the fixed tool friction)",
-    "exploration": "four worlds at the training depth with low soil-tool friction, outside both searches, on the workstation GPU (scripts/followup/explore_subsoiler_tool.py)",
-    "rerun": "subsoiler-cal-tool2: the cohesion and tool-friction design repeated with the same box, split and limits and 15 generations of 8 candidates (running when this record was written)"
+    "exploration": "four worlds at the training depth with low soil-tool friction, outside both searches, on the workstation GPU (scripts/followup/explore_subsoiler_tool.py)"
    }
   }
  },
@@ -872,7 +899,8 @@
   "plate_sinkage.json": "plate sinkage: measured mean curves, lab-parameter predictions, friction-cohesion grid, sensitivity checks, records of the friction-cohesion calibrations at 1, 0.5 and 0.25 ms with their time-step checks and best search candidate, and of the compaction-hardening calibration",
   "exploratory_runs.json": "exploratory runs behind the plate half-width check, the dilatancy and compaction-hardening trials (1 ms, at most 250 iterations) and the box of the compaction-hardening calibration (0.5 ms, 250 iterations)",
   "column_collapse.json": "column collapse (H): digitized measurements, free-surface outlines and observations of the predictions at the measured and the calibrated friction, and every calibration attempt with its time-step check, search and validation",
-  "subsoiler.json": "subsoiler (I): measured forces and soil, predictions with the DEM-derived soil, the time-step, resolution and share-width checks, both calibration designs with every candidate, and the low-tool-friction diagnostic"
+  "subsoiler.json": "subsoiler (I): measured forces and soil, predictions with the DEM-derived soil, the time-step, resolution and share-width checks, both calibration designs with every candidate, and the low-tool-friction diagnostic",
+  "collapse_diagnostics.json": "column-collapse diagnostics: scores, area, packing, speeds and the farthest particle through time for every numerical variant, the free surfaces of the default and corrected predictions, the moving particles at 0.6 s and the sliding-layer test"
  },
  "scripts": {
   "scripts/export_data.py": "derives data/ from the newton-calibration archive and run directories",
@@ -884,7 +912,11 @@
   "scripts/figures_rev3.py": "draws the revision 3 figures",
   "scripts/osmo-rev3/": "cluster job generators, task runners and analysis of revision 3",
   "scripts/export_followup.py": "collects the follow-up cases into data/column_collapse.json and data/subsoiler.json",
-  "scripts/followup/": "digitization of the collapse measurements and the subsoiler diagnostic"
+  "scripts/followup/": "digitization of the collapse measurements and the subsoiler diagnostic",
+  "scripts/followup/collapse_diag.py": "one numerical variant of the collapse replica, recorded through time",
+  "scripts/followup/sliding_layer.py": "thin layers launched along a rough floor",
+  "scripts/followup/calibrate_vr.py": "the collapse calibration repeated with overpacking recovery",
+  "scripts/followup/export_collapse_diagnostics.py": "collects the diagnostics into data/"
  },
  "acceptance_limits": {
   "plate_intrusion": {
@@ -963,6 +995,10 @@
   {
    "date": "2026-12-06",
    "summary": "follow-up cases: column collapse of aluminium rods (H) and a subsoiler in clay (I), with Figures 11 and 12, Video 8 and Appendices A8 and A9; Section 4 counts 35 calibration runs"
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "subsoiler calibration repeated with fifteen generations (rejected in validation); column-collapse diagnosis: the default discretization loses 4-7 % of the volume, the overpacking recovery restores it, the recalibrated friction is 22.3 deg (Figure 12); Section 4 counts 37 runs"
   }
  ],
  "videos": {

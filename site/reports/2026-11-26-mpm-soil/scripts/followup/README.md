@@ -18,3 +18,14 @@ Scripts behind the column collapse (H) and the subsoiler (I), added after the ma
 The collapse calibrations ran on the workstation GPU with the `column_collapse` case; the subsoiler predictions
 and calibrations ran on OSMO (`../osmo-rev3/sand`, kinds `subsoiler_sweep` and `subsoiler_calibrate`).
 `../export_followup.py` collects both into `data/column_collapse.json` and `data/subsoiler.json`.
+
+Column-collapse diagnosis (revision of 6 December 2026):
+
+- `collapse_diag.py` runs the collapse replica at the measured friction with one numerical variant
+  (time step, voxel size, strain or collider basis, transfer, integration, overpacking recovery, floor
+  friction) and records the material's area, packing, speeds, solver iterations and the scores
+  through time. `export_collapse_diagnostics.py` collects the variants into
+  `data/collapse_diagnostics.json`.
+- `sliding_layer.py` launches layers one to eight particles thick along a rough floor and records
+  how far they slide, the check that the floor contact stops thin layers.
+- `calibrate_vr.py` repeats the declared collapse calibration with the solver's overpacking recovery.

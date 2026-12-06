@@ -28,6 +28,7 @@ COLLAPSE_RUNS = (
     ("collapse-v4", "as before, setup corrected"),
     ("collapse-v5", "friction 0.36-0.46"),
     ("collapse-v6", "deposit scored by its free surface; friction 0.30-0.45"),
+    ("collapse-v7-vr05", "as v6 with the solver's overpacking recovery (volume_recovery_time 0.05 s)"),
 )
 
 

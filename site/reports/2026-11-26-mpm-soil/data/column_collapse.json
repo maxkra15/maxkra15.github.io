@@ -6013,6 +6013,275 @@
     "qualification_mode": "refinement"
    },
    "elapsed_s": 413.0971502980101
+  },
+  {
+   "run": "collapse-v7-vr05",
+   "design": "as v6 with the solver's overpacking recovery (volume_recovery_time 0.05 s)",
+   "dt_s": 0.00025,
+   "refined_dt_s": 0.000125,
+   "parameters": [
+    {
+     "name": "friction",
+     "bounds": [
+      0.3,
+      0.45
+     ],
+     "baseline": 0.3729877825758089,
+     "unit": "1",
+     "transform": "linear"
+    }
+   ],
+   "fixed_parameters": {
+    "floor_friction": 1.0
+   },
+   "training_values": 20,
+   "final_runout_scored": false,
+   "outcome": "rejected_validation",
+   "termination": "candidate_space_exhausted",
+   "errors": [],
+   "released_parameters": null,
+   "best_parameters": {
+    "friction": 0.38
+   },
+   "qualification": {
+    "passed": true,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.3729877825758089
+      },
+      "max_change_scales": 0.5389116704463959,
+      "largest_height_change_mm": 2.6945583522319794,
+      "final_runout_change_mm": null
+     },
+     {
+      "parameters": {
+       "friction": 0.3375
+      },
+      "max_change_scales": 0.2473101019859315,
+      "largest_height_change_mm": 1.236550509929657,
+      "final_runout_change_mm": null
+     },
+     {
+      "parameters": {
+       "friction": 0.4125
+      },
+      "max_change_scales": 0.3519788384437561,
+      "largest_height_change_mm": 1.7598941922187805,
+      "final_runout_change_mm": null
+     }
+    ]
+   },
+   "search": [
+    {
+     "parameters": {
+      "friction": 0.3
+     },
+     "objective": 1.698648899037217,
+     "max_error_scales": 2.268052694797515
+    },
+    {
+     "parameters": {
+      "friction": 0.31
+     },
+     "objective": 1.2583480258195405,
+     "max_error_scales": 2.028892426490783
+    },
+    {
+     "parameters": {
+      "friction": 0.32
+     },
+     "objective": 1.032832384043796,
+     "max_error_scales": 2.305891387462616
+    },
+    {
+     "parameters": {
+      "friction": 0.33
+     },
+     "objective": 0.8197726980221107,
+     "max_error_scales": 2.153865270614624
+    },
+    {
+     "parameters": {
+      "friction": 0.33999999999999997
+     },
+     "objective": 0.33531813160949814,
+     "max_error_scales": 1.0053108024597162
+    },
+    {
+     "parameters": {
+      "friction": 0.35
+     },
+     "objective": 0.4680359250649748,
+     "max_error_scales": 1.6719073283672337
+    },
+    {
+     "parameters": {
+      "friction": 0.36
+     },
+     "objective": 0.14722340453039964,
+     "max_error_scales": 0.7398158740997307
+    },
+    {
+     "parameters": {
+      "friction": 0.37
+     },
+     "objective": 0.2539304383793963,
+     "max_error_scales": 1.316349976062775
+    },
+    {
+     "parameters": {
+      "friction": 0.38
+     },
+     "objective": 0.07290459907704248,
+     "max_error_scales": 0.5039794111251827
+    },
+    {
+     "parameters": {
+      "friction": 0.39
+     },
+     "objective": 0.14446829417614146,
+     "max_error_scales": 1.0541595745086674
+    },
+    {
+     "parameters": {
+      "friction": 0.4
+     },
+     "objective": 0.0899565137840115,
+     "max_error_scales": 0.5368399353697896
+    },
+    {
+     "parameters": {
+      "friction": 0.41000000000000003
+     },
+     "objective": 0.13214054285753116,
+     "max_error_scales": 0.7503904628753666
+    },
+    {
+     "parameters": {
+      "friction": 0.42000000000000004
+     },
+     "objective": 0.1861839290381445,
+     "max_error_scales": 0.7894664442911744
+    },
+    {
+     "parameters": {
+      "friction": 0.43000000000000005
+     },
+     "objective": 0.23078574898792406,
+     "max_error_scales": 0.8328074240684519
+    },
+    {
+     "parameters": {
+      "friction": 0.44
+     },
+     "objective": 0.29240065230190426,
+     "max_error_scales": 0.9504317808151252
+    },
+    {
+     "parameters": {
+      "friction": 0.45
+     },
+     "objective": 0.3572193536949472,
+     "max_error_scales": 1.2637927699089058
+    }
+   ],
+   "identifiability": {
+    "rank": 1,
+    "raw_dimension": 1,
+    "conclusive": true,
+    "singular_values": [
+     4.33539307749999
+    ],
+    "threshold": 0.004335393077499991,
+    "combined_response_correlation": [
+     [
+      0.9999999999999998
+     ]
+    ],
+    "per_anchor_response_correlation": [
+     [
+      [
+       1.0000000000000002
+      ]
+     ],
+     [
+      [
+       1.0
+      ]
+     ],
+     [
+      [
+       0.9999999999999998
+      ]
+     ]
+    ],
+    "rank_reduction_authorized": false,
+    "fixed_unidentified_directions": 0,
+    "scope": "local; not a proof of global uniqueness",
+    "mapping": {
+     "definitions": [
+      {
+       "name": "friction",
+       "bounds": [
+        0.3,
+        0.45
+       ],
+       "baseline": 0.3729877825758089,
+       "unit": "1",
+       "transform": "linear"
+      }
+     ],
+     "origin": [
+      0.0
+     ],
+     "basis": [
+      [
+       1.0
+      ]
+     ],
+     "search_low": [
+      0.0
+     ],
+     "search_high": [
+      1.0
+     ]
+    }
+   },
+   "training_retest": {
+    "passed": true,
+    "status": "evaluated",
+    "experiments": [
+     {
+      "experiment": "collapse_deposit",
+      "passed": true,
+      "objective": 0.07046666912429804,
+      "max_error": 0.4971978926658627,
+      "valid": true
+     }
+    ]
+   },
+   "validation": {
+    "passed": false,
+    "status": "evaluated",
+    "experiments": [
+     {
+      "experiment": "collapse_flow",
+      "passed": false,
+      "objective": 0.9330720211259975,
+      "max_error": 5.010600984096528,
+      "valid": true
+     }
+    ],
+    "numerical_retest": [
+     {
+      "passed": true,
+      "feature_difference_max": 0.09440574915692271
+     }
+    ],
+    "qualification_mode": "refinement"
+   },
+   "elapsed_s": 4409.0379473579815
   }
  ],
  "comparison_xie2023": {

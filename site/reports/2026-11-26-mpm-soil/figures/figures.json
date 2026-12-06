@@ -124,18 +124,26 @@
   {
    "id": "column-collapse",
    "number": 11,
-   "caption": "Column collapse of aluminium rods (H): (a) free surfaces at the three measured times, digitized from Xie et al. (2023), with the prediction from the rods' friction angle (blue) and the friction calibrated on the final deposit (amber), at 0.25 ms; the grey cross is the surface of the implicit MPM of Xie et al. at the early front. (b) Runout against time; the last simulated point, the end of a tail a few millimetres thick, is a diagnostic and was not scored.",
+   "caption": "Column collapse of aluminium rods (H): (a) free surfaces at the three measured times, digitized from Xie et al. (2023), with the prediction from the rods' friction angle in the first replica (dashed) and with the solver's overpacking recovery (solid), at 0.25 ms; the grey cross is the surface of the implicit MPM of Xie et al. at the early front. (b) Runout against time; the last simulated point, the end of a film a few millimetres thick, is a diagnostic and was not scored.",
    "svg": "column-collapse.svg",
    "pdf": "column-collapse.pdf",
    "png": "column-collapse.png"
   },
   {
    "id": "subsoiler",
-   "number": 12,
+   "number": 13,
    "caption": "Subsoiler in clay (I): (a) horizontal and (b) vertical force against working depth at 1 km/h, measured (single tests; band \u00b110 %, the observation scale) and predicted with the DEM-derived soil for a 30 mm share (blue) and a 60 mm share (dashed), with the checks at half the step and 7.5 mm voxels at 0.20 m. (c) Ratio of vertical to horizontal force at 0.20 m against the soil\u2013tool friction for every candidate of the cohesion and tool-friction calibration (amber), the probe points of the friction\u2013cohesion calibration (grey), the prior (blue) and a diagnostic at low tool friction outside the searches (teal).",
    "svg": "subsoiler.svg",
    "pdf": "subsoiler.pdf",
    "png": "subsoiler.png"
+  },
+  {
+   "id": "collapse-diagnostics",
+   "svg": "collapse-diagnostics.svg",
+   "pdf": "collapse-diagnostics.pdf",
+   "png": "collapse-diagnostics.png",
+   "number": 12,
+   "caption": "Column collapse at the measured friction under 19 numerical variants: (a) change of the material's area in the plane of the slab, for the default discretization, half the voxel size, the overpacking recovery (0.05 s) at both voxel sizes, the P1d strain basis and GIMP integration; the circle is the measured final deposit, 1.5 % larger than the column. (b) Farthest particle against time; the measured runout (stars) is the edge of the deposit at least one rod thick, and the dashed line marks when the rods came to rest. (c) Deposit objective against the final runout at 0.61 s for every variant except two unusable ones; the vertical line is the measured runout, the dashed line the acceptance limit."
   }
  ]
 }

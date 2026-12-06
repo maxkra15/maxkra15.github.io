@@ -12,6 +12,7 @@ import json
 import math
 
 import numpy as np
+from pathlib import Path
 from matplotlib import patches
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
@@ -500,26 +501,24 @@ def figure_probe():
 
 
 def figure_collapse():
-    """Column collapse (H): free surfaces at three times and the runout history."""
-    path = DATA / "column_collapse.json"
-    if not path.is_file():
+    """Column collapse (H): free surfaces at three times and the runout, first replica and corrected numerics."""
+    if not (DATA / "column_collapse.json").is_file() or not (DATA / "collapse_diagnostics.json").is_file():
         return
     data = _load("column_collapse.json")
     measured = data["measured"]
-    sweeps = data["sweeps"]
-    keys = sorted(sweeps, key=float)
-    styles = {keys[0]: (BLUE, "-", "measured friction 21.9° (no fitting)"),
-              keys[-1]: (AMBER, (0, (3, 1.5)), "calibrated on the deposit, 24.8° (rejected in validation)")}
+    variants = _load("collapse_diagnostics.json")["variants"]
+    lines = [("base", BLUE, (0, (3, 1.5)), "measured friction 21.9°, first replica (loses 4 % of its volume)"),
+             ("vr05", BLUE, "-", "measured friction 21.9°, with overpacking recovery")]
+    if "calibrated_vr05" in variants:
+        lines.append(("calibrated_vr05", AMBER, "-", variants["calibrated_vr05"]["label"]))
     figure = plt.figure(figsize=(7.4, 3.3), layout="constrained")
     outer = figure.add_gridspec(1, 2, width_ratios=[2.0, 1.0])
     left = outer[0].subgridspec(3, 1)
-    times = (("0.109", "0.1090"), ("0.235", "0.2350"), ("0.607", "0.6070"))
-    for row, (key, profile_key) in enumerate(times):
+    for row, (key, profile_key) in enumerate((("0.109", "0.1090"), ("0.235", "0.2350"), ("0.607", "0.6070"))):
         ax = figure.add_subplot(left[row])
         surface = measured["free_surface"][key]
-        for k in keys:
-            colour, style, _ = styles[k]
-            outline = sweeps[k]["free_surfaces"][profile_key]
+        for name, colour, style, _ in lines:
+            outline = variants[name]["outlines"][profile_key]
             ax.plot(np.asarray(outline["x_m"]) * 100, np.asarray(outline["z_m"]) * 100, color=colour, ls=style, lw=1.1,
                     zorder=3)
         ax.plot(np.asarray(surface["x_m"]) * 100, np.asarray(surface["z_m"]) * 100, "o", ms=3.2, mfc="white",
@@ -544,10 +543,9 @@ def figure_collapse():
     bx = figure.add_subplot(outer[1])
     t = np.asarray(measured["runout"]["time_s"])
     bx.plot(t, np.asarray(measured["runout"]["runout_m"]) * 100, "*", ms=6.5, color=INK, zorder=4)
-    for k in keys:
-        colour, style, _ = styles[k]
-        flow = sweeps[k]["groups"]["flow"]["predicted"]
-        runout = [0.2] + flow[-4:] + [sweeps[k]["final_runout_m"]["predicted"]]
+    times = ("0.1096", "0.1726", "0.2355", "0.3355", "0.6075")
+    for name, colour, style, _ in lines:
+        runout = [0.2] + [variants[name]["runout_m"][k] for k in times]
         bx.plot(t, np.asarray(runout) * 100, color=colour, ls=style, lw=1.1, marker="o", ms=2.5, zorder=3)
     bx.set_xlabel("time since release [s]")
     bx.set_ylabel("runout [cm]")
@@ -556,9 +554,139 @@ def figure_collapse():
     label(bx, "b")
     handles = [Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=INK, label="measured free surface"),
                Line2D([], [], ls="none", marker="*", ms=6, color=INK, label="measured runout")]
-    handles += [Line2D([], [], color=styles[k][0], ls=styles[k][1], lw=1.1, label=styles[k][2]) for k in keys]
+    handles += [Line2D([], [], color=c, ls=st, lw=1.1, label=lab) for _, c, st, lab in lines]
     figure.legend(handles=handles, loc="outside lower center", ncol=2, fontsize=6.0)
     save(figure, "column-collapse", "Column collapse of aluminium rods.")
+
+def figure_collapse_diagnostics():
+    """Column collapse (H): volume, end of the flow and scores of every numerical variant."""
+    path = DATA / "collapse_diagnostics.json"
+    if not path.is_file():
+        return
+    data = _load("collapse_diagnostics.json")
+    variants = data["variants"]
+    measured = _load("column_collapse.json")["measured"]
+    figure, axes = plt.subplots(1, 3, figsize=(7.4, 2.7), layout="constrained")
+    ax = axes[0]
+    curves = (("base", BLUE, "-", "default"), ("fine", BLUE, (0, (1, 1.2)), "default, half voxel"),
+              ("vr05", TEAL, "-", "overpacking recovery"), ("fine_vr05", TEAL, (0, (1, 1.2)), "recovery, half voxel"),
+              ("strainP1d", STEEL, "-", "P1d strain basis"), ("gimp", AMBER, "-", "GIMP integration"))
+    for name, colour, style, _ in curves:
+        if name in variants:
+            series = np.asarray(variants[name]["area_cm2"])
+            ax.plot(series[:, 0], 100 * (series[:, 1] / 200.0 - 1.0), color=colour, ls=style, lw=1.1)
+    surface = measured["free_surface"]["0.607"]
+    x, z = np.asarray(surface["x_m"]), np.asarray(surface["z_m"])
+    order = np.argsort(x)
+    ax.plot([0.607], [100 * (np.trapezoid(z[order], x[order]) / 0.02 - 1.0)], "o", ms=4, mfc="white", mec=INK, zorder=5)
+    ax.axhline(0.0, color=MUTED, lw=0.6)
+    ax.set_xlim(0, 0.7)
+    ax.set_xlabel("time since release [s]")
+    ax.set_ylabel("change of the material's area [%]")
+    grid(ax)
+    bx = axes[1]
+    t = np.asarray(measured["runout"]["time_s"])
+    bx.plot(t, np.asarray(measured["runout"]["runout_m"]) * 100, "*", ms=6, color=INK, zorder=5)
+    bx.axvline(measured.get("t_rest_s", 0.607), color=MUTED, lw=0.6, ls=(0, (2, 2)))
+    for name, colour, style in (("base", BLUE, "-"), ("vr05_long", TEAL, "-"), ("pic", AMBER, (0, (3, 1.5))),
+                                ("gimp", AMBER, "-")):
+        if name in variants:
+            series = np.asarray(variants[name]["farthest_particle_m"])
+            bx.plot(series[:, 0], series[:, 1] * 100, color=colour, ls=style, lw=1.1)
+    bx.text(0.62, 41, "rods at rest", fontsize=5.8, color=MUTED, rotation=90, va="bottom")
+    bx.set_xlim(0, 1.0)
+    bx.set_xlabel("time since release [s]")
+    bx.set_ylabel("farthest particle [cm]")
+    grid(bx)
+    cx = axes[2]
+    groups = {"default": (BLUE, "o"), "recovery": (TEAL, "s"), "basis": (STEEL, "D"), "transfer": (AMBER, "^")}
+    family = {"base": "default", "tight": "default", "dt2": "default", "fine": "default", "floor10": "default",
+              "vr05": "recovery", "vr10": "recovery", "vr05_long": "recovery", "vr05_dt2": "recovery",
+              "fine_vr05": "recovery", "colliderPIC_vr05": "recovery", "strainP1d": "basis", "strainQ1": "basis",
+              "strainPIC8": "basis", "colliderPIC": "basis", "pic": "transfer", "gimp": "transfer"}
+    for name, group in family.items():
+        if name in variants:
+            colour, marker = groups[group]
+            v = variants[name]
+            cx.plot(v["final_runout_m"] * 100, v["deposit"]["objective"], marker, ms=3.6, color=colour, alpha=0.85,
+                    zorder=4)
+    cx.axvline(measured["runout"]["runout_m"][-1] * 100, color=INK, lw=0.8)
+    cx.axhline(1.0, color=MUTED, lw=0.6, ls=(0, (2, 2)))
+    cx.set_yscale("log")
+    cx.set_xlim(28, 60)
+    cx.set_xlabel("final runout at 0.61 s [cm]")
+    cx.set_ylabel("deposit objective")
+    grid(cx)
+    for axis, letter in zip(axes, "abc"):
+        label(axis, letter)
+    handles = [Line2D([], [], color=c, ls=st, lw=1.1, label=lab) for name, c, st, lab in curves if name in variants]
+    handles += [Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=INK, label="measured deposit (a)"),
+                Line2D([], [], ls="none", marker="*", ms=6, color=INK, label="measured runout (b)")]
+    handles += [Line2D([], [], ls="none", marker=m, ms=3.6, color=c, label=f"variants: {g}")
+                for g, (c, m) in groups.items()]
+    figure.legend(handles=handles, loc="outside lower center", ncol=4, fontsize=5.8)
+    save(figure, "collapse-diagnostics", "Column collapse: volume, end of the flow and numerical variants.")
+
+
+def figure_packing_law():
+    """Packing law (B): rod-intrusion slope against packing, measured and simulated, per medium."""
+    if not (DATA / "packing_law.json").is_file():
+        return
+    data = _load("packing_law.json")["rod"]
+    import sys  # noqa: PLC0415
+
+    sys.path.insert(0, str(Path.home() / "Work" / "newton-calibration-mpm"))
+    from examples.mpm_soil.rod_intrusion import protocol as rod  # noqa: PLC0415
+
+    dataset = rod.load_dataset()
+    figure, axes = plt.subplots(1, 3, figsize=(7.4, 2.8), layout="constrained")
+    titles = {"sand": "silica sand", "glass_beads": "glass beads", "lhs1": "LHS-1 lunar simulant"}
+    for ax, (medium, entry) in zip(axes, data.items()):
+        packings = rod.packings(dataset, medium)
+        measured = rod.reference(dataset, medium, packings).ravel()
+        scale = rod.observation_scale(dataset, medium)
+        ax.fill_between(packings, np.maximum(measured - scale, 1.0), measured + scale, color=LINE, zorder=1)
+        ax.plot(packings, measured, color=INK, marker="s", ms=3, lw=1.0, zorder=5)
+        sweeps = entry["sweeps"]
+        if medium == "sand":
+            for k in (1, 2, 8, 16):
+                sweep = sweeps.get(f"law_k{k}")
+                if sweep:
+                    y = np.maximum(np.asarray(sweep["slope_N_per_m"]), 3.0)
+                    ax.plot(sweep["packings"], y, color=STEEL, lw=0.7, zorder=2)
+                    ax.text(sweep["packings"][-1] + 0.001, y[-1], f"k={k}", fontsize=5.2, color=MUTED, va="center")
+        constant = sweeps.get("constant")
+        if constant:
+            ax.plot(constant["packings"], constant["slope_N_per_m"], color=BLUE, ls=(0, (3, 1.5)), lw=1.1, zorder=3)
+        law = sweeps.get("law_k4")
+        if law:
+            ax.plot(law["packings"], np.maximum(law["slope_N_per_m"], 3.0), color=TEAL, lw=1.2, zorder=4)
+        calibration = entry.get("calibration")
+        if calibration and calibration.get("train_slopes") and calibration.get("heldout_slopes"):
+            train, held = rod.split(dataset, medium)
+            ax.plot(train, calibration["train_slopes"], "o", ms=3.4, color=AMBER, zorder=6)
+            ax.plot(held, calibration["heldout_slopes"], "o", ms=3.4, mfc="white", mec=AMBER, zorder=6)
+        ax.axvline(entry["critical_fraction"], color=MUTED, lw=0.6, ls=(0, (2, 2)))
+        ax.set_yscale("log")
+        ax.set_ylim(10, 1500)
+        ax.set_title(titles[medium], fontsize=7.0)
+        ax.set_xlabel("packing fraction")
+        grid(ax)
+    axes[0].set_ylabel("force slope dF/dz [N/m]")
+    for ax, letter in zip(axes, "abc"):
+        label(ax, letter)
+    handles = [
+        Line2D([], [], color=INK, marker="s", ms=3, lw=1.0, label="measured (band: observation scale)"),
+        Line2D([], [], color=BLUE, ls=(0, (3, 1.5)), lw=1.1, label="constant friction from the tabulated angle"),
+        Line2D([], [], color=TEAL, lw=1.2, label="packing law, tabulated angle as critical, k = 4"),
+        Line2D([], [], color=STEEL, lw=0.7, label="packing law, k = 1, 2, 8, 16 (sand)"),
+        Line2D([], [], color=MUTED, lw=0.6, ls=(0, (2, 2)), label="critical packing (Ruck et al.)"),
+    ]
+    if any(e.get("calibration", {}).get("train_slopes") for e in data.values()):
+        handles.append(Line2D([], [], ls="none", marker="o", ms=3.4, color=AMBER,
+                              label="calibrated packing law: training (filled), held out (open)"))
+    figure.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=5.8)
+    save(figure, "packing-law-rods", "Rod intrusion with the packing law.")
 
 
 def figure_subsoiler():
@@ -588,6 +716,14 @@ def figure_subsoiler():
             check = sweeps.get(name_check)
             if check:
                 ax.plot([20.0], [check["predicted"]["0.20"][c]], marker, ms=4, mfc="white", mec=BLUE, zorder=4)
+        rerun = data["calibrations"].get("cohesion_tool_friction_15x8")
+        if rerun:
+            experiments = rerun["experiments"]
+            held = experiments["subsoiler_holdout"]["calibrated"]
+            calibrated = [held[0][c], experiments["subsoiler_train"]["calibrated"][0][c], held[1][c]]
+            ax.plot(depths, calibrated, color=AMBER, lw=1.0, zorder=3)
+            ax.plot([20.0], [calibrated[1]], "o", ms=3.5, color=AMBER, zorder=5)
+            ax.plot([15.0, 30.0], [calibrated[0], calibrated[2]], "o", ms=3.5, mfc="white", mec=AMBER, zorder=5)
         ax.set_title(f"{name} force", fontsize=7.0)
         ax.set_xlabel("working depth [cm]")
         ax.set_xticks(depths)
@@ -597,10 +733,11 @@ def figure_subsoiler():
     ratio = measured[1, 1] / measured[0, 1]
     cx.axhspan(ratio * 0.9 / 1.1, ratio * 1.1 / 0.9, color=LINE, zorder=1)
     cx.axhline(ratio, color=INK, lw=1.1, zorder=2)
-    tool = data["calibrations"].get("cohesion_tool_friction", {})
-    for cand in tool.get("candidates", []):
-        h, v = cand["values"][0]
-        cx.plot(cand["parameters"]["tool_friction"], v / h, "o", ms=2.6, color=AMBER, alpha=0.75, zorder=3)
+    for key, style in (("cohesion_tool_friction", {"color": AMBER, "alpha": 0.75}),
+                       ("cohesion_tool_friction_15x8", {"mfc": "none", "mec": AMBER, "mew": 0.6})):
+        for cand in data["calibrations"].get(key, {}).get("candidates", []):
+            h, v = cand["values"][0]
+            cx.plot(cand["parameters"]["tool_friction"], v / h, "o", ms=2.6, zorder=3, **style)
     other = data["calibrations"].get("friction_cohesion", {})
     for cand in other.get("candidates", []):
         h, v = cand["values"][0]
@@ -622,7 +759,9 @@ def figure_subsoiler():
         Line2D([], [], color=BLUE, marker="o", ms=3, lw=1.0, label="prior: DEM soil, 30 mm share"),
         Line2D([], [], color=BLUE, lw=0.9, ls=(0, (3, 1.5)), label="prior, 60 mm share"),
         Line2D([], [], ls="none", marker="^", ms=4, mfc="white", mec=BLUE, label="prior at 0.5 ms / 7.5 mm voxels"),
-        Line2D([], [], ls="none", marker="o", ms=3, color=AMBER, label="candidates: cohesion and tool friction"),
+        Line2D([], [], color=AMBER, marker="o", ms=3.5, lw=1.0,
+               label="calibrated at 20 cm (c 12.6 kPa, tool friction 0.10); open: held out"),
+        Line2D([], [], ls="none", marker="o", ms=3, color=AMBER, label="candidates: 6 generations (filled), 15 (open)"),
         Line2D([], [], ls="none", marker="D", ms=3, mfc="white", mec=STEEL, label="probes: friction and cohesion"),
     ]
     if data.get("exploration"):

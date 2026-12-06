@@ -812,7 +812,8 @@ def main():
 
     figure_rev3 = (figures_rev3.figure_setups_sand, figures_rev3.figure_discretization, figures_rev3.figure_rod_packing,
                    figures_rev3.figure_plate_sinkage, figures_rev3.figure_pullout, figures_rev3.figure_probe,
-                   figures_rev3.figure_collapse, figures_rev3.figure_subsoiler)
+                   figures_rev3.figure_collapse, figures_rev3.figure_subsoiler,
+                   figures_rev3.figure_collapse_diagnostics, figures_rev3.figure_packing_law)
     for function in figure_rev3:
         function()
     paper = _captions_from_paper()
