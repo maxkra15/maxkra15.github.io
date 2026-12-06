@@ -1,0 +1,20 @@
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026 The Newton Developers
+SPDX-License-Identifier: CC-BY-4.0
+-->
+
+# Follow-up cases (H, I)
+
+Scripts behind the column collapse (H) and the subsoiler (I), added after the main study.
+
+- `extract_collapse.py` reads the experimental markers of Figures 5 and 6 of Xie, Navas & López-Querol (2023)
+  from the vector graphics of the CC BY 4.0 preprint arXiv:2609.26104 (runout against normalized time; free
+  surfaces at 0.109, 0.235 and 0.607 s) and maps them to metres with the axis labels and the 0.05 m grid of each
+  panel. It needs PyMuPDF: `uvx --from pymupdf python -I extract_collapse.py <pdf> <out.json>`. The processed
+  record is `examples/mpm_soil/data/bui2008_column_collapse.json` of the newton-calibration case.
+- `explore_subsoiler_tool.py` is the diagnostic outside both subsoiler calibration designs: the training depth
+  (0.20 m) at low soil-tool friction, with the soil friction of the prior. Run from a newton-calibration checkout.
+
+The collapse calibrations ran on the workstation GPU with the `column_collapse` case; the subsoiler predictions
+and calibrations ran on OSMO (`../osmo-rev3/sand`, kinds `subsoiler_sweep` and `subsoiler_calibrate`).
+`../export_followup.py` collects both into `data/column_collapse.json` and `data/subsoiler.json`.

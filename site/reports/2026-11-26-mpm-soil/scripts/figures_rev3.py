@@ -497,3 +497,135 @@ def figure_probe():
                 Line2D([], [], color=INK, lw=0.8, ls=(0, (2, 2)), label="simulated, generic soil")]
     figure.legend(handles=handles, loc="outside lower center", ncol=7, fontsize=6.0)
     save(figure, "probe", "Probe penetration in dry sandy loam.")
+
+
+def figure_collapse():
+    """Column collapse (H): free surfaces at three times and the runout history."""
+    path = DATA / "column_collapse.json"
+    if not path.is_file():
+        return
+    data = _load("column_collapse.json")
+    measured = data["measured"]
+    sweeps = data["sweeps"]
+    keys = sorted(sweeps, key=float)
+    styles = {keys[0]: (BLUE, "-", "measured friction 21.9° (no fitting)"),
+              keys[-1]: (AMBER, (0, (3, 1.5)), "calibrated on the deposit, 24.8° (rejected in validation)")}
+    figure = plt.figure(figsize=(7.4, 3.3), layout="constrained")
+    outer = figure.add_gridspec(1, 2, width_ratios=[2.0, 1.0])
+    left = outer[0].subgridspec(3, 1)
+    times = (("0.109", "0.1090"), ("0.235", "0.2350"), ("0.607", "0.6070"))
+    for row, (key, profile_key) in enumerate(times):
+        ax = figure.add_subplot(left[row])
+        surface = measured["free_surface"][key]
+        for k in keys:
+            colour, style, _ = styles[k]
+            outline = sweeps[k]["free_surfaces"][profile_key]
+            ax.plot(np.asarray(outline["x_m"]) * 100, np.asarray(outline["z_m"]) * 100, color=colour, ls=style, lw=1.1,
+                    zorder=3)
+        ax.plot(np.asarray(surface["x_m"]) * 100, np.asarray(surface["z_m"]) * 100, "o", ms=3.2, mfc="white",
+                mec=INK, mew=0.8, zorder=4)
+        ax.set_xlim(0, 60)
+        ax.set_ylim(0, 11)
+        ax.set_yticks([0, 5, 10])
+        ax.text(0.99, 0.88, f"t = {key} s", transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=MUTED)
+        ax.set_ylabel("height [cm]", fontsize=6.5)
+        if row < 2:
+            ax.set_xticklabels([])
+        else:
+            ax.set_xlabel("distance from the wall [cm]")
+        grid(ax)
+        if row == 0:
+            label(ax, "a")
+            comparison = data["comparison_xie2023"]
+            x_xie, z_xie = comparison["point"]["x_m"] * 100, comparison["simulated_height_m"] * 100
+            ax.plot([x_xie], [z_xie], "x", ms=4, mew=1.0, color=STEEL, zorder=5)
+            ax.annotate("implicit MPM of Xie et al. (2023)", xy=(x_xie, z_xie), xytext=(33, 6.5), fontsize=5.8,
+                        color=MUTED, arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.6})
+    bx = figure.add_subplot(outer[1])
+    t = np.asarray(measured["runout"]["time_s"])
+    bx.plot(t, np.asarray(measured["runout"]["runout_m"]) * 100, "*", ms=6.5, color=INK, zorder=4)
+    for k in keys:
+        colour, style, _ = styles[k]
+        flow = sweeps[k]["groups"]["flow"]["predicted"]
+        runout = [0.2] + flow[-4:] + [sweeps[k]["final_runout_m"]["predicted"]]
+        bx.plot(t, np.asarray(runout) * 100, color=colour, ls=style, lw=1.1, marker="o", ms=2.5, zorder=3)
+    bx.set_xlabel("time since release [s]")
+    bx.set_ylabel("runout [cm]")
+    bx.set_ylim(18, 58)
+    grid(bx)
+    label(bx, "b")
+    handles = [Line2D([], [], ls="none", marker="o", ms=4, mfc="white", mec=INK, label="measured free surface"),
+               Line2D([], [], ls="none", marker="*", ms=6, color=INK, label="measured runout")]
+    handles += [Line2D([], [], color=styles[k][0], ls=styles[k][1], lw=1.1, label=styles[k][2]) for k in keys]
+    figure.legend(handles=handles, loc="outside lower center", ncol=2, fontsize=6.0)
+    save(figure, "column-collapse", "Column collapse of aluminium rods.")
+
+
+def figure_subsoiler():
+    """Subsoiler in clay (I): forces against depth and the force ratio against the soil-tool friction."""
+    path = DATA / "subsoiler.json"
+    if not path.is_file():
+        return
+    data = _load("subsoiler.json")
+    forces = data["measured"]["forces"]
+    depths = np.asarray(forces["depths_m"]) * 100
+    row = forces["speeds_km_per_h"].index(1.0)
+    measured = np.asarray([forces["horizontal_N"][row], forces["vertical_N"][row]])
+    sweeps = data["sweeps"]
+    figure, axes = plt.subplots(1, 3, figsize=(7.4, 2.6), layout="constrained")
+    for c, (ax, name) in enumerate(zip(axes[:2], ("horizontal (draught)", "vertical"))):
+        ax.plot(depths, measured[c], color=INK, marker="s", ms=3.5, lw=1.1, zorder=4)
+        ax.fill_between(depths, measured[c] * 0.9, measured[c] * 1.1, color=LINE, zorder=1)
+        prior = sweeps["prior"]
+        keys = [f"{d:.2f}" for d in prior["depths"]]
+        ax.plot(np.asarray(prior["depths"]) * 100, [prior["predicted"][k][c] for k in keys], color=BLUE, marker="o",
+                ms=3, lw=1.0, zorder=3)
+        share = sweeps.get("prior_share60")
+        if share:
+            ax.plot(np.asarray(share["depths"]) * 100, [share["predicted"][k][c] for k in keys], color=BLUE, lw=0.9,
+                    ls=(0, (3, 1.5)), zorder=3)
+        for name_check, marker in (("prior_dt05", "^"), ("prior_voxel75", "v")):
+            check = sweeps.get(name_check)
+            if check:
+                ax.plot([20.0], [check["predicted"]["0.20"][c]], marker, ms=4, mfc="white", mec=BLUE, zorder=4)
+        ax.set_title(f"{name} force", fontsize=7.0)
+        ax.set_xlabel("working depth [cm]")
+        ax.set_xticks(depths)
+        grid(ax)
+    axes[0].set_ylabel("force [N]")
+    cx = axes[2]
+    ratio = measured[1, 1] / measured[0, 1]
+    cx.axhspan(ratio * 0.9 / 1.1, ratio * 1.1 / 0.9, color=LINE, zorder=1)
+    cx.axhline(ratio, color=INK, lw=1.1, zorder=2)
+    tool = data["calibrations"].get("cohesion_tool_friction", {})
+    for cand in tool.get("candidates", []):
+        h, v = cand["values"][0]
+        cx.plot(cand["parameters"]["tool_friction"], v / h, "o", ms=2.6, color=AMBER, alpha=0.75, zorder=3)
+    other = data["calibrations"].get("friction_cohesion", {})
+    for cand in other.get("candidates", []):
+        h, v = cand["values"][0]
+        cx.plot(0.55, v / h, "D", ms=3.0, mfc="white", mec=STEEL, zorder=3)
+    for point in data.get("exploration", []):
+        cx.plot(point["parameters"]["tool_friction"], point["vertical_N"] / point["horizontal_N"], "s", ms=3.5,
+                color=TEAL, zorder=4)
+    h, v = sweeps["prior"]["predicted"]["0.20"]
+    cx.plot(0.55, v / h, "o", ms=4, color=BLUE, zorder=5)
+    cx.set_xlabel("soil–tool friction")
+    cx.set_ylabel("vertical / horizontal force at 20 cm")
+    cx.set_xlim(-0.03, 0.93)
+    cx.set_ylim(0, 0.5)
+    grid(cx)
+    for ax, letter in zip(axes, "abc"):
+        label(ax, letter)
+    handles = [
+        Line2D([], [], color=INK, marker="s", ms=3.5, lw=1.1, label="measured (band ±10 %, the observation scale)"),
+        Line2D([], [], color=BLUE, marker="o", ms=3, lw=1.0, label="prior: DEM soil, 30 mm share"),
+        Line2D([], [], color=BLUE, lw=0.9, ls=(0, (3, 1.5)), label="prior, 60 mm share"),
+        Line2D([], [], ls="none", marker="^", ms=4, mfc="white", mec=BLUE, label="prior at 0.5 ms / 7.5 mm voxels"),
+        Line2D([], [], ls="none", marker="o", ms=3, color=AMBER, label="candidates: cohesion and tool friction"),
+        Line2D([], [], ls="none", marker="D", ms=3, mfc="white", mec=STEEL, label="probes: friction and cohesion"),
+    ]
+    if data.get("exploration"):
+        handles.append(Line2D([], [], ls="none", marker="s", ms=3.5, color=TEAL, label="low tool friction (diagnostic)"))
+    figure.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=6.0)
+    save(figure, "subsoiler", "Subsoiler in clay.")

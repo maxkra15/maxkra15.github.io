@@ -347,5 +347,104 @@
    ]
   },
   "hours": 40
+ },
+ "subsoiler-prior": {
+  "kind": "subsoiler_sweep",
+  "gpus": 1,
+  "numeric": {
+   "max_worlds": 1
+  },
+  "variants": [
+   {
+    "name": "v10",
+    "depths": [
+     0.15,
+     0.2,
+     0.3
+    ]
+   }
+  ],
+  "hours": 8
+ },
+ "subsoiler-numerics": {
+  "kind": "subsoiler_sweep",
+  "gpus": 1,
+  "numeric": {
+   "max_worlds": 1
+  },
+  "variants": [
+   {
+    "name": "v10-dt05",
+    "depths": [
+     0.2
+    ],
+    "numeric": {
+     "dt": 0.0005
+    }
+   },
+   {
+    "name": "v075",
+    "depths": [
+     0.2
+    ],
+    "numeric": {
+     "voxel_size": 0.0075
+    }
+   }
+  ],
+  "hours": 10
+ },
+ "subsoiler-share": {
+  "kind": "subsoiler_sweep",
+  "gpus": 1,
+  "numeric": {
+   "max_worlds": 1
+  },
+  "variants": [
+   {
+    "name": "v10-share60",
+    "depths": [
+     0.15,
+     0.2,
+     0.3
+    ],
+    "numeric": {
+     "share_width": 0.06
+    }
+   }
+  ],
+  "hours": 8
+ },
+ "subsoiler-cal-tool": {
+  "kind": "subsoiler_calibrate",
+  "design": "cohesion_tool_friction",
+  "gpus": 4,
+  "max_hours": 16,
+  "numeric": {
+   "max_worlds": 1,
+   "devices": [
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3"
+   ]
+  },
+  "hours": 20
+ },
+ "subsoiler-cal3": {
+  "kind": "subsoiler_calibrate",
+  "design": "friction_cohesion",
+  "gpus": 4,
+  "max_hours": 16,
+  "numeric": {
+   "max_worlds": 1,
+   "devices": [
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3"
+   ]
+  },
+  "hours": 20
  }
 }

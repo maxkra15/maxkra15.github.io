@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 The Newton Developers
 # SPDX-License-Identifier: Apache-2.0
 
-"""Summarize the sand and soil experiment jobs (rod intrusion, plate sinkage) into summary.json.
+"""Summarize the sand and soil experiment jobs (rod intrusion, plate sinkage, pull-out, probes, subsoiler) into summary.json.
 
 Run with the newton-calibration environment from its repository root:
     PYTHONPATH=. .venv/bin/python <this folder>/analyze.py
@@ -372,8 +372,53 @@ def plate_summary():
     return summary
 
 
+def _candidates(run_dir):
+    """Every valid simulated candidate of a calibration run: purpose, parameters, observed values, objective."""
+    record = json.loads((run_dir / "calibration_summary.json").read_text())
+    names = [d["name"] for d in record["parameter_definitions"]]
+    out = []
+    for batch in _batches(run_dir, "train") + _batches(run_dir, "analysis") + _batches(run_dir, "qualification") \
+            + _batches(run_dir, "baseline"):
+        for i, trial in enumerate(batch["trial_ids"]):
+            if not batch["valid_mask"][i]:
+                continue
+            values = [e["trace"]["values"] for e in batch["episode_records"] if e["trial_id"] == trial][0]
+            out.append({"purpose": batch["purpose"], "parameters": dict(zip(names, batch["parameter_values"][i], strict=True)),
+                        "values": np.round(values, 2).tolist(), "objective": batch["objectives"][i],
+                        "max_error_scales": batch["metrics"][i][1]})
+    return out
+
+
+def _sweep(path):
+    record = json.loads(path.read_text())
+    return {k: record[k] for k in ("parameters", "depths", "measured", "predicted", "applied")} | {
+        "numeric_settings": {k: record["numeric_settings"][k] for k in ("dt", "voxel_size", "share_width", "max_iterations",
+                                                                         "speed", "travel")},
+        "wall_seconds": record["wall_seconds"]}
+
+
+def subsoiler_summary():
+    """Subsoiler in clay (Makange et al. 2021): prediction, numerical checks and both calibration designs."""
+    out = {}
+    sweeps = {"prior": RESULTS / "subsoiler-prior" / "sweep_v10.json",
+              "prior_dt05": RESULTS / "subsoiler-numerics" / "sweep_v10-dt05.json",
+              "prior_voxel75": RESULTS / "subsoiler-numerics" / "sweep_v075.json",
+              "prior_share60": RESULTS / "subsoiler-share" / "sweep_v10-share60.json"}
+    out["sweeps"] = {name: _sweep(path) for name, path in sweeps.items() if path.is_file()}
+    designs = {"friction_cohesion": RESULTS / "subsoiler-cal3", "cohesion_tool_friction": RESULTS / "subsoiler-cal-tool"}
+    out["calibrations"] = {}
+    for design, run in designs.items():
+        if (run / "calibration_summary.json").is_file():
+            record = _run_record(run, ("subsoiler",))
+            record["design"] = design
+            record["candidates"] = _candidates(run)
+            out["calibrations"][design] = record
+    return out
+
+
 def main():
-    summary = {"rod": rod_summary(), "plate": plate_summary(), "pullout": pullout_summary(), "probe": probe_summary()}
+    summary = {"rod": rod_summary(), "plate": plate_summary(), "pullout": pullout_summary(), "probe": probe_summary(),
+               "subsoiler": subsoiler_summary()}
     (ROOT / "summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n")
     rod = summary["rod"]
     for medium in MEDIA.values():

@@ -1,0 +1,1698 @@
+{
+ "schema": "mpm-soil-report/subsoiler/1",
+ "measured": {
+  "schema": "mpm-soil/subsoiler/1",
+  "source": "Makange, Ji, Nyalala, Sunusi & Opiyo (2021), Prediction of precise subsoiling based on analytical method, discrete element simulation and experimental data from soil bin, Scientific Reports 11:11082, doi:10.1038/s41598-021-90682-w (CC BY 4.0)",
+  "license": "CC-BY-4.0",
+  "source_sha256": {
+   "PMC8155074 full text XML (Europe PMC)": "24f84b569d22d859d02e7314b02e06b4fa28a2a2c3b60bb67ca4be80ca93ddfe",
+   "41598_2021_90682_Fig1_HTML.png": "9f88e4cfd5e95d480033411f243e469c28ef943d68998ae8ebe023056ee97c5f"
+  },
+  "soil": {
+   "classification": "clay (agricultural soil), indoor soil bin, Nanjing Agricultural University",
+   "moisture_content_pct": {
+    "topsoil": 10.8,
+    "subsoil": 11.2
+   },
+   "layers_mm": [
+    [
+     0,
+     50
+    ],
+    [
+     50,
+     100
+    ],
+    [
+     100,
+     150
+    ],
+    [
+     150,
+     200
+    ],
+    [
+     200,
+     250
+    ],
+    [
+     250,
+     300
+    ],
+    [
+     300,
+     null
+    ]
+   ],
+   "bulk_density_kg_per_m3": [
+    1463.7,
+    1576.8,
+    1665.4,
+    1718.4,
+    1728.5,
+    1734.2,
+    1787.4
+   ],
+   "cone_index_kPa": [
+    325,
+    401,
+    788,
+    970,
+    1553,
+    2326,
+    3031
+   ],
+   "note": "Table 1 of the article; no friction angle or cohesion was measured"
+  },
+  "dem_parameters": {
+   "soil_soil_friction": 0.45,
+   "soil_steel_friction": 0.55,
+   "cohesion_kPa": 10.0,
+   "angle_of_repose_deg": 36.87,
+   "note": "Table 2 and text: the authors' DEM model, calibrated on the angle of repose; contact parameters, not continuum strength"
+  },
+  "tool": {
+   "type": "curved-shank subsoiler with a rectangular share",
+   "shank_thickness_m": 0.03,
+   "shank_front_arc_radius_m": 0.4,
+   "share_angle_to_ground_deg": 23.0,
+   "cutting_edge_angle_deg": 60.0,
+   "analytical_effective_width_m": 0.26,
+   "analytical_rake_angle_deg": 16.0,
+   "measured_from_figure_1": {
+    "shank_chord_m": 0.111,
+    "share_length_m": 0.25,
+    "share_thickness_m": 0.025,
+    "tool_height_m": 0.887,
+    "front_arc_centre_from_tip_m": [
+     -0.004,
+     0.401
+    ],
+    "method": "Figure 1 drawing scaled with a circle fit to the 400 mm front arc (1.153 px/mm, residual 4 px)"
+   },
+   "share_width_across_travel_m": null,
+   "note": "the width of the share across the direction of travel is not stated; the shank is 30 mm thick"
+  },
+  "forces": {
+   "speeds_km_per_h": [
+    1.0,
+    2.0,
+    2.5
+   ],
+   "depths_m": [
+    0.15,
+    0.2,
+    0.3
+   ],
+   "horizontal_N": [
+    [
+     1235.24,
+     1905.15,
+     3381.81
+    ],
+    [
+     1296.55,
+     1934.67,
+     3389.01
+    ],
+    [
+     1312.11,
+     1941.32,
+     3417.52
+    ]
+   ],
+   "vertical_N": [
+    [
+     490.22,
+     740.51,
+     1390.34
+    ],
+    [
+     500.23,
+     750.91,
+     1401.9
+    ],
+    [
+     510.5,
+     760.45,
+     1410.11
+    ]
+   ],
+   "note": "Table 4, soil-bin experiment; rows are speeds, columns depths; single tests (no repeats reported). Forces resolved from the three-point linkage sensors."
+  }
+ },
+ "sweeps": {
+  "prior": {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.55
+   },
+   "depths": [
+    0.15,
+    0.2,
+    0.3
+   ],
+   "measured": {
+    "0.15": [
+     1235.24,
+     490.22
+    ],
+    "0.20": [
+     1905.15,
+     740.51
+    ],
+    "0.30": [
+     3381.81,
+     1390.34
+    ]
+   },
+   "predicted": {
+    "0.15": [
+     1575.453857421875,
+     119.36430358886719
+    ],
+    "0.20": [
+     2411.975341796875,
+     273.98956298828125
+    ],
+    "0.30": [
+     4361.87255859375,
+     859.2173461914062
+    ]
+   },
+   "applied": [
+    {
+     "friction": 0.6000014543533325,
+     "cohesion": 9999.997765444641,
+     "tool_friction": 0.550000011920929
+    },
+    {
+     "friction": 0.6000013947486877,
+     "cohesion": 10000.00086876258,
+     "tool_friction": 0.550000011920929
+    },
+    {
+     "friction": 0.6000014543533325,
+     "cohesion": 10000.000817206614,
+     "tool_friction": 0.550000011920929
+    }
+   ],
+   "numeric_settings": {
+    "dt": 0.001,
+    "voxel_size": 0.01,
+    "share_width": 0.03,
+    "max_iterations": 1000,
+    "speed": 0.2777777777777778,
+    "travel": 0.45
+   },
+   "wall_seconds": 1274.400025423034
+  },
+  "prior_dt05": {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.55
+   },
+   "depths": [
+    0.2
+   ],
+   "measured": {
+    "0.20": [
+     1905.15,
+     740.51
+    ]
+   },
+   "predicted": {
+    "0.20": [
+     2433.680419921875,
+     272.42193603515625
+    ]
+   },
+   "applied": [
+    {
+     "friction": 0.6000013947486877,
+     "cohesion": 10000.00086876258,
+     "tool_friction": 0.550000011920929
+    }
+   ],
+   "numeric_settings": {
+    "dt": 0.0005,
+    "voxel_size": 0.01,
+    "share_width": 0.03,
+    "max_iterations": 1000,
+    "speed": 0.2777777777777778,
+    "travel": 0.45
+   },
+   "wall_seconds": 803.940946246963
+  },
+  "prior_voxel75": {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.55
+   },
+   "depths": [
+    0.2
+   ],
+   "measured": {
+    "0.20": [
+     1905.15,
+     740.51
+    ]
+   },
+   "predicted": {
+    "0.20": [
+     2332.93310546875,
+     252.34922790527344
+    ]
+   },
+   "applied": [
+    {
+     "friction": 0.600001335144043,
+     "cohesion": 10000.0003099663,
+     "tool_friction": 0.550000011920929
+    }
+   ],
+   "numeric_settings": {
+    "dt": 0.001,
+    "voxel_size": 0.0075,
+    "share_width": 0.03,
+    "max_iterations": 1000,
+    "speed": 0.2777777777777778,
+    "travel": 0.45
+   },
+   "wall_seconds": 924.7543836131226
+  },
+  "prior_share60": {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.55
+   },
+   "depths": [
+    0.15,
+    0.2,
+    0.3
+   ],
+   "measured": {
+    "0.15": [
+     1235.24,
+     490.22
+    ],
+    "0.20": [
+     1905.15,
+     740.51
+    ],
+    "0.30": [
+     3381.81,
+     1390.34
+    ]
+   },
+   "predicted": {
+    "0.15": [
+     1610.068359375,
+     67.6867446899414
+    ],
+    "0.20": [
+     2410.896240234375,
+     327.00701904296875
+    ],
+    "0.30": [
+     4371.2421875,
+     1024.0145263671875
+    ]
+   },
+   "applied": [
+    {
+     "friction": 0.6000013947486877,
+     "cohesion": 9999.998427353137,
+     "tool_friction": 0.550000011920929
+    },
+    {
+     "friction": 0.600001335144043,
+     "cohesion": 9999.999699613974,
+     "tool_friction": 0.550000011920929
+    },
+    {
+     "friction": 0.6000013947486877,
+     "cohesion": 10000.000258410219,
+     "tool_friction": 0.550000011920929
+    }
+   ],
+   "numeric_settings": {
+    "dt": 0.001,
+    "voxel_size": 0.01,
+    "share_width": 0.06,
+    "max_iterations": 1000,
+    "speed": 0.2777777777777778,
+    "travel": 0.45
+   },
+   "wall_seconds": 1258.5687294921372
+  }
+ },
+ "calibrations": {
+  "friction_cohesion": {
+   "acceptance": "rejected_numerics",
+   "termination_reason": "numerical_config_unavailable",
+   "parameters": null,
+   "baseline_parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": null,
+    "raw_dimension": null,
+    "conclusive": null,
+    "singular_values": null
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": false,
+    "probes": [
+     {
+      "template": "39b1c113dbc37c72fb58",
+      "feature_difference_max": 2.86488287659965,
+      "passed": false
+     }
+    ],
+    "tolerance": 0.7071067811865475
+   },
+   "experiments": {
+    "subsoiler_train": {
+     "role": "train",
+     "times": [
+      0.0
+     ],
+     "reference": [
+      [
+       1905.15,
+       740.51
+      ]
+     ],
+     "scale": 190.51500000000001,
+     "baseline": [
+      [
+       2409.713623046875,
+       278.945068359375
+      ]
+     ],
+     "calibrated": null
+    },
+    "subsoiler_holdout": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       1235.24,
+       490.22
+      ],
+      [
+       3381.81,
+       1390.34
+      ]
+     ],
+     "scale": 123.524,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "subsoiler-cal3",
+   "numeric_settings": {
+    "voxel_size": 0.01,
+    "dt": 0.001,
+    "speed": 0.2777777777777778,
+    "settle_time": 0.05,
+    "travel": 0.45,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "back": 0.6,
+    "ahead": 0.85,
+    "below_tip": 0.15,
+    "half_width": 0.35,
+    "share_width": 0.03,
+    "max_worlds": 1
+   },
+   "qualification": {
+    "dt_s": 0.001,
+    "refined_dt_s": 0.0005,
+    "max_iterations": 1000,
+    "passed": false,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "friction": 0.6000014291326625,
+       "cohesion": 10000.0
+      },
+      "values": [
+       2409.71,
+       278.95
+      ],
+      "values_refined": [
+       2425.3,
+       287.56
+      ],
+      "max_change": 15.582763671875,
+      "max_relative_change_pct": 3.0898298348082998,
+      "max_change_scales": 0.11639177056289715
+     },
+     {
+      "parameters": {
+       "friction": 0.4375,
+       "cohesion": 15000.0
+      },
+      "values": [
+       2945.7,
+       499.57
+      ],
+      "values_refined": [
+       2963.14,
+       506.07
+      ],
+      "max_change": 17.438720703125,
+      "max_relative_change_pct": 1.3012028997831049,
+      "max_change_scales": 0.09153463350982932
+     },
+     {
+      "parameters": {
+       "friction": 0.7125,
+       "cohesion": 45000.0
+      },
+      "values": [
+       10252.25,
+       1187.43
+      ],
+      "values_refined": [
+       10665.18,
+       887.41
+      ],
+      "max_change": 412.9345703125,
+      "max_relative_change_pct": 25.266530405633237,
+      "max_change_scales": 4.051556218697671
+     }
+    ]
+   },
+   "search_trials": 0,
+   "invalid_search_trials": 0,
+   "best_search_candidate": null,
+   "design": "friction_cohesion",
+   "candidates": [
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.6000014291326625,
+      "cohesion": 10000.0
+     },
+     "values": [
+      [
+       2409.71,
+       278.95
+      ]
+     ],
+     "objective": 22.9326346976581,
+     "max_error_scales": 6.233068590001527
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.4375,
+      "cohesion": 15000.0
+     },
+     "values": [
+      [
+       2945.7,
+       499.57
+      ]
+     ],
+     "objective": 20.20887853434035,
+     "max_error_scales": 5.46175902939073
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.7125,
+      "cohesion": 45000.0
+     },
+     "values": [
+      [
+       10252.25,
+       1187.43
+      ]
+     ],
+     "objective": 978.0158482662013,
+     "max_error_scales": 43.81332240079521
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.6000014291326625,
+      "cohesion": 10000.0
+     },
+     "values": [
+      [
+       2425.3,
+       287.56
+      ]
+     ],
+     "objective": 22.433897120464202,
+     "max_error_scales": 6.11667681943863
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.4375,
+      "cohesion": 15000.0
+     },
+     "values": [
+      [
+       2963.14,
+       506.07
+      ]
+     ],
+     "objective": 20.431238425746187,
+     "max_error_scales": 5.5532936629005585
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "friction": 0.7125,
+      "cohesion": 45000.0
+     },
+     "values": [
+      [
+       10665.18,
+       887.41
+      ]
+     ],
+     "objective": 1059.0839581607354,
+     "max_error_scales": 45.98078727396793
+    },
+    {
+     "purpose": "baseline",
+     "parameters": {
+      "friction": 0.6000014291326625,
+      "cohesion": 10000.0
+     },
+     "values": [
+      [
+       2409.71,
+       278.95
+      ]
+     ],
+     "objective": 22.932632128912893,
+     "max_error_scales": 6.2330681778858485
+    }
+   ]
+  },
+  "cohesion_tool_friction": {
+   "acceptance": "no_feasible_candidate",
+   "termination_reason": "generation_budget_exhausted",
+   "parameters": null,
+   "baseline_parameters": {
+    "cohesion": 10000.0,
+    "tool_friction": 0.55
+   },
+   "validation": null,
+   "training_retest": null,
+   "identifiability": {
+    "rank": 2,
+    "raw_dimension": 2,
+    "conclusive": true,
+    "singular_values": [
+     49.28332083643449,
+     14.062595916678124
+    ]
+   },
+   "numerical": {
+    "mode": "refinement",
+    "scope": "declared_refinements",
+    "passed": true,
+    "probes": [
+     {
+      "template": "2ab12815e28cf6fe1f89",
+      "feature_difference_max": 0.34575188889356356,
+      "passed": true
+     }
+    ],
+    "tolerance": 0.7071067811865475
+   },
+   "experiments": {
+    "subsoiler_train": {
+     "role": "train",
+     "times": [
+      0.0
+     ],
+     "reference": [
+      [
+       1905.15,
+       740.51
+      ]
+     ],
+     "scale": 190.51500000000001,
+     "baseline": [
+      [
+       2409.713623046875,
+       278.9450378417969
+      ]
+     ],
+     "calibrated": null
+    },
+    "subsoiler_holdout": {
+     "role": "validation",
+     "times": [
+      0.0,
+      1.0
+     ],
+     "reference": [
+      [
+       1235.24,
+       490.22
+      ],
+      [
+       3381.81,
+       1390.34
+      ]
+     ],
+     "scale": 123.524,
+     "baseline": null,
+     "calibrated": null
+    }
+   },
+   "run": "subsoiler-cal-tool",
+   "numeric_settings": {
+    "voxel_size": 0.01,
+    "dt": 0.001,
+    "speed": 0.2777777777777778,
+    "settle_time": 0.05,
+    "travel": 0.45,
+    "max_iterations": 1000,
+    "tolerance": 1e-05,
+    "back": 0.6,
+    "ahead": 0.85,
+    "below_tip": 0.15,
+    "half_width": 0.35,
+    "share_width": 0.03,
+    "max_worlds": 1
+   },
+   "qualification": {
+    "dt_s": 0.001,
+    "refined_dt_s": 0.0005,
+    "max_iterations": 1000,
+    "passed": true,
+    "limit_scales": 1.0,
+    "probes": [
+     {
+      "parameters": {
+       "cohesion": 10000.0,
+       "tool_friction": 0.55
+      },
+      "values": [
+       2409.71,
+       278.95
+      ],
+      "values_refined": [
+       2425.3,
+       287.56
+      ],
+      "max_change": 15.582763671875,
+      "max_relative_change_pct": 3.0898298348082998,
+      "max_change_scales": 0.11639177056289715
+     },
+     {
+      "parameters": {
+       "cohesion": 15000.0,
+       "tool_friction": 0.30000000000000004
+      },
+      "values": [
+       2938.43,
+       659.24
+      ],
+      "values_refined": [
+       2983.66,
+       635.93
+      ],
+      "max_change": 45.2216796875,
+      "max_relative_change_pct": 3.5354464000687313,
+      "max_change_scales": 0.3147434588471966
+     },
+     {
+      "parameters": {
+       "cohesion": 45000.0,
+       "tool_friction": 0.7000000000000001
+      },
+      "values": [
+       10417.48,
+       956.49
+      ],
+      "values_refined": [
+       10466.68,
+       992.7
+      ],
+      "max_change": 49.1962890625,
+      "max_relative_change_pct": 3.7855491873167946,
+      "max_change_scales": 0.4889670104893931
+     }
+    ]
+   },
+   "search_trials": 36,
+   "invalid_search_trials": 0,
+   "best_search_candidate": {
+    "trial": "trial-00003-00005",
+    "parameters": {
+     "cohesion": 10305.24382452325,
+     "tool_friction": 0.3430550131028036
+    },
+    "objective": 9.689093195313447,
+    "normalized_rmse": 3.1127308260293645,
+    "max_error_scales": 4.170977731853511,
+    "train_predicted": [
+     [
+      2173.3,
+      431.6
+     ]
+    ]
+   },
+   "design": "cohesion_tool_friction",
+   "candidates": [
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 9220.536257417018,
+      "tool_friction": 0.5277602339419135
+     },
+     "values": [
+      [
+       2221.27,
+       262.91
+      ]
+     ],
+     "objective": 22.175335083509086,
+     "max_error_scales": 6.449608179534839
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 25626.95198626194,
+      "tool_friction": 0.29864585741198535
+     },
+     "values": [
+      [
+       4798.49,
+       1142.65
+      ]
+     ],
+     "objective": 130.06709309198584,
+     "max_error_scales": 15.186947016967165
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 21180.815222458987,
+      "tool_friction": 0.20778069247872027
+     },
+     "values": [
+      [
+       3647.17,
+       1064.55
+      ]
+     ],
+     "objective": 51.37862054250746,
+     "max_error_scales": 9.143750522842689
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 6912.034274136002,
+      "tool_friction": 0.5030845688874376
+     },
+     "values": [
+      [
+       1714.01,
+       204.45
+      ]
+     ],
+     "objective": 26.70530053081073,
+     "max_error_scales": 7.2390594463876665
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 26922.160657156503,
+      "tool_friction": 0.5474747465438876
+     },
+     "values": [
+      [
+       5964.22,
+       799.43
+      ]
+     ],
+     "objective": 227.28451146022886,
+     "max_error_scales": 21.305772449839907
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 1204.5976062248994,
+      "tool_friction": 0.8247445684804383
+     },
+     "values": [
+      [
+       541.45,
+       41.32
+      ]
+     ],
+     "objective": 70.19406005272276,
+     "max_error_scales": 9.442015358621612
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 1812.8078486228098,
+      "tool_friction": 0.47382104548736237
+     },
+     "values": [
+      [
+       616.89,
+       87.82
+      ]
+     ],
+     "objective": 61.70574142984235,
+     "max_error_scales": 8.814041317583806
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 1700.9845395880275,
+      "tool_friction": 0.46514059972281696
+     },
+     "values": [
+      [
+       590.99,
+       84.94
+      ]
+     ],
+     "objective": 62.97843672154668,
+     "max_error_scales": 8.85296687978608
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 9083.127106997812,
+      "tool_friction": 0.5388573986419157
+     },
+     "values": [
+      [
+       2212.39,
+       244.86
+      ]
+     ],
+     "objective": 23.70084225940563,
+     "max_error_scales": 6.693351112904873
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 21157.107689129927,
+      "tool_friction": 0.44600151723259407
+     },
+     "values": [
+      [
+       4498.99,
+       735.35
+      ]
+     ],
+     "objective": 92.68524719933951,
+     "max_error_scales": 13.614905137882843
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 15018.44565906275,
+      "tool_friction": 0.30941147013402037
+     },
+     "values": [
+      [
+       2957.21,
+       664.23
+      ]
+     ],
+     "objective": 15.77788760840261,
+     "max_error_scales": 5.522208870938639
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 5624.651743538158,
+      "tool_friction": 0.1988873250809296
+     },
+     "values": [
+      [
+       1140.37,
+       298.46
+      ]
+     ],
+     "objective": 25.874816448827197,
+     "max_error_scales": 5.9695399828960785
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 25600.26966191678,
+      "tool_friction": 0.34866600039492807
+     },
+     "values": [
+      [
+       4994.45,
+       1073.97
+      ]
+     ],
+     "objective": 141.61061868877474,
+     "max_error_scales": 16.215522112760148
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 5889.3568409561085,
+      "tool_friction": 0.4895370927400172
+     },
+     "values": [
+      [
+       1482.14,
+       188.61
+      ]
+     ],
+     "objective": 30.23845082330342,
+     "max_error_scales": 7.452986840691403
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 16189.01389785632,
+      "tool_friction": 0.4543700237626086
+     },
+     "values": [
+      [
+       3533.28,
+       551.71
+      ]
+     ],
+     "objective": 39.766402007367105,
+     "max_error_scales": 8.5459170701782
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 7.656538026038756,
+      "tool_friction": 0.5636750393786446
+     },
+     "values": [
+      [
+       241.88,
+       36.93
+      ]
+     ],
+     "objective": 83.24667189076249,
+     "max_error_scales": 9.501224893929336
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 24750.309410608872,
+      "tool_friction": 0.22102552250287566
+     },
+     "values": [
+      [
+       4284.88,
+       1222.42
+      ]
+     ],
+     "objective": 99.18886833798395,
+     "max_error_scales": 12.491029147147206
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 8131.255367528259,
+      "tool_friction": 0.5786954161352037
+     },
+     "values": [
+      [
+       2022.86,
+       234.77
+      ]
+     ],
+     "objective": 23.512698731308298,
+     "max_error_scales": 6.8296181923633075
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 7969.710126442443,
+      "tool_friction": 0.727569489491023
+     },
+     "values": [
+      [
+       2090.14,
+       180.69
+      ]
+     ],
+     "objective": 29.047783832960146,
+     "max_error_scales": 7.559941368269419
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 6469.842680653101,
+      "tool_friction": 0.5863795324091894
+     },
+     "values": [
+      [
+       1674.05,
+       185.11
+      ]
+     ],
+     "objective": 28.862831867206335,
+     "max_error_scales": 7.500282884444188
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 6136.863845550602,
+      "tool_friction": 0.5856340207421685
+     },
+     "values": [
+      [
+       1594.67,
+       185.71
+      ]
+     ],
+     "objective": 29.393672244111325,
+     "max_error_scales": 7.492088170230652
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10260.179508564157,
+      "tool_friction": 0.8903921830729162
+     },
+     "values": [
+      [
+       2690.72,
+       201.52
+      ]
+     ],
+     "objective": 34.99076921361714,
+     "max_error_scales": 7.278662938881438
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 2396.421451716242,
+      "tool_friction": 0.4340659271584446
+     },
+     "values": [
+      [
+       722.43,
+       113.84
+      ]
+     ],
+     "objective": 55.077927955422936,
+     "max_error_scales": 8.462641920605973
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10305.24382452325,
+      "tool_friction": 0.3430550131028036
+     },
+     "values": [
+      [
+       2173.3,
+       431.64
+      ]
+     ],
+     "objective": 9.689093195313447,
+     "max_error_scales": 4.170977731853511
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 8745.083745817014,
+      "tool_friction": 0.32293238523174406
+     },
+     "values": [
+      [
+       1856.77,
+       374.76
+      ]
+     ],
+     "objective": 12.230039274042936,
+     "max_error_scales": 4.939190205087752
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10958.764470629547,
+      "tool_friction": 0.6246478533374018
+     },
+     "values": [
+      [
+       2681.23,
+       291.55
+      ]
+     ],
+     "objective": 26.676076113326644,
+     "max_error_scales": 6.062824427353066
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 7194.488646061697,
+      "tool_friction": 0.5977695482796506
+     },
+     "values": [
+      [
+       1838.42,
+       204.95
+      ]
+     ],
+     "objective": 26.214615919241087,
+     "max_error_scales": 7.232325682255198
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 14618.452639319827,
+      "tool_friction": 0.6298893727987968
+     },
+     "values": [
+      [
+       3523.3,
+       329.26
+      ]
+     ],
+     "objective": 51.49183999504648,
+     "max_error_scales": 8.493558475546545
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 9750.021757641647,
+      "tool_friction": 0.7033477487371449
+     },
+     "values": [
+      [
+       2484.27,
+       228.51
+      ]
+     ],
+     "objective": 28.522833172684848,
+     "max_error_scales": 6.914160426927578
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10151.375366373995,
+      "tool_friction": 0.7526195431640901
+     },
+     "values": [
+      [
+       2603.76,
+       222.42
+      ]
+     ],
+     "objective": 31.198271655691123,
+     "max_error_scales": 6.9964135649543895
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 7801.917402007013,
+      "tool_friction": 0.526770837890724
+     },
+     "values": [
+      [
+       1921.36,
+       223.5
+      ]
+     ],
+     "objective": 24.376545509344922,
+     "max_error_scales": 6.981823227522775
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10899.809972754121,
+      "tool_friction": 0.3910171864058394
+     },
+     "values": [
+      [
+       2364.71,
+       423.24
+      ]
+     ],
+     "objective": 12.088051977785428,
+     "max_error_scales": 4.284546097901488
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10335.579655727697,
+      "tool_friction": 0.5584094469056297
+     },
+     "values": [
+      [
+       2502.47,
+       266.42
+      ]
+     ],
+     "objective": 25.409181117400315,
+     "max_error_scales": 6.402215288597554
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10969.135962194458,
+      "tool_friction": 0.42564873602744613
+     },
+     "values": [
+      [
+       2434.56,
+       402.48
+      ]
+     ],
+     "objective": 14.279492422869573,
+     "max_error_scales": 4.564774456540087
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 5415.0042792189615,
+      "tool_friction": 0.4977378026407405
+     },
+     "values": [
+      [
+       1389.43,
+       170.79
+      ]
+     ],
+     "objective": 33.26005989372507,
+     "max_error_scales": 7.693657657734407
+    },
+    {
+     "purpose": "train",
+     "parameters": {
+      "cohesion": 10191.034913137015,
+      "tool_friction": 0.47300843098868894
+     },
+     "values": [
+      [
+       2355.54,
+       330.3
+      ]
+     ],
+     "objective": 18.137540887644132,
+     "max_error_scales": 5.539520350628283
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 8200.0,
+      "tool_friction": 0.55
+     },
+     "values": [
+      [
+       2035.07,
+       216.38
+      ]
+     ],
+     "objective": 25.281249770790847,
+     "max_error_scales": 7.077956215551085
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 11800.0,
+      "tool_friction": 0.55
+     },
+     "values": [
+      [
+       2804.46,
+       316.5
+      ]
+     ],
+     "objective": 27.53450517544514,
+     "max_error_scales": 5.725954477715316
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 10000.0,
+      "tool_friction": 0.526
+     },
+     "values": [
+      [
+       2387.44,
+       286.39
+      ]
+     ],
+     "objective": 22.00827251286473,
+     "max_error_scales": 6.132528849020649
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 10000.0,
+      "tool_friction": 0.5740000000000001
+     },
+     "values": [
+      [
+       2446.76,
+       249.98
+      ]
+     ],
+     "objective": 25.980830863876626,
+     "max_error_scales": 6.6241713144963015
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 13200.0,
+      "tool_friction": 0.30000000000000004
+     },
+     "values": [
+      [
+       2607.43,
+       594.81
+      ]
+     ],
+     "objective": 8.729751818478842,
+     "max_error_scales": 3.686223699987533
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 16800.0,
+      "tool_friction": 0.30000000000000004
+     },
+     "values": [
+      [
+       3251.82,
+       743.41
+      ]
+     ],
+     "objective": 24.98298794069959,
+     "max_error_scales": 7.068553288126918
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 15000.0,
+      "tool_friction": 0.276
+     },
+     "values": [
+      [
+       2867.34,
+       691.54
+      ]
+     ],
+     "objective": 12.972193486833946,
+     "max_error_scales": 5.050457395087
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 15000.0,
+      "tool_friction": 0.32400000000000007
+     },
+     "values": [
+      [
+       2992.98,
+       644.74
+      ]
+     ],
+     "objective": 17.137850368095418,
+     "max_error_scales": 5.709924774213972
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 43200.0,
+      "tool_friction": 0.7000000000000001
+     },
+     "values": [
+      [
+       10015.85,
+       926.4
+      ]
+     ],
+     "objective": 909.3601311496068,
+     "max_error_scales": 42.57251418031388
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 46800.0,
+      "tool_friction": 0.7000000000000001
+     },
+     "values": [
+      [
+       10783.72,
+       1043.14
+      ]
+     ],
+     "objective": 1094.2693315447939,
+     "max_error_scales": 46.60297520044353
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 45000.0,
+      "tool_friction": 0.6759999999999999
+     },
+     "values": [
+      [
+       10298.97,
+       1062.65
+      ]
+     ],
+     "objective": 980.0427851581758,
+     "max_error_scales": 44.058602259008474
+    },
+    {
+     "purpose": "analysis",
+     "parameters": {
+      "cohesion": 45000.0,
+      "tool_friction": 0.7240000000000001
+     },
+     "values": [
+      [
+       10461.04,
+       945.48
+      ]
+     ],
+     "objective": 1012.251186032301,
+     "max_error_scales": 44.90925193718342
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 10000.0,
+      "tool_friction": 0.55
+     },
+     "values": [
+      [
+       2409.71,
+       278.95
+      ]
+     ],
+     "objective": 22.9326346976581,
+     "max_error_scales": 6.233068590001527
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 15000.0,
+      "tool_friction": 0.30000000000000004
+     },
+     "values": [
+      [
+       2938.43,
+       659.24
+      ]
+     ],
+     "objective": 15.310179034216024,
+     "max_error_scales": 5.423640209186284
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 45000.0,
+      "tool_friction": 0.7000000000000001
+     },
+     "values": [
+      [
+       10417.48,
+       956.49
+      ]
+     ],
+     "objective": 1002.4326676133433,
+     "max_error_scales": 44.680626156405005
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 10000.0,
+      "tool_friction": 0.55
+     },
+     "values": [
+      [
+       2425.3,
+       287.56
+      ]
+     ],
+     "objective": 22.433897120464202,
+     "max_error_scales": 6.11667681943863
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 15000.0,
+      "tool_friction": 0.30000000000000004
+     },
+     "values": [
+      [
+       2983.66,
+       635.93
+      ]
+     ],
+     "objective": 17.02069465492242,
+     "max_error_scales": 5.661005664334172
+    },
+    {
+     "purpose": "qualification",
+     "parameters": {
+      "cohesion": 45000.0,
+      "tool_friction": 0.7000000000000001
+     },
+     "values": [
+      [
+       10466.68,
+       992.7
+      ]
+     ],
+     "objective": 1015.5494941194908,
+     "max_error_scales": 44.93885406004777
+    },
+    {
+     "purpose": "baseline",
+     "parameters": {
+      "cohesion": 10000.0,
+      "tool_friction": 0.55
+     },
+     "values": [
+      [
+       2409.71,
+       278.95
+      ]
+     ],
+     "objective": 22.9326346976581,
+     "max_error_scales": 6.233068590001527
+    }
+   ]
+  }
+ },
+ "exploration": [
+  {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.1,
+    "depth": 0.2
+   },
+   "applied": {
+    "friction": 0.6000013947486877,
+    "cohesion": 10000.00086876258,
+    "tool_friction": 0.10000000149011612
+   },
+   "horizontal_N": 1634.8375244140625,
+   "vertical_N": 549.67041015625,
+   "errors_scales": [
+    -1.41885140585223,
+    -2.5771372411412403
+   ],
+   "objective": 4.327387835782966
+  },
+  {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 12000.0,
+    "tool_friction": 0.1,
+    "depth": 0.2
+   },
+   "applied": {
+    "friction": 0.6000013947486877,
+    "cohesion": 11999.999821810374,
+    "tool_friction": 0.10000000149011612
+   },
+   "horizontal_N": 1909.8935546875,
+   "vertical_N": 662.5706787109375,
+   "errors_scales": [
+    0.024898589021861317,
+    -1.052508693860481
+   ],
+   "objective": 0.5541972451935877
+  },
+  {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 10000.0,
+    "tool_friction": 0.0,
+    "depth": 0.2
+   },
+   "applied": {
+    "friction": 0.6000013947486877,
+    "cohesion": 10000.00086876258,
+    "tool_friction": 0.0
+   },
+   "horizontal_N": 1397.887451171875,
+   "vertical_N": 558.32421875,
+   "errors_scales": [
+    -2.6625858794747135,
+    -2.460274422357564
+   ],
+   "objective": 6.57115689944249
+  },
+  {
+   "parameters": {
+    "friction": 0.6000014291326625,
+    "cohesion": 12000.0,
+    "tool_friction": 0.0,
+    "depth": 0.2
+   },
+   "applied": {
+    "friction": 0.6000013947486877,
+    "cohesion": 11999.999821810374,
+    "tool_friction": 0.0
+   },
+   "horizontal_N": 1634.1287841796875,
+   "vertical_N": 660.3470458984375,
+   "errors_scales": [
+    -1.4225715341065668,
+    -1.0825370906748388
+   ],
+   "objective": 1.5977981611685275
+  }
+ ],
+ "sources_sha256": {
+  "makange2021_subsoiler.json": "4c83fc95e9bfb0d7f1b7c186d021dc43bb031273cc486bf44ff114630d7e0d9c",
+  "summary.json": "b89661bcf140528228a274a13082d80f53600d1f23ee09f3fd1e4d074b157e72"
+ }
+}

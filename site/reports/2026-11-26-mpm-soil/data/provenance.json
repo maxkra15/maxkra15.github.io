@@ -82,6 +82,21 @@
    },
    "note": "Python pickles read by a restricted unpickler that never executes code from the files",
    "redistributed": "mean pressure-sinkage curves in data/plate_sinkage.json"
+  },
+  "bui2008": {
+   "citation": "Bui, Fukagawa, Sako & Ohno (2008), doi:10.1002/nag.688; documented by Nguyen et al. (2017), doi:10.1007/s10346-016-0681-y",
+   "digitized_from": "Xie, Navas & López-Querol (2023), doi:10.1002/nag.3599, preprint arXiv:2609.26104 (CC BY 4.0), Figures 5 and 6",
+   "download": "https://arxiv.org/pdf/2609.26104",
+   "sha256": "ee92560d8b5eb025bd1796621ba12f413ac9a841cf29585ce44a768b2838b9d2",
+   "redistributed": "digitized free surfaces and runout in data/column_collapse.json (CC BY 4.0, attribution)"
+  },
+  "makange2021": {
+   "citation": "Makange, Ji, Nyalala, Sunusi & Opiyo (2021), Sci. Rep. 11:11082, doi:10.1038/s41598-021-90682-w, CC BY 4.0",
+   "downloads": {
+    "PMC8155074 full-text XML (Europe PMC)": "24f84b569d22d859d02e7314b02e06b4fa28a2a2c3b60bb67ca4be80ca93ddfe",
+    "41598_2021_90682_Fig1_HTML.png": "9f88e4cfd5e95d480033411f243e469c28ef943d68998ae8ebe023056ee97c5f"
+   },
+   "redistributed": "forces of Table 4, densities of Table 1 and the tool geometry in data/subsoiler.json"
   }
  },
  "runs": {
@@ -742,6 +757,95 @@
     }
    },
    "superseded": "where a job exists in several versions, the report uses the latest (highest suffix); earlier versions ran with settings corrected later (three-anchor packing law, 0.5 ms, 1000 iterations, narrower bounds). rod-sand-cal3 exhausted its 6 h budget during the sensitivity analysis and was rerun as rod-sand-cal4 with a 16 h budget, its batches spread over four GPUs. rod-sand-cal4 searched in the rotated combination coordinates of the sensitivity analysis, where 16 of 30 search trials decoded outside the bounds (rejected_training); rod-sand-cal5 searched the parameter box itself with up to 8 generations of 6 and was rejected in training with its search not converged; rod-sand-best simulated its best law at every packing as a diagnostic; rod-sand-cal6 (revision 4) repeated the calibration with 12 candidates per generation and up to 15 generations and was rejected in validation. probe-cal3 and plate-cal3 repeated the loam and moist-sand calibrations at 0.25 ms with 1000 iterations after probe-cal2 and plate-cal2 failed the time-step check at 0.5 ms; plate-compaction calibrated the compaction-hardening material of the moist sand on methods 3 and 5 on eight GPUs (a second model, not a version of plate-cal3)."
+  },
+  "followup": {
+   "description": "follow-up cases chosen after the results of the main study, to lie inside the model's expected range; their calibration designs were declared before the calibrations ran",
+   "column_collapse": {
+    "hardware": "workstation, NVIDIA RTX PRO 6000 Blackwell, Warp 1.20.0.dev20261117",
+    "runs": {
+     "collapse": {
+      "run_directory": "20261203T150008Z-0d8b9e52",
+      "design": "final runout scored; friction and base friction; 0.5 ms",
+      "outcome": "rejected_numerics",
+      "termination": "numerical_config_unavailable",
+      "elapsed_s": 242.1286857429659
+     },
+     "collapse-dt025": {
+      "run_directory": "20261203T150903Z-ac887f75",
+      "design": "as before at 0.25 ms",
+      "outcome": "rejected_numerics",
+      "termination": "numerical_config_unavailable",
+      "elapsed_s": 861.9704940730007
+     },
+     "collapse-v3": {
+      "run_directory": "20261203T152416Z-9b3542fc",
+      "design": "friction only, rough base, 0.30-0.45; failed during setup (asset baseline still held the base friction)",
+      "outcome": "run_failed",
+      "termination": "execution_error",
+      "elapsed_s": 0.00037962698843330145
+     },
+     "collapse-v4": {
+      "run_directory": "20261203T152504Z-16b8edbd",
+      "design": "as before, setup corrected",
+      "outcome": "rejected_numerics",
+      "termination": "numerical_config_unavailable",
+      "elapsed_s": 1002.9242910640314
+     },
+     "collapse-v5": {
+      "run_directory": "20261203T154304Z-371599cf",
+      "design": "friction 0.36-0.46",
+      "outcome": "rejected_numerics",
+      "termination": "numerical_config_unavailable",
+      "elapsed_s": 903.1738028460531
+     },
+     "collapse-v6": {
+      "run_directory": "20261203T181519Z-cb016155",
+      "design": "deposit scored by its free surface, final runout a diagnostic; friction 0.30-0.45",
+      "outcome": "rejected_validation",
+      "termination": "candidate_space_exhausted",
+      "elapsed_s": 413.0971502980101
+     }
+    },
+    "sweeps": "collapse_sweep_mu0.3730 and _mu0.4200 at 0.25 ms (data/column_collapse.json)",
+    "video": "media/column-collapse.mp4, rendered with column_collapse.render (prediction from the rods' friction angle)"
+   },
+   "subsoiler": {
+    "hardware": "NVIDIA OSMO, L40S GPUs, Warp 1.20.0.dev20261120",
+    "jobs": {
+     "sand_and_soil/subsoiler-prior": {
+      "kind": "subsoiler_sweep",
+      "wall_seconds": 1277.4,
+      "gpus": 1
+     },
+     "sand_and_soil/subsoiler-numerics": {
+      "kind": "subsoiler_sweep",
+      "wall_seconds": 1731.6,
+      "gpus": 1
+     },
+     "sand_and_soil/subsoiler-share": {
+      "kind": "subsoiler_sweep",
+      "wall_seconds": 1261.3,
+      "gpus": 1
+     },
+     "sand_and_soil/subsoiler-cal3": {
+      "kind": "subsoiler_calibrate",
+      "wall_seconds": 1600.9,
+      "gpus": 4,
+      "design": "friction_cohesion",
+      "outcome": "rejected_numerics"
+     },
+     "sand_and_soil/subsoiler-cal-tool": {
+      "kind": "subsoiler_calibrate",
+      "wall_seconds": 7435.9,
+      "gpus": 4,
+      "design": "cohesion_tool_friction",
+      "outcome": "no_feasible_candidate"
+     }
+    },
+    "cancelled": "two earlier submissions of the friction-cohesion design (8 GPUs) were cancelled while queued; the first carried a setup error (asset baseline with the fixed tool friction)",
+    "exploration": "four worlds at the training depth with low soil-tool friction, outside both searches, on the workstation GPU (scripts/followup/explore_subsoiler_tool.py)",
+    "rerun": "subsoiler-cal-tool2: the cohesion and tool-friction design repeated with the same box, split and limits and 15 generations of 8 candidates (running when this record was written)"
+   }
   }
  },
  "derived_files": {
@@ -766,7 +870,9 @@
   "rod_pullout.json": "rod pull-out: measured and simulated peak forces, calibration records with the time-step check at each probe point, the check at the stiffest corner of the calibration box",
   "probe_penetration.json": "probe penetration: measured and simulated forces at 20-100 mm per tip and diameter, records of the calibrations at 1, 0.5 and 0.25 ms with their time-step checks",
   "plate_sinkage.json": "plate sinkage: measured mean curves, lab-parameter predictions, friction-cohesion grid, sensitivity checks, records of the friction-cohesion calibrations at 1, 0.5 and 0.25 ms with their time-step checks and best search candidate, and of the compaction-hardening calibration",
-  "exploratory_runs.json": "exploratory runs behind the plate half-width check, the dilatancy and compaction-hardening trials (1 ms, at most 250 iterations) and the box of the compaction-hardening calibration (0.5 ms, 250 iterations)"
+  "exploratory_runs.json": "exploratory runs behind the plate half-width check, the dilatancy and compaction-hardening trials (1 ms, at most 250 iterations) and the box of the compaction-hardening calibration (0.5 ms, 250 iterations)",
+  "column_collapse.json": "column collapse (H): digitized measurements, free-surface outlines and observations of the predictions at the measured and the calibrated friction, and every calibration attempt with its time-step check, search and validation",
+  "subsoiler.json": "subsoiler (I): measured forces and soil, predictions with the DEM-derived soil, the time-step, resolution and share-width checks, both calibration designs with every candidate, and the low-tool-friction diagnostic"
  },
  "scripts": {
   "scripts/export_data.py": "derives data/ from the newton-calibration archive and run directories",
@@ -776,7 +882,9 @@
   "scripts/osmo/": "OSMO job generator, bootstrap, task runner and pinned sources of the revision-2 runs",
   "scripts/export_studies.py": "collects the revision 3 study summaries into data/",
   "scripts/figures_rev3.py": "draws the revision 3 figures",
-  "scripts/osmo-rev3/": "cluster job generators, task runners and analysis of revision 3"
+  "scripts/osmo-rev3/": "cluster job generators, task runners and analysis of revision 3",
+  "scripts/export_followup.py": "collects the follow-up cases into data/column_collapse.json and data/subsoiler.json",
+  "scripts/followup/": "digitization of the collapse measurements and the subsoiler diagnostic"
  },
  "acceptance_limits": {
   "plate_intrusion": {
@@ -803,6 +911,13 @@
    "feasible": "every training error within 4 scales",
    "scale": "experimental scatter where repeats exist (B, C, D); 30 kPa for E",
    "qualification_tolerance": "one scale per value (the lifecycle compares features divided by sqrt(n) with 1/sqrt(n))"
+  },
+  "followup": {
+   "J_val_max": 1.0,
+   "e_max_scales": 3.0,
+   "feasible": "every training error within 4 scales",
+   "scale": "collapse: 5 mm for heights, 14 mm for runouts; subsoiler: 10 % of each force (single tests)",
+   "qualification_tolerance": "one scale per value"
   }
  },
  "notes": [
@@ -812,9 +927,10 @@
   "The other four media used the training points of poppy seeds LP and bounds and scales from rules fixed before their runs: friction sin(phi - 9.3 deg) to sin(phi + 4.5 deg), scale 8.5 % of the largest measured lift.",
   "Li et al. measured the plate friction 0.40 for aluminium on poppy seeds only; the glass literature runs assume the same value.",
   "Revision 3 runs use at most 1000 rheology iterations, except the plate sinkage predictions and checks of experiment E (250; 1000 changes them by less than 1 %), whose 0.25 ms calibrations use 1000; revisions 1 and 2 used 250 (Section 3.1 quantifies the difference).",
-  "The compaction-hardening box of experiment E was chosen after seven parameter sets were simulated on the training methods 3 and 5 only (data/exploratory_runs.json, group plate_compaction_box); method 4 was not simulated with this material before the calibration."
+  "The compaction-hardening box of experiment E was chosen after seven parameter sets were simulated on the training methods 3 and 5 only (data/exploratory_runs.json, group plate_compaction_box); method 4 was not simulated with this material before the calibration.",
+  "The follow-up cases H and I were chosen after the results of the main study, to lie inside the model's expected range; choosing them is a selection, and every calibration attempt is recorded."
  ],
- "revised": "2026-12-02",
+ "revised": "2026-12-06",
  "revisions": [
   {
    "date": "2026-11-26",
@@ -843,6 +959,10 @@
   {
    "date": "2026-12-02",
    "summary": "result of the compaction-hardening calibration of the moist sand (no feasible candidate); interactive layout with a short main path and collapsible details; Section 4 on newton-calibration with Tables 5 and 6; Tables 1 and 4 and the appendix collapsible"
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "follow-up cases: column collapse of aluminium rods (H) and a subsoiler in clay (I), with Figures 11 and 12, Video 8 and Appendices A8 and A9; Section 4 counts 35 calibration runs"
   }
  ],
  "videos": {
@@ -856,7 +976,8 @@
    "probe-penetration": "experiment D, 11 mm flat and conical probes, generic soil (35 deg, 2 kPa)",
    "plate-sinkage": "experiment E, method 4, laboratory parameters and the grid point friction 0.55 with 10 kPa",
    "clay-plate": "experiment F, test 1, laboratory strength at 0.5 ms",
-   "franka-rake": "experiment G, converted from the animation of revision 1 (rendering needs an X server)"
+   "franka-rake": "experiment G, converted from the animation of revision 1 (rendering needs an X server)",
+   "column-collapse": "follow-up H, prediction from the rods' friction angle (21.9°) with a rough base, 0.25 ms; pauses at the three measured times"
   }
  }
 }

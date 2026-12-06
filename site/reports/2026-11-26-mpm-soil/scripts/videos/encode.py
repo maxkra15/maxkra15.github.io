@@ -27,6 +27,7 @@ NAMES = {
     "probe": "probe-penetration",
     "plate": "plate-sinkage",
     "clay": "clay-plate",
+    "collapse": "column-collapse",
 }
 VIDEO_FILTER = "scale=trunc(iw/2)*2:trunc(ih/2)*2,tpad=stop_mode=clone:stop_duration=1.5,format=yuv420p"
 X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "26", "-movflags", "+faststart", "-an", "-map_metadata", "-1"]

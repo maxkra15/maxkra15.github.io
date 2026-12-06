@@ -7,6 +7,7 @@ Kinds:
   rod_sweep / plate_sweep          predictions with one parameter set (numeric overrides allowed)
   rod_calibrate / plate_calibrate  the standard Tuning lifecycle of the case
   rod_variants / plate_variants    the same prediction under several numerical variants
+  subsoiler_sweep / subsoiler_calibrate  subsoiler predictions (variants) and calibration
 Results are written to the output folder after every step.
 """
 
@@ -131,6 +132,38 @@ def probe(job, out):
             "probes": {k: {f: v.get(f) for f in ("rmse_N", "normalized_rmse")} for k, v in result["probes"].items()}}, 0
 
 
+def subsoiler(job, out):
+    from examples.mpm_soil.subsoiler import run as case
+    from examples.mpm_soil.subsoiler.protocol import load_dataset, prior_parameters
+
+    numeric = {**case.NUMERIC_SETTINGS, **job.get("numeric", {})}
+    if "devices" in numeric:
+        numeric["devices"] = _visible(numeric["devices"])
+    if job["kind"] == "subsoiler_calibrate":
+        tuning = case.build_tuning(workspace=out / "workspace", numeric=numeric,
+                                   max_seconds=3600.0 * job.get("max_hours", 12.0),
+                                   design=job.get("design", "friction_cohesion"))
+        return _calibrate(tuning, out)
+    prior = prior_parameters(load_dataset())
+    summary = {}
+    for variant in job.get("variants", [{"name": "base"}]):
+        values = variant.get("parameters", "prior")
+        values = prior if values == "prior" else {**prior, **values}
+        began = time.monotonic()
+        try:
+            result = case.sweep(values, out / f"sweep_{variant['name']}.json",
+                                numeric={**numeric, **variant.get("numeric", {})},
+                                depths=tuple(variant.get("depths", job.get("depths", (0.15, 0.20, 0.30)))))
+            summary[variant["name"]] = {"measured": result["measured"], "predicted": result["predicted"],
+                                        "wall_seconds": time.monotonic() - began}
+        except Exception as error:
+            summary[variant["name"]] = {"error": f"{type(error).__name__}: {error}", "traceback": traceback.format_exc()}
+            print(summary[variant["name"]]["traceback"], flush=True)
+        print("VARIANT_DONE", variant["name"], json.dumps(summary[variant["name"]])[:300], flush=True)
+        (out / "variants.json").write_text(json.dumps(summary, indent=1) + "\n")
+    return summary, 0
+
+
 def _calibrate(tuning, out):
     from examples.mpm_soil.verify import summarize
 
@@ -160,6 +193,8 @@ def main() -> int:
         summary, code = pullout(job, out)
     elif job["kind"].startswith("probe_"):
         summary, code = probe(job, out)
+    elif job["kind"].startswith("subsoiler_"):
+        summary, code = subsoiler(job, out)
     else:
         raise SystemExit(f"unknown job kind {job['kind']}")
     record = {"job": job, "summary": summary, "wall_seconds": time.time() - began}
