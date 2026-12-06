@@ -1,0 +1,64 @@
+{
+  "job": "franka-soil-wide-long-sac-1",
+  "checkpoint_sha256": "7d46267827dfa326bcae8b8893192c2dd854cf636d87d12b481d32ebecdfffb4",
+  "windows": 5040,
+  "optimized_windows": 5009,
+  "controls_per_world": 40320,
+  "concurrent_worlds": 64,
+  "gpus": 16,
+  "transitions": 2580480,
+  "optimizer_steps_per_rank": {
+    "actor": 10018,
+    "critic": 20036,
+    "alpha": 10018
+  },
+  "median_cluster_transitions_per_second_after_250": 726.0,
+  "throughput_records": 4790,
+  "measured_graph_status": {
+    "learner_graphs": [
+      1
+    ],
+    "actor_graphs": [
+      1
+    ],
+    "replay_graph": [
+      1
+    ]
+  },
+  "peak_particle_demand": 77887,
+  "slot_capacity_per_tray": 160000,
+  "validation": [
+    {
+      "snapshot": 250,
+      "checkpoint_sha256": "c68b9c93833fc81c64f7b596ab77b69785a0b8f60dce5799a66d3b9a6eeaefbb",
+      "cases": 8,
+      "successes": 0,
+      "invalid": 0,
+      "affected_mae_mm": 4.284242408048836
+    },
+    {
+      "snapshot": 1000,
+      "checkpoint_sha256": "2f184fdc9aeaf27f5d284cdf8ad016e3af4c2c5053f84f067912fd8c8833379e",
+      "cases": 8,
+      "successes": 0,
+      "invalid": 0,
+      "affected_mae_mm": 4.344835056131598
+    },
+    {
+      "snapshot": 2500,
+      "checkpoint_sha256": "0c4f813c0e6f08932be9d18c4ced79a1a3c3213a8578a664c34dc1c24f541ed0",
+      "cases": 8,
+      "successes": 0,
+      "invalid": 0,
+      "affected_mae_mm": 4.350552788432301
+    },
+    {
+      "snapshot": 5039,
+      "checkpoint_sha256": "7d46267827dfa326bcae8b8893192c2dd854cf636d87d12b481d32ebecdfffb4",
+      "cases": 8,
+      "successes": 0,
+      "invalid": 0,
+      "affected_mae_mm": 4.34300325506986
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": 701112,
+  "job": "franka-soil-native-shard11-repeat-1",
+  "total": {
+    "baseline": {
+      "successes": 4,
+      "invalid": 0,
+      "affected_mae_mm": [
+        1.5405619827409585,
+        1.5189532811443012,
+        1.5552106002966564,
+        1.5165509345630805
+      ],
+      "unchanged_endpoints": 0
+    },
+    "candidate": {
+      "successes": 0,
+      "invalid": 3,
+      "affected_mae_mm": [
+        5.8236015029251575,
+        6.4253803963462515,
+        6.081593688577414,
+        11.032240154842535
+      ],
+      "unchanged_endpoints": 0
+    }
+  }
+}

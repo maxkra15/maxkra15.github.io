@@ -1,0 +1,285 @@
+{
+  "case_id": 701112,
+  "actor_sha256": "5405f5e4dca991ac05e29c10ca2c129f552c21be8df3b56ea90f0d45e342eaf1",
+  "flat_archive_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "targets_archive_sha256": "946703b20bf6eed04b8d5a1cb2b9040ecad8c9578aef1c0ce7c24e66336dd085",
+  "goal_raster_sha256": "00f6008dab97fe5d9160fcaeceed3598c4482141a71e3a9b7af077bb8e36f335",
+  "actions_sha256": "af7e88be67f87c77b2d6fa4281386418952719e104b442842cee000c9406d95b",
+  "control_steps": 180,
+  "controls_per_second": 30,
+  "training_outcome_scope": "Post-hoc reproducibility check on one particular goal selected for large batched endpoint error.",
+  "tray_local_floor_z_m": 0.0,
+  "live_sample_controls": [
+    36,
+    76,
+    116,
+    146,
+    176
+  ],
+  "position_source": "Native input child-state particle_q indexed by per-tray entry IDs, minus scene.env_origins. Includes strictly all nonzero native particle flags in that tray; exact min/max over particles at five stated instants. Heightmap observations were not used to detect escapes.",
+  "escape_rule": "Any active particle below -0.30 m at any sampled time; an exact minimum below -0.30 m is equivalent to any. Smaller negative positions are reported independently.",
+  "case_design": "All four lanes receive the same frozen seven joint actions, goal and initial soil. Automatic resets are suppressed. The source action bank was recorded from the same actor on one tray. Captured/eager include trainer-independent timing with CUDA graph state described in diagnosis.md.",
+  "runs": {
+    "actions-source": {
+      "archive_sha256": "cf4a193892a7616149b92eaf5658e70327831b4353267585da48b8fce28e29ab",
+      "actions_sha256": "af7e88be67f87c77b2d6fa4281386418952719e104b442842cee000c9406d95b",
+      "lanes": [
+        {
+          "lane": 0,
+          "world_origin_xyz_m": [
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.0017440386582165956,
+            0.0018314734334126115,
+            0.0018525855848565698,
+            0.0017977951793000102,
+            0.0018285330152139068
+          ],
+          "minimum_live_z_m": 0.0017440386582165956,
+          "maximum_live_z_m": 0.0749252587556839,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56996,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.3907966613769531,
+          "max_cut_at_180_mm": 13.94400405883789,
+          "max_fill_at_180_mm": 7.280185699462891,
+          "signed_height_volume_at_180_ml": -10.959088325500488,
+          "max_tip_difference_from_single_mm": 0.0,
+          "max_joint_difference_from_single_rad": 0.0
+        }
+      ]
+    },
+    "identical-captured": {
+      "archive_sha256": "75db462620c363ae9938ebd1ed48a584a0af1f5d69f683a5c4fc233f7fddbac7",
+      "actions_sha256": "af7e88be67f87c77b2d6fa4281386418952719e104b442842cee000c9406d95b",
+      "lanes": [
+        {
+          "lane": 0,
+          "world_origin_xyz_m": [
+            1.0019999742507935,
+            -1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.001761679188348353,
+            0.0018110310193151236,
+            -2.9972026348114014,
+            -15.473304748535156,
+            -37.042930603027344
+          ],
+          "minimum_live_z_m": -37.042930603027344,
+          "maximum_live_z_m": 0.4109843969345093,
+          "any_live_particle_below_floor_at_samples": true,
+          "any_live_particle_below_minus_30cm_at_samples": true,
+          "min_active_particle_count_at_samples": 57109,
+          "first_invalid_control": 92,
+          "requested_cell_mae_at_180_mm": 16.144725799560547,
+          "max_cut_at_180_mm": 45.032039642333984,
+          "max_fill_at_180_mm": 3.2475814819335938,
+          "signed_height_volume_at_180_ml": -271.588623046875,
+          "max_tip_difference_from_single_mm": 2.2994425296783447,
+          "max_joint_difference_from_single_rad": 0.001871645450592041
+        },
+        {
+          "lane": 1,
+          "world_origin_xyz_m": [
+            1.0019999742507935,
+            1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.0017611054936423898,
+            0.0018115331185981631,
+            0.001822306658141315,
+            0.0017864813562482595,
+            0.0017973080975934863
+          ],
+          "minimum_live_z_m": 0.0017611054936423898,
+          "maximum_live_z_m": 0.07465676963329315,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56988,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.342353343963623,
+          "max_cut_at_180_mm": 13.813525199890137,
+          "max_fill_at_180_mm": 6.935618877410889,
+          "signed_height_volume_at_180_ml": -15.03841495513916,
+          "max_tip_difference_from_single_mm": 0.1525995433330536,
+          "max_joint_difference_from_single_rad": 0.0001423358917236328
+        },
+        {
+          "lane": 2,
+          "world_origin_xyz_m": [
+            -1.0019999742507935,
+            -1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.001763012376613915,
+            0.001813217531889677,
+            0.0018243622034788132,
+            0.0017838658532127738,
+            0.0018061493756249547
+          ],
+          "minimum_live_z_m": 0.001763012376613915,
+          "maximum_live_z_m": 0.07437530905008316,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56988,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.405150294303894,
+          "max_cut_at_180_mm": 13.97418212890625,
+          "max_fill_at_180_mm": 7.005289077758789,
+          "signed_height_volume_at_180_ml": -14.251338958740234,
+          "max_tip_difference_from_single_mm": 0.12966784834861755,
+          "max_joint_difference_from_single_rad": 0.00011655688285827637
+        },
+        {
+          "lane": 3,
+          "world_origin_xyz_m": [
+            -1.0019999742507935,
+            1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.001763019012287259,
+            0.0018122059991583228,
+            0.0018348600715398788,
+            0.0018191670533269644,
+            0.0015333154005929828
+          ],
+          "minimum_live_z_m": 0.0015333154005929828,
+          "maximum_live_z_m": 0.12012424319982529,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 57028,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 3.9300737380981445,
+          "max_cut_at_180_mm": 14.888666152954102,
+          "max_fill_at_180_mm": 21.42070960998535,
+          "signed_height_volume_at_180_ml": -18.42635726928711,
+          "max_tip_difference_from_single_mm": 0.5760124325752258,
+          "max_joint_difference_from_single_rad": 0.00048542022705078125
+        }
+      ]
+    },
+    "identical-eager": {
+      "archive_sha256": "49703181b60db004b648040b895a4e74e2136cad55b881df35eac8deacb5b523",
+      "actions_sha256": "af7e88be67f87c77b2d6fa4281386418952719e104b442842cee000c9406d95b",
+      "lanes": [
+        {
+          "lane": 0,
+          "world_origin_xyz_m": [
+            1.0019999742507935,
+            -1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.0017616779077798128,
+            0.0018109902739524841,
+            0.0018112772377207875,
+            0.001174282282590866,
+            0.001250525121577084
+          ],
+          "minimum_live_z_m": 0.001174282282590866,
+          "maximum_live_z_m": 0.10245567560195923,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 57109,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 15.139629364013672,
+          "max_cut_at_180_mm": 33.10542297363281,
+          "max_fill_at_180_mm": 2.9580445289611816,
+          "signed_height_volume_at_180_ml": -268.6490478515625,
+          "max_tip_difference_from_single_mm": 2.636164903640747,
+          "max_joint_difference_from_single_rad": 0.002107948064804077
+        },
+        {
+          "lane": 1,
+          "world_origin_xyz_m": [
+            1.0019999742507935,
+            1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.0017611065413802862,
+            0.0018109288066625595,
+            0.001822416903451085,
+            0.0017741662450134754,
+            0.0018028704216703773
+          ],
+          "minimum_live_z_m": 0.0017611065413802862,
+          "maximum_live_z_m": 0.07474889606237411,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56987,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.4269816875457764,
+          "max_cut_at_180_mm": 13.981014251708984,
+          "max_fill_at_180_mm": 6.896592617034912,
+          "signed_height_volume_at_180_ml": -14.8434419631958,
+          "max_tip_difference_from_single_mm": 0.11099269986152649,
+          "max_joint_difference_from_single_rad": 0.00010025501251220703
+        },
+        {
+          "lane": 2,
+          "world_origin_xyz_m": [
+            -1.0019999742507935,
+            -1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.001763004227541387,
+            0.001811305875889957,
+            0.0018221618374809623,
+            0.001779150334186852,
+            0.0018029544735327363
+          ],
+          "minimum_live_z_m": 0.001763004227541387,
+          "maximum_live_z_m": 0.07453899830579758,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56989,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.4069541692733765,
+          "max_cut_at_180_mm": 13.902556419372559,
+          "max_fill_at_180_mm": 6.859756946563721,
+          "signed_height_volume_at_180_ml": -15.003023147583008,
+          "max_tip_difference_from_single_mm": 0.11082911491394043,
+          "max_joint_difference_from_single_rad": 0.00010991096496582031
+        },
+        {
+          "lane": 3,
+          "world_origin_xyz_m": [
+            -1.0019999742507935,
+            1.0019999742507935,
+            0.0
+          ],
+          "minimum_live_z_by_sample_m": [
+            0.0017630145885050297,
+            0.0018134235870093107,
+            0.0018229905981570482,
+            0.0017784774536266923,
+            0.0018064244650304317
+          ],
+          "minimum_live_z_m": 0.0017630145885050297,
+          "maximum_live_z_m": 0.07434619218111038,
+          "any_live_particle_below_floor_at_samples": false,
+          "any_live_particle_below_minus_30cm_at_samples": false,
+          "min_active_particle_count_at_samples": 56988,
+          "first_invalid_control": null,
+          "requested_cell_mae_at_180_mm": 1.4400969743728638,
+          "max_cut_at_180_mm": 14.127131462097168,
+          "max_fill_at_180_mm": 7.0184173583984375,
+          "signed_height_volume_at_180_ml": -14.100873947143555,
+          "max_tip_difference_from_single_mm": 0.11346349865198135,
+          "max_joint_difference_from_single_rad": 9.575486183166504e-05
+        }
+      ]
+    }
+  }
+}
