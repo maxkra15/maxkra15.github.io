@@ -1,0 +1,13 @@
+{
+  "checkpoint_sha256": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66",
+  "model": "HeightField",
+  "whole_bed_only": false,
+  "policy": {
+    "cases": 48,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.2665126323699951,
+    "final_mae_mm": 0.4048885107040405,
+    "mean_relative_improvement": -0.5125395655632019
+  }
+}

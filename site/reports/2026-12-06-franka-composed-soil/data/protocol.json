@@ -1,0 +1,15 @@
+{
+  "experiment": "Franka two-pass surface shaping",
+  "date_utc": "2026-12-06",
+  "training_design_seed": 20261206,
+  "development_design_seed": 601119,
+  "test_design_seed": 803519,
+  "candidate_unseen_topology_design_seed": 392417,
+  "prior_actor_behavior": "single near-tool curve, rounded pad",
+  "primary_outcome": "Registered 55% whole-bed MAE reduction with raised tool and settled soil, invalid and timeout episodes included.",
+  "secondary_outcome": "Separate removal and deposition coverage by volume: sum of per-cell minima divided by total requested signed volume.",
+  "two_pass_outcome": "For cells with at least 1 mm requested final change, assign each cell to the pass with the larger absolute measured height change. Require at least two observation cells for each pass. Measure whether both pass-specific errors fall by at least 55%; give the count of qualifying references.",
+  "physical_panel": "New designs from the in-family holdout; actual measured end surfaces on a fresh bed, with a lift and second contact in the same episode. Identical native targets for zero-shot height-field transfer and MPM-adapted comparisons.",
+  "control": "Compare with wrong goal, zero action and, where available, the original actor and repeat demonstration.",
+  "interpretation": "In-bed cutting and deposition with the existing rounded tool. Surface maps alone do not measure airborne payload."
+}

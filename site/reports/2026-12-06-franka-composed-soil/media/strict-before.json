@@ -1,0 +1,52 @@
+{
+  "title": "Franka soil shaping \u00b7 Before composite training",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "74ee182f850e02ebb7b3c30d3d314b2fded8f02a6a115484691de19db71c511d",
+  "targets_sha256": "1e8f9a1f7e88f1ebb533a76bccc1b13d0ec6747e1c094beb18de15afaf98f632",
+  "checkpoint_sha256": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 21.5 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 200000,
+      "family": "Left elbow",
+      "controls": 240,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.2913358807563782,
+      "terminal_mae_mm": 0.2740854322910309,
+      "crop_center_xy_m": [
+        0.5448368191719055,
+        0.009225129149854183
+      ],
+      "pass_progress_at_end": [
+        0.06853562593460083,
+        0.060006678104400635
+      ]
+    },
+    {
+      "case_id": 200002,
+      "family": "Bifurcation",
+      "controls": 240,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.33696964383125305,
+      "terminal_mae_mm": 0.43271341919898987,
+      "crop_center_xy_m": [
+        0.5581731796264648,
+        -0.008483906276524067
+      ],
+      "pass_progress_at_end": [
+        -0.031525611877441406,
+        -0.34966063499450684
+      ]
+    }
+  ],
+  "frames": 262,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 17.466666666666665
+}
