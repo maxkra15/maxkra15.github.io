@@ -1,0 +1,52 @@
+{
+  "title": "Franka soil shaping \u00b7 Two-pass height-field policy",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "fb24b3bb66ea2c5e58492c816672152a1087e919c0028a5e5c4c3e1f6cce2cca",
+  "targets_sha256": "1e8f9a1f7e88f1ebb533a76bccc1b13d0ec6747e1c094beb18de15afaf98f632",
+  "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 21.5 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 200000,
+      "family": "Left elbow",
+      "controls": 189,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.2913358807563782,
+      "terminal_mae_mm": 0.05102945491671562,
+      "crop_center_xy_m": [
+        0.5448368191719055,
+        0.009225129149854183
+      ],
+      "pass_progress_at_end": [
+        0.8888015747070312,
+        0.8178748488426208
+      ]
+    },
+    {
+      "case_id": 200002,
+      "family": "Bifurcation",
+      "controls": 190,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.33696964383125305,
+      "terminal_mae_mm": 0.09714984893798828,
+      "crop_center_xy_m": [
+        0.5581731796264648,
+        -0.008483906276524067
+      ],
+      "pass_progress_at_end": [
+        0.6698424816131592,
+        0.8258628845214844
+      ]
+    }
+  ],
+  "frames": 212,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 14.133333333333333
+}

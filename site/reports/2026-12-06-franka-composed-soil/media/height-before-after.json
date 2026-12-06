@@ -1,0 +1,48 @@
+{
+  "case_id": 200002,
+  "goal_sha256": "1e8f9a1f7e88f1ebb533a76bccc1b13d0ec6747e1c094beb18de15afaf98f632",
+  "sources": [
+    {
+      "movie": "strict-before.mp4",
+      "case_id": 200002,
+      "family": "Bifurcation",
+      "controls": 240,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.33696964383125305,
+      "terminal_mae_mm": 0.43271341919898987,
+      "crop_center_xy_m": [
+        0.5581731796264648,
+        -0.008483906276524067
+      ],
+      "pass_progress_at_end": [
+        -0.031525611877441406,
+        -0.34966063499450684
+      ],
+      "checkpoint_sha256": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66"
+    },
+    {
+      "movie": "height-composite.mp4",
+      "case_id": 200002,
+      "family": "Bifurcation",
+      "controls": 190,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.33696964383125305,
+      "terminal_mae_mm": 0.09714984893798828,
+      "crop_center_xy_m": [
+        0.5581731796264648,
+        -0.008483906276524067
+      ],
+      "pass_progress_at_end": [
+        0.6698424816131592,
+        0.8258628845214844
+      ],
+      "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905"
+    }
+  ],
+  "fps": 15,
+  "playback_speed": 1,
+  "sync": "same simulator control interval; completed episode held at terminal frame",
+  "duration_s": 8.733333333333333
+}
