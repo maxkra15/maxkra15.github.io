@@ -1,0 +1,5038 @@
+{
+  "policy": {
+    "resolved": 48,
+    "volume_coverage": {
+      "cut": 0.8877345048760554,
+      "fill": 0.780519773608355
+    },
+    "success_count": 39,
+    "invalid_count": 0,
+    "cases": [
+      {
+        "case_id": 600300,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.51429436914623,
+          "matched_ml": 47.95592441223562,
+          "excess_ml": 8.47173179499805,
+          "coverage": 0.9685268673063899
+        },
+        "fill": {
+          "requested_ml": 49.51434163376689,
+          "matched_ml": 43.03114488720894,
+          "excess_ml": 13.397146947681906,
+          "coverage": 0.8690642643597899
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          0.6992551239139465,
+          0.7992029829081168
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600301,
+        "family": 4,
+        "cut": {
+          "requested_ml": 64.59819176234305,
+          "matched_ml": 57.620300678536296,
+          "excess_ml": 14.53085895627737,
+          "coverage": 0.8919800865405267
+        },
+        "fill": {
+          "requested_ml": 64.59827488288283,
+          "matched_ml": 54.45964867249131,
+          "excess_ml": 17.692115623503923,
+          "coverage": 0.84305113056389
+        },
+        "pass_cells": [
+          27,
+          22
+        ],
+        "pass_error_reduction": [
+          0.7041758753405496,
+          0.7477224393507523
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600302,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.98979728668928,
+          "matched_ml": 41.84377286583185,
+          "excess_ml": 10.922743007540703,
+          "coverage": 0.9300724917516306
+        },
+        "fill": {
+          "requested_ml": 44.989865738898516,
+          "matched_ml": 35.3782563470304,
+          "excess_ml": 17.389005981385708,
+          "coverage": 0.7863605673408832
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.6208247894550873,
+          0.745696760427687
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600303,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.00769102014602,
+          "matched_ml": 43.0415072478354,
+          "excess_ml": 6.458853837102652,
+          "coverage": 0.9563144936399751
+        },
+        "fill": {
+          "requested_ml": 45.00764375552535,
+          "matched_ml": 35.11344734579325,
+          "excess_ml": 14.387536328285933,
+          "coverage": 0.7801663098944733
+        },
+        "pass_cells": [
+          21,
+          14
+        ],
+        "pass_error_reduction": [
+          0.7342389623013517,
+          0.6991354467740412
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600304,
+        "family": 4,
+        "cut": {
+          "requested_ml": 50.94946827739478,
+          "matched_ml": 45.96440028399229,
+          "excess_ml": 6.665380671620369,
+          "coverage": 0.902156623769629
+        },
+        "fill": {
+          "requested_ml": 50.94951717182994,
+          "matched_ml": 39.95688771829009,
+          "excess_ml": 12.673414777964354,
+          "coverage": 0.7842446785812194
+        },
+        "pass_cells": [
+          23,
+          20
+        ],
+        "pass_error_reduction": [
+          0.8063398795718115,
+          0.615324607236053
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600305,
+        "family": 4,
+        "cut": {
+          "requested_ml": 52.85082454793155,
+          "matched_ml": 48.66132279857993,
+          "excess_ml": 7.316498085856438,
+          "coverage": 0.9207296804697518
+        },
+        "fill": {
+          "requested_ml": 52.8507512062788,
+          "matched_ml": 37.57987171411514,
+          "excess_ml": 18.398434855043888,
+          "coverage": 0.7110565291198843
+        },
+        "pass_cells": [
+          22,
+          18
+        ],
+        "pass_error_reduction": [
+          0.5754606300656417,
+          0.7424794527541312
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600306,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.24628084152937,
+          "matched_ml": 36.97044984437525,
+          "excess_ml": 3.459902247413993,
+          "coverage": 0.9186053734989135
+        },
+        "fill": {
+          "requested_ml": 40.24634929373861,
+          "matched_ml": 32.22343418747187,
+          "excess_ml": 8.207547012716532,
+          "coverage": 0.8006548358532752
+        },
+        "pass_cells": [
+          18,
+          15
+        ],
+        "pass_error_reduction": [
+          0.7316259971028736,
+          0.7779924057019767
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600307,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.05331508256495,
+          "matched_ml": 55.63875916413963,
+          "excess_ml": 6.704701576381923,
+          "coverage": 0.942178421081843
+        },
+        "fill": {
+          "requested_ml": 59.053339529782534,
+          "matched_ml": 49.023115541785955,
+          "excess_ml": 13.320917263627052,
+          "coverage": 0.8301497583733092
+        },
+        "pass_cells": [
+          23,
+          17
+        ],
+        "pass_error_reduction": [
+          0.7399687186029056,
+          0.7840574802440128
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600308,
+        "family": 4,
+        "cut": {
+          "requested_ml": 68.30787449143827,
+          "matched_ml": 60.97912834957242,
+          "excess_ml": 6.483679171651603,
+          "coverage": 0.8927100836260915
+        },
+        "fill": {
+          "requested_ml": 68.30793153494596,
+          "matched_ml": 53.88119164854288,
+          "excess_ml": 13.582222163677217,
+          "coverage": 0.7887984665584195
+        },
+        "pass_cells": [
+          24,
+          25
+        ],
+        "pass_error_reduction": [
+          0.7589649066432976,
+          0.7021921267066569
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600309,
+        "family": 4,
+        "cut": {
+          "requested_ml": 60.03474700264633,
+          "matched_ml": 55.613102624192834,
+          "excess_ml": 5.938537186011672,
+          "coverage": 0.9263485797939885
+        },
+        "fill": {
+          "requested_ml": 60.0347681902349,
+          "matched_ml": 45.48447532579303,
+          "excess_ml": 16.06782292947173,
+          "coverage": 0.757635561807523
+        },
+        "pass_cells": [
+          23,
+          22
+        ],
+        "pass_error_reduction": [
+          0.703938973110592,
+          0.8076999317653766
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600310,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.60400019586086,
+          "matched_ml": 42.69162192940712,
+          "excess_ml": 8.130437228828669,
+          "coverage": 0.8968074479824729
+        },
+        "fill": {
+          "requested_ml": 47.60394152253866,
+          "matched_ml": 37.643369287252426,
+          "excess_ml": 13.179266825318338,
+          "coverage": 0.7907616067763993
+        },
+        "pass_cells": [
+          17,
+          18
+        ],
+        "pass_error_reduction": [
+          0.5743056330706239,
+          0.8036153314467279
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600311,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.085794197395444,
+          "matched_ml": 41.367391124367714,
+          "excess_ml": 5.541359540075064,
+          "coverage": 0.9601167135238369
+        },
+        "fill": {
+          "requested_ml": 43.08582190424204,
+          "matched_ml": 38.348094560205936,
+          "excess_ml": 8.561278693377973,
+          "coverage": 0.8900397593768625
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          0.805865139732181,
+          0.7799433283546093
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600312,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.57811067812145,
+          "matched_ml": 36.619056947529316,
+          "excess_ml": 7.4401129968464375,
+          "coverage": 0.9252350938462588
+        },
+        "fill": {
+          "requested_ml": 39.57804385572672,
+          "matched_ml": 32.71863702684641,
+          "excess_ml": 11.341109871864319,
+          "coverage": 0.8266865625323776
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.6689494634207647,
+          0.7741696218499358
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600313,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.5118911433965,
+          "matched_ml": 47.854372300207615,
+          "excess_ml": 15.163976699113846,
+          "coverage": 0.8620562426272196
+        },
+        "fill": {
+          "requested_ml": 55.51197426393628,
+          "matched_ml": 45.35958915948868,
+          "excess_ml": 17.65946066007018,
+          "coverage": 0.8171136004607358
+        },
+        "pass_cells": [
+          17,
+          22
+        ],
+        "pass_error_reduction": [
+          0.40626255833329417,
+          0.7887930482165653
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600314,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.23037583567202,
+          "matched_ml": 40.89365620166063,
+          "excess_ml": 7.5990313198417425,
+          "coverage": 0.904119310222686
+        },
+        "fill": {
+          "requested_ml": 45.23037746548653,
+          "matched_ml": 37.25979244336486,
+          "excess_ml": 11.233441065996885,
+          "coverage": 0.8237780565018786
+        },
+        "pass_cells": [
+          20,
+          15
+        ],
+        "pass_error_reduction": [
+          0.6951730496807984,
+          0.8992197831699872
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600315,
+        "family": 4,
+        "cut": {
+          "requested_ml": 65.86124259047212,
+          "matched_ml": 54.89455652423203,
+          "excess_ml": 20.05593664944172,
+          "coverage": 0.8334880176125528
+        },
+        "fill": {
+          "requested_ml": 65.86107145994902,
+          "matched_ml": 48.139984253793955,
+          "excess_ml": 26.81114943698049,
+          "coverage": 0.7309322971319789
+        },
+        "pass_cells": [
+          29,
+          21
+        ],
+        "pass_error_reduction": [
+          0.5890540379178466,
+          0.484489537923273
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600316,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.881707195192575,
+          "matched_ml": 40.519594214856625,
+          "excess_ml": 4.096352960914373,
+          "coverage": 0.9449156030662705
+        },
+        "fill": {
+          "requested_ml": 42.881677858531475,
+          "matched_ml": 35.37040716037154,
+          "excess_ml": 9.246162604540586,
+          "coverage": 0.8248372947779715
+        },
+        "pass_cells": [
+          22,
+          8
+        ],
+        "pass_error_reduction": [
+          0.7737405145865086,
+          0.8793449102528405
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600317,
+        "family": 4,
+        "cut": {
+          "requested_ml": 34.90981995128095,
+          "matched_ml": 31.62739146500826,
+          "excess_ml": 4.662522813305259,
+          "coverage": 0.9059740642932691
+        },
+        "fill": {
+          "requested_ml": 34.90979224443436,
+          "matched_ml": 24.9021053314209,
+          "excess_ml": 11.388394050300121,
+          "coverage": 0.7133272279897633
+        },
+        "pass_cells": [
+          15,
+          13
+        ],
+        "pass_error_reduction": [
+          0.6905299668288356,
+          0.7520815577280622
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600318,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.791759587824345,
+          "matched_ml": 53.214858286082745,
+          "excess_ml": 14.363724738359451,
+          "coverage": 0.8900032153748343
+        },
+        "fill": {
+          "requested_ml": 59.79172047227621,
+          "matched_ml": 51.92560004070402,
+          "excess_ml": 15.653631649911402,
+          "coverage": 0.8684413097759999
+        },
+        "pass_cells": [
+          25,
+          24
+        ],
+        "pass_error_reduction": [
+          0.6986751373479616,
+          0.6821273423747087
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600319,
+        "family": 4,
+        "cut": {
+          "requested_ml": 54.28550625219942,
+          "matched_ml": 45.887412736192346,
+          "excess_ml": 7.708960678428412,
+          "coverage": 0.8452976844870667
+        },
+        "fill": {
+          "requested_ml": 54.28547691553831,
+          "matched_ml": 43.46259590238333,
+          "excess_ml": 10.13441476970911,
+          "coverage": 0.8006302674655675
+        },
+        "pass_cells": [
+          23,
+          21
+        ],
+        "pass_error_reduction": [
+          0.6664153756083699,
+          0.7686575416943936
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600320,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.07651126757264,
+          "matched_ml": 64.16775449179113,
+          "excess_ml": 5.959113594144583,
+          "coverage": 0.8780900097548208
+        },
+        "fill": {
+          "requested_ml": 73.07660905644298,
+          "matched_ml": 56.39045406132937,
+          "excess_ml": 13.736940454691648,
+          "coverage": 0.7716621609764961
+        },
+        "pass_cells": [
+          25,
+          27
+        ],
+        "pass_error_reduction": [
+          0.7729704570493681,
+          0.715942195027305
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600321,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.01878966018558,
+          "matched_ml": 37.62032696977258,
+          "excess_ml": 4.928630776703358,
+          "coverage": 0.8546424665510435
+        },
+        "fill": {
+          "requested_ml": 44.01877988129854,
+          "matched_ml": 33.17271638661623,
+          "excess_ml": 9.376890026032925,
+          "coverage": 0.7536037226854104
+        },
+        "pass_cells": [
+          18,
+          14
+        ],
+        "pass_error_reduction": [
+          0.7104360151445586,
+          0.7305212564199446
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600322,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.979773884639144,
+          "matched_ml": 45.84595025517047,
+          "excess_ml": 8.71886545792222,
+          "coverage": 0.9360180053740205
+        },
+        "fill": {
+          "requested_ml": 48.97980811074376,
+          "matched_ml": 41.560061275959015,
+          "excess_ml": 13.005401473492384,
+          "coverage": 0.8485141710231155
+        },
+        "pass_cells": [
+          19,
+          17
+        ],
+        "pass_error_reduction": [
+          0.8025373405265699,
+          0.579625372951326
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600323,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.30990677326918,
+          "matched_ml": 36.536389496177435,
+          "excess_ml": 3.3751453738659625,
+          "coverage": 0.9294448268959584
+        },
+        "fill": {
+          "requested_ml": 39.309874176979065,
+          "matched_ml": 26.845098473131657,
+          "excess_ml": 13.067024759948254,
+          "coverage": 0.6829098040932646
+        },
+        "pass_cells": [
+          21,
+          12
+        ],
+        "pass_error_reduction": [
+          0.6805201322758461,
+          0.7585842840540525
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600324,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.45520795322955,
+          "matched_ml": 39.38738978467882,
+          "excess_ml": 4.69274609349668,
+          "coverage": 0.9063905487938549
+        },
+        "fill": {
+          "requested_ml": 43.45518350601196,
+          "matched_ml": 32.89325861260295,
+          "excess_ml": 11.187568306922913,
+          "coverage": 0.756946719786656
+        },
+        "pass_cells": [
+          19,
+          14
+        ],
+        "pass_error_reduction": [
+          0.6718395048664374,
+          0.7731889976153437
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600325,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.16730430908502,
+          "matched_ml": 46.93226236850023,
+          "excess_ml": 18.44340143725276,
+          "coverage": 0.7932127873078355
+        },
+        "fill": {
+          "requested_ml": 59.16735157370567,
+          "matched_ml": 37.93946420773864,
+          "excess_ml": 27.436786331236362,
+          "coverage": 0.6412229582471148
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.7353666298729694,
+          0.19715221149600326
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600326,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.936480371281505,
+          "matched_ml": 38.59887574799359,
+          "excess_ml": 6.875828839838505,
+          "coverage": 0.8989762415135181
+        },
+        "fill": {
+          "requested_ml": 42.93637443333864,
+          "matched_ml": 35.78430833294988,
+          "excess_ml": 9.691033512353897,
+          "coverage": 0.8334264083826457
+        },
+        "pass_cells": [
+          17,
+          16
+        ],
+        "pass_error_reduction": [
+          0.7185179759412477,
+          0.7712008178748688
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600327,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.407659702003,
+          "matched_ml": 41.69397009536624,
+          "excess_ml": 10.585839161649346,
+          "coverage": 0.8794775012613552
+        },
+        "fill": {
+          "requested_ml": 47.4076303653419,
+          "matched_ml": 33.34117727354169,
+          "excess_ml": 18.939252942800525,
+          "coverage": 0.7032871505409872
+        },
+        "pass_cells": [
+          25,
+          8
+        ],
+        "pass_error_reduction": [
+          0.5758221117033486,
+          0.6724193875338492
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600328,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.45092515461147,
+          "matched_ml": 43.358357856050134,
+          "excess_ml": 14.612408354878426,
+          "coverage": 0.8948922588720345
+        },
+        "fill": {
+          "requested_ml": 48.450842034071684,
+          "matched_ml": 41.48995643481612,
+          "excess_ml": 16.48148288950324,
+          "coverage": 0.8563309674915347
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.4825310225503512,
+          0.8876785921214116
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600329,
+        "family": 4,
+        "cut": {
+          "requested_ml": 33.025972777977586,
+          "matched_ml": 29.03275936841965,
+          "excess_ml": 2.8437182772904634,
+          "coverage": 0.8790886967538261
+        },
+        "fill": {
+          "requested_ml": 33.02599722519517,
+          "matched_ml": 26.585524436086416,
+          "excess_ml": 5.291531793773175,
+          "coverage": 0.8049877874938054
+        },
+        "pass_cells": [
+          18,
+          10
+        ],
+        "pass_error_reduction": [
+          0.7709973275798443,
+          0.688908565944546
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600330,
+        "family": 4,
+        "cut": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 55.59776606969535,
+          "excess_ml": 5.845642648637295,
+          "coverage": 0.895514397821507
+        },
+        "fill": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 50.571856554597616,
+          "excess_ml": 10.872176382690668,
+          "coverage": 0.8145619666163373
+        },
+        "pass_cells": [
+          22,
+          24
+        ],
+        "pass_error_reduction": [
+          0.7073547605443404,
+          0.7739610303560991
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600331,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.59684773348272,
+          "matched_ml": 44.780480209738016,
+          "excess_ml": 10.768230073153973,
+          "coverage": 0.9028896443252545
+        },
+        "fill": {
+          "requested_ml": 49.59688847884536,
+          "matched_ml": 42.11347782984376,
+          "excess_ml": 13.435871340334417,
+          "coverage": 0.8491153199621886
+        },
+        "pass_cells": [
+          24,
+          18
+        ],
+        "pass_error_reduction": [
+          0.6844860591835851,
+          0.7394436275513433
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600332,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.78962589241564,
+          "matched_ml": 43.25457778759301,
+          "excess_ml": 10.06831438280642,
+          "coverage": 0.9244480365594108
+        },
+        "fill": {
+          "requested_ml": 46.78956884890795,
+          "matched_ml": 36.87203675508499,
+          "excess_ml": 16.45148452371359,
+          "coverage": 0.7880396776929388
+        },
+        "pass_cells": [
+          25,
+          12
+        ],
+        "pass_error_reduction": [
+          0.6473964771678888,
+          0.709264906469782
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600333,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.778214724734426,
+          "matched_ml": 43.47338690422475,
+          "excess_ml": 5.098700290545821,
+          "coverage": 0.8912459619433406
+        },
+        "fill": {
+          "requested_ml": 48.778226133435965,
+          "matched_ml": 40.63588147982955,
+          "excess_ml": 7.9368120059370995,
+          "coverage": 0.8330741952088928
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.7039599424193637,
+          0.8629699507367328
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600334,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.87911085784435,
+          "matched_ml": 39.43962370976806,
+          "excess_ml": 9.452950209379196,
+          "coverage": 0.8413048581353066
+        },
+        "fill": {
+          "requested_ml": 46.87908152118325,
+          "matched_ml": 33.4503878839314,
+          "excess_ml": 15.442945528775454,
+          "coverage": 0.7135461446448385
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          0.5956193047220841,
+          0.6099168696202915
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600335,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.22988218441606,
+          "matched_ml": 60.557488817721605,
+          "excess_ml": 9.090187726542354,
+          "coverage": 0.9143529600294357
+        },
+        "fill": {
+          "requested_ml": 66.22981047257781,
+          "matched_ml": 53.48813580349088,
+          "excess_ml": 16.160015016794205,
+          "coverage": 0.8076142060777515
+        },
+        "pass_cells": [
+          22,
+          23
+        ],
+        "pass_error_reduction": [
+          0.6433411385087393,
+          0.8274859103351198
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600336,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.050368988886476,
+          "matched_ml": 36.85127617791295,
+          "excess_ml": 5.998093867674471,
+          "coverage": 0.9201232624882623
+        },
+        "fill": {
+          "requested_ml": 40.05030216649175,
+          "matched_ml": 28.85092096403241,
+          "excess_ml": 13.999030925333502,
+          "coverage": 0.720367123426366
+        },
+        "pass_cells": [
+          19,
+          16
+        ],
+        "pass_error_reduction": [
+          0.6244172493931041,
+          0.7523193984894541
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600337,
+        "family": 4,
+        "cut": {
+          "requested_ml": 56.04535224847496,
+          "matched_ml": 47.51953179948032,
+          "excess_ml": 9.49085969477892,
+          "coverage": 0.8478764053226797
+        },
+        "fill": {
+          "requested_ml": 56.045304983854294,
+          "matched_ml": 43.921949341893196,
+          "excess_ml": 13.08903703466058,
+          "coverage": 0.7836865078091085
+        },
+        "pass_cells": [
+          28,
+          9
+        ],
+        "pass_error_reduction": [
+          0.6546334763314066,
+          0.642943514702796
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600338,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.04791973158717,
+          "matched_ml": 42.14775608852506,
+          "excess_ml": 6.7531869281083345,
+          "coverage": 0.9356204756991576
+        },
+        "fill": {
+          "requested_ml": 45.04812508821488,
+          "matched_ml": 39.42828020080924,
+          "excess_ml": 9.473329409956932,
+          "coverage": 0.8752479736637062
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          0.7994943891339729,
+          0.8483388660511663
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600339,
+        "family": 4,
+        "cut": {
+          "requested_ml": 61.511106323450804,
+          "matched_ml": 54.92389481514692,
+          "excess_ml": 4.6002964954823256,
+          "coverage": 0.8929102091959523
+        },
+        "fill": {
+          "requested_ml": 61.511093284934766,
+          "matched_ml": 43.67284197360277,
+          "excess_ml": 15.851940959692001,
+          "coverage": 0.7099994430484148
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.6796228399905131,
+          0.7397307459144222
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600340,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.239990551024675,
+          "matched_ml": 36.3735465798527,
+          "excess_ml": 5.202235886827111,
+          "coverage": 0.8611163521903377
+        },
+        "fill": {
+          "requested_ml": 42.23986668512225,
+          "matched_ml": 29.222417622804645,
+          "excess_ml": 12.354010250419378,
+          "coverage": 0.691820782500182
+        },
+        "pass_cells": [
+          23,
+          9
+        ],
+        "pass_error_reduction": [
+          0.6558981417685572,
+          0.5893570496584375
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600341,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.97880824096501,
+          "matched_ml": 43.675902765244246,
+          "excess_ml": 5.9446049854159355,
+          "coverage": 0.92969371511556
+        },
+        "fill": {
+          "requested_ml": 46.97874467819929,
+          "matched_ml": 38.20087993517518,
+          "excess_ml": 11.420181952416899,
+          "coverage": 0.8131524202455431
+        },
+        "pass_cells": [
+          21,
+          18
+        ],
+        "pass_error_reduction": [
+          0.7644430735985167,
+          0.6496760779479044
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600342,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.33753909915686,
+          "matched_ml": 41.256470838561654,
+          "excess_ml": 41.18712223134935,
+          "coverage": 0.5625559753618181
+        },
+        "fill": {
+          "requested_ml": 73.33756843581796,
+          "matched_ml": 43.34214935079217,
+          "excess_ml": 39.10197829827666,
+          "coverage": 0.5909951785314977
+        },
+        "pass_cells": [
+          23,
+          27
+        ],
+        "pass_error_reduction": [
+          0.31226233188784036,
+          0.10294342681422453
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600343,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.96579337865114,
+          "matched_ml": 39.21531559899449,
+          "excess_ml": 6.744131678715348,
+          "coverage": 0.8721143930179855
+        },
+        "fill": {
+          "requested_ml": 44.96576730161905,
+          "matched_ml": 36.008997820317745,
+          "excess_ml": 9.95100848376751,
+          "coverage": 0.8008091484079088
+        },
+        "pass_cells": [
+          21,
+          17
+        ],
+        "pass_error_reduction": [
+          0.6172499845436374,
+          0.7952725991969967
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600344,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.84276317432523,
+          "matched_ml": 39.30050600320101,
+          "excess_ml": 9.928523562848568,
+          "coverage": 0.8963966492471394
+        },
+        "fill": {
+          "requested_ml": 43.84280554950237,
+          "matched_ml": 34.8581955768168,
+          "excess_ml": 14.371577184647322,
+          "coverage": 0.795072193485858
+        },
+        "pass_cells": [
+          21,
+          15
+        ],
+        "pass_error_reduction": [
+          0.5502560656114845,
+          0.8556928706492598
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600345,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.84507033787668,
+          "matched_ml": 63.09217307716608,
+          "excess_ml": 9.953086497262122,
+          "coverage": 0.9438567834285893
+        },
+        "fill": {
+          "requested_ml": 66.84519909322262,
+          "matched_ml": 58.438006322830915,
+          "excess_ml": 14.607828576117754,
+          "coverage": 0.8742289216811667
+        },
+        "pass_cells": [
+          26,
+          24
+        ],
+        "pass_error_reduction": [
+          0.724635594486184,
+          0.7810135337119589
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600346,
+        "family": 4,
+        "cut": {
+          "requested_ml": 51.068444736301906,
+          "matched_ml": 42.8287317045033,
+          "excess_ml": 23.164749145507812,
+          "coverage": 0.8386535349892608
+        },
+        "fill": {
+          "requested_ml": 51.06848385185003,
+          "matched_ml": 28.82476896047592,
+          "excess_ml": 37.169292103499174,
+          "coverage": 0.5644336151450422
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.3238307866647496,
+          0.2854505216203025
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600347,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.49007118679583,
+          "matched_ml": 49.31772570125759,
+          "excess_ml": 13.167481636628509,
+          "coverage": 0.8887666684592939
+        },
+        "fill": {
+          "requested_ml": 55.49010541290045,
+          "matched_ml": 44.593765400350094,
+          "excess_ml": 17.89211994037032,
+          "coverage": 0.8036345411227647
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.5815141019583863,
+          0.6740173015437139
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      }
+    ]
+  },
+  "shuffled": {
+    "resolved": 48,
+    "volume_coverage": {
+      "cut": 0.281051100640822,
+      "fill": 0.15228595385173566
+    },
+    "success_count": 0,
+    "invalid_count": 0,
+    "cases": [
+      {
+        "case_id": 600300,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.51429436914623,
+          "matched_ml": 18.275470240041614,
+          "excess_ml": 43.051597429439425,
+          "coverage": 0.36909483358061507
+        },
+        "fill": {
+          "requested_ml": 49.51434163376689,
+          "matched_ml": 14.711452182382345,
+          "excess_ml": 46.61628371104598,
+          "coverage": 0.2971149710763739
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          0.07071690597291902,
+          -0.19323285936963908
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600301,
+        "family": 4,
+        "cut": {
+          "requested_ml": 64.59819176234305,
+          "matched_ml": 10.44966815970838,
+          "excess_ml": 45.1214830391109,
+          "coverage": 0.1617640970222935
+        },
+        "fill": {
+          "requested_ml": 64.59827488288283,
+          "matched_ml": 9.323441889137031,
+          "excess_ml": 46.24843457713723,
+          "coverage": 0.14432958010164362
+        },
+        "pass_cells": [
+          27,
+          22
+        ],
+        "pass_error_reduction": [
+          -0.31823228272586546,
+          -0.005667835925663001
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600302,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.98979728668928,
+          "matched_ml": 15.933068236336112,
+          "excess_ml": 55.56892976164818,
+          "coverage": 0.354148478038377
+        },
+        "fill": {
+          "requested_ml": 44.989865738898516,
+          "matched_ml": 9.37306648120284,
+          "excess_ml": 62.129666563123465,
+          "coverage": 0.20833728501436335
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          -0.4188666461852679,
+          0.017155583980593803
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600303,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.00769102014602,
+          "matched_ml": 4.173469264060259,
+          "excess_ml": 48.60691796056926,
+          "coverage": 0.09272791315138029
+        },
+        "fill": {
+          "requested_ml": 45.00764375552535,
+          "matched_ml": 4.846970550715923,
+          "excess_ml": 47.934161499142654,
+          "coverage": 0.10769216395872504
+        },
+        "pass_cells": [
+          21,
+          14
+        ],
+        "pass_error_reduction": [
+          -0.3950508364132863,
+          -0.7177631391435455
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600304,
+        "family": 4,
+        "cut": {
+          "requested_ml": 50.94946827739478,
+          "matched_ml": 6.1326236464083195,
+          "excess_ml": 42.516998713836074,
+          "coverage": 0.12036678406571787
+        },
+        "fill": {
+          "requested_ml": 50.94951717182994,
+          "matched_ml": 0.9359763935208322,
+          "excess_ml": 47.7142701856792,
+          "coverage": 0.018370662677022087
+        },
+        "pass_cells": [
+          23,
+          20
+        ],
+        "pass_error_reduction": [
+          -0.26586017473899437,
+          8.312706389901336e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600305,
+        "family": 4,
+        "cut": {
+          "requested_ml": 52.85082454793155,
+          "matched_ml": 1.8518881406635046,
+          "excess_ml": 50.6861163303256,
+          "coverage": 0.0350399100960854
+        },
+        "fill": {
+          "requested_ml": 52.8507512062788,
+          "matched_ml": 1.1371704749763012,
+          "excess_ml": 51.40148103237152,
+          "coverage": 0.021516637872144428
+        },
+        "pass_cells": [
+          22,
+          18
+        ],
+        "pass_error_reduction": [
+          -0.35681690450923176,
+          6.743932801089869e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600306,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.24628084152937,
+          "matched_ml": 10.586034739390016,
+          "excess_ml": 44.098723912611604,
+          "coverage": 0.26303137875205823
+        },
+        "fill": {
+          "requested_ml": 40.24634929373861,
+          "matched_ml": 2.122272737324238,
+          "excess_ml": 52.56312154233456,
+          "coverage": 0.052732055815418115
+        },
+        "pass_cells": [
+          18,
+          15
+        ],
+        "pass_error_reduction": [
+          -0.3408919632639513,
+          -0.16209405975819857
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600307,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.05331508256495,
+          "matched_ml": 16.715216217562556,
+          "excess_ml": 23.561481852084402,
+          "coverage": 0.28305296991696915
+        },
+        "fill": {
+          "requested_ml": 59.053339529782534,
+          "matched_ml": 9.877764619886875,
+          "excess_ml": 30.399619601666927,
+          "coverage": 0.16726851857218328
+        },
+        "pass_cells": [
+          23,
+          17
+        ],
+        "pass_error_reduction": [
+          0.09432712526254017,
+          0.03382728918524358
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600308,
+        "family": 4,
+        "cut": {
+          "requested_ml": 68.30787449143827,
+          "matched_ml": 23.506920551881194,
+          "excess_ml": 35.89418553747237,
+          "coverage": 0.34413192808140386
+        },
+        "fill": {
+          "requested_ml": 68.30793153494596,
+          "matched_ml": 22.14333461597562,
+          "excess_ml": 37.25820826366544,
+          "coverage": 0.3241693038918505
+        },
+        "pass_cells": [
+          24,
+          25
+        ],
+        "pass_error_reduction": [
+          0.2778527366499216,
+          -0.15833435719027777
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600309,
+        "family": 4,
+        "cut": {
+          "requested_ml": 60.03474700264633,
+          "matched_ml": 22.375271888449788,
+          "excess_ml": 44.43231760524213,
+          "coverage": 0.3727053582396789
+        },
+        "fill": {
+          "requested_ml": 60.0347681902349,
+          "matched_ml": 18.774296157062054,
+          "excess_ml": 48.03392244502903,
+          "coverage": 0.31272372198675086
+        },
+        "pass_cells": [
+          23,
+          22
+        ],
+        "pass_error_reduction": [
+          -0.05684430228328696,
+          -0.0422673005000993
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600310,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.60400019586086,
+          "matched_ml": 24.461383931338787,
+          "excess_ml": 36.644387524574995,
+          "coverage": 0.5138514374988531
+        },
+        "fill": {
+          "requested_ml": 47.60394152253866,
+          "matched_ml": 16.14737743511796,
+          "excess_ml": 44.95910136029124,
+          "coverage": 0.33920253068693457
+        },
+        "pass_cells": [
+          17,
+          18
+        ],
+        "pass_error_reduction": [
+          -0.10213010308601844,
+          0.10914127393468753
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600311,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.085794197395444,
+          "matched_ml": 5.421763751655817,
+          "excess_ml": 43.93402300775051,
+          "coverage": 0.12583645845812366
+        },
+        "fill": {
+          "requested_ml": 43.08582190424204,
+          "matched_ml": 2.5700870901346207,
+          "excess_ml": 46.78629618138075,
+          "coverage": 0.05965041344335087
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          -0.4577250348161197,
+          0.014713549597864195
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600312,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.57811067812145,
+          "matched_ml": 28.85613963007927,
+          "excess_ml": 17.3963385168463,
+          "coverage": 0.729093408848108
+        },
+        "fill": {
+          "requested_ml": 39.57804385572672,
+          "matched_ml": 11.602189857512712,
+          "excess_ml": 34.650922287255526,
+          "coverage": 0.29314712722553976
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.1334616423243885,
+          0.4303428525790569
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600313,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.5118911433965,
+          "matched_ml": 14.417117461562157,
+          "excess_ml": 29.653174336999655,
+          "coverage": 0.25971223758744466
+        },
+        "fill": {
+          "requested_ml": 55.51197426393628,
+          "matched_ml": 6.259586196392775,
+          "excess_ml": 37.81138686463237,
+          "coverage": 0.11276100840209814
+        },
+        "pass_cells": [
+          17,
+          22
+        ],
+        "pass_error_reduction": [
+          -0.22436480129867675,
+          -0.15226186834185174
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600314,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.23037583567202,
+          "matched_ml": 17.86927809007466,
+          "excess_ml": 45.153414364904165,
+          "coverage": 0.3950725095673785
+        },
+        "fill": {
+          "requested_ml": 45.23037746548653,
+          "matched_ml": 5.2406457252800465,
+          "excess_ml": 57.782729621976614,
+          "coverage": 0.11586561994268059
+        },
+        "pass_cells": [
+          20,
+          15
+        ],
+        "pass_error_reduction": [
+          -0.4594674377423087,
+          -0.0633398351402501
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600315,
+        "family": 4,
+        "cut": {
+          "requested_ml": 65.86124259047212,
+          "matched_ml": 5.842906190082431,
+          "excess_ml": 42.346738511696465,
+          "coverage": 0.08871539558422635
+        },
+        "fill": {
+          "requested_ml": 65.86107145994902,
+          "matched_ml": 1.329625491052866,
+          "excess_ml": 46.860589645802975,
+          "coverage": 0.020188336775866587
+        },
+        "pass_cells": [
+          29,
+          21
+        ],
+        "pass_error_reduction": [
+          -0.2844996058619784,
+          -0.005621181897151217
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600316,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.881707195192575,
+          "matched_ml": 11.39974407851696,
+          "excess_ml": 63.568750396370895,
+          "coverage": 0.2658416565979205
+        },
+        "fill": {
+          "requested_ml": 42.881677858531475,
+          "matched_ml": 2.3352862335741524,
+          "excess_ml": 72.63390580192208,
+          "coverage": 0.05445883533938116
+        },
+        "pass_cells": [
+          22,
+          8
+        ],
+        "pass_error_reduction": [
+          -0.2616913305336974,
+          -0.14332402923885268
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600317,
+        "family": 4,
+        "cut": {
+          "requested_ml": 34.90981995128095,
+          "matched_ml": 9.937761351466179,
+          "excess_ml": 34.11977062933147,
+          "coverage": 0.28466951033649
+        },
+        "fill": {
+          "requested_ml": 34.90979224443436,
+          "matched_ml": 10.580048430711031,
+          "excess_ml": 33.47812406718731,
+          "coverage": 0.30306821526266176
+        },
+        "pass_cells": [
+          15,
+          13
+        ],
+        "pass_error_reduction": [
+          -0.24082833338134457,
+          -0.36890627558550615
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600318,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.791759587824345,
+          "matched_ml": 20.751831587404013,
+          "excess_ml": 15.141191892325878,
+          "coverage": 0.34706842097401325
+        },
+        "fill": {
+          "requested_ml": 59.79172047227621,
+          "matched_ml": 3.578081727027893,
+          "excess_ml": 32.31552196666598,
+          "coverage": 0.059842427994473785
+        },
+        "pass_cells": [
+          25,
+          24
+        ],
+        "pass_error_reduction": [
+          -0.07758001663446179,
+          0.10352828728962404
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600319,
+        "family": 4,
+        "cut": {
+          "requested_ml": 54.28550625219942,
+          "matched_ml": 19.097589422017336,
+          "excess_ml": 47.93498292565346,
+          "coverage": 0.3517990480422863
+        },
+        "fill": {
+          "requested_ml": 54.28547691553831,
+          "matched_ml": 7.235916797071695,
+          "excess_ml": 59.79745415970683,
+          "coverage": 0.13329378699813052
+        },
+        "pass_cells": [
+          23,
+          21
+        ],
+        "pass_error_reduction": [
+          -0.10227671176420117,
+          -0.5232427631188501
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600320,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.07651126757264,
+          "matched_ml": 20.140193169936538,
+          "excess_ml": 32.91558055207133,
+          "coverage": 0.2756041964865071
+        },
+        "fill": {
+          "requested_ml": 73.07660905644298,
+          "matched_ml": 9.774926584213972,
+          "excess_ml": 43.28145179897547,
+          "coverage": 0.13376272805247444
+        },
+        "pass_cells": [
+          25,
+          27
+        ],
+        "pass_error_reduction": [
+          0.03759795666129706,
+          0.005568019369491695
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600321,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.01878966018558,
+          "matched_ml": 18.840013537555933,
+          "excess_ml": 50.81322556361556,
+          "coverage": 0.4279993539803408
+        },
+        "fill": {
+          "requested_ml": 44.01877988129854,
+          "matched_ml": 13.229768257588148,
+          "excess_ml": 56.42421077936888,
+          "coverage": 0.3005482726523467
+        },
+        "pass_cells": [
+          18,
+          14
+        ],
+        "pass_error_reduction": [
+          -0.014229482659711579,
+          0.04461216411382485
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600322,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.979773884639144,
+          "matched_ml": 20.84043645299971,
+          "excess_ml": 21.538950502872467,
+          "coverage": 0.42549066278020553
+        },
+        "fill": {
+          "requested_ml": 48.97980811074376,
+          "matched_ml": 11.076988652348518,
+          "excess_ml": 31.303074676543474,
+          "coverage": 0.2261541863803009
+        },
+        "pass_cells": [
+          19,
+          17
+        ],
+        "pass_error_reduction": [
+          0.08641000222045281,
+          -0.01570927727293947
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600323,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.30990677326918,
+          "matched_ml": 5.146636394783855,
+          "excess_ml": 47.18721588142216,
+          "coverage": 0.13092466549128473
+        },
+        "fill": {
+          "requested_ml": 39.309874176979065,
+          "matched_ml": 6.5355985425412655,
+          "excess_ml": 45.79888936132193,
+          "coverage": 0.16625844471333084
+        },
+        "pass_cells": [
+          21,
+          12
+        ],
+        "pass_error_reduction": [
+          -0.38872517076140367,
+          -0.48815347126309105
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600324,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.45520795322955,
+          "matched_ml": 20.77646623365581,
+          "excess_ml": 19.04201600700617,
+          "coverage": 0.4781122266407593
+        },
+        "fill": {
+          "requested_ml": 43.45518350601196,
+          "matched_ml": 3.7558586336672306,
+          "excess_ml": 36.06328368186951,
+          "coverage": 0.08643062416587455
+        },
+        "pass_cells": [
+          19,
+          14
+        ],
+        "pass_error_reduction": [
+          -0.09328656063351004,
+          0.22692057819576728
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600325,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.16730430908502,
+          "matched_ml": 6.555697415024042,
+          "excess_ml": 37.041288102045655,
+          "coverage": 0.11079932560012588
+        },
+        "fill": {
+          "requested_ml": 59.16735157370567,
+          "matched_ml": 0.852569006383419,
+          "excess_ml": 42.74507658556104,
+          "coverage": 0.014409450207034546
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          -0.054934565123314405,
+          -1.1531398880215704e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600326,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.936480371281505,
+          "matched_ml": 15.583901666104794,
+          "excess_ml": 49.78978680446744,
+          "coverage": 0.3629524714496217
+        },
+        "fill": {
+          "requested_ml": 42.93637443333864,
+          "matched_ml": 2.0481292158365254,
+          "excess_ml": 63.32626333460211,
+          "coverage": 0.04770149419617094
+        },
+        "pass_cells": [
+          17,
+          16
+        ],
+        "pass_error_reduction": [
+          -0.18632736290415663,
+          -0.28225012846624153
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600327,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.407659702003,
+          "matched_ml": 16.25296985730529,
+          "excess_ml": 28.40688289143145,
+          "coverage": 0.3428342584187633
+        },
+        "fill": {
+          "requested_ml": 47.4076303653419,
+          "matched_ml": 9.624002501368523,
+          "excess_ml": 35.03655921667814,
+          "coverage": 0.20300534802524747
+        },
+        "pass_cells": [
+          25,
+          8
+        ],
+        "pass_error_reduction": [
+          -0.21727104898678107,
+          0.19249642904748832
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600328,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.45092515461147,
+          "matched_ml": 26.027603074908257,
+          "excess_ml": 26.287203188985586,
+          "coverage": 0.537195172060218
+        },
+        "fill": {
+          "requested_ml": 48.450842034071684,
+          "matched_ml": 14.021349605172874,
+          "excess_ml": 38.29406620934606,
+          "coverage": 0.28939331116913836
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          -0.15151798107379055,
+          0.28370686360493347
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600329,
+        "family": 4,
+        "cut": {
+          "requested_ml": 33.025972777977586,
+          "matched_ml": 10.208374122157693,
+          "excess_ml": 47.76692949235439,
+          "coverage": 0.3091013909199626
+        },
+        "fill": {
+          "requested_ml": 33.02599722519517,
+          "matched_ml": 11.528346221894026,
+          "excess_ml": 46.447552274912596,
+          "coverage": 0.34906883033040337
+        },
+        "pass_cells": [
+          18,
+          10
+        ],
+        "pass_error_reduction": [
+          -0.22146077728419145,
+          -0.9970818056096333
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600330,
+        "family": 4,
+        "cut": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 12.412667274475098,
+          "excess_ml": 19.434344954788685,
+          "coverage": 0.19993109517612678
+        },
+        "fill": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 8.648904040455818,
+          "excess_ml": 23.198646027594805,
+          "coverage": 0.13930808090194963
+        },
+        "pass_cells": [
+          22,
+          24
+        ],
+        "pass_error_reduction": [
+          -0.05519090578412755,
+          -0.15416857465492528
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600331,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.59684773348272,
+          "matched_ml": 15.311668859794736,
+          "excess_ml": 45.22055457346141,
+          "coverage": 0.3087226216890769
+        },
+        "fill": {
+          "requested_ml": 49.59688847884536,
+          "matched_ml": 7.135774474591017,
+          "excess_ml": 53.397130221128464,
+          "coverage": 0.14387544649367773
+        },
+        "pass_cells": [
+          24,
+          18
+        ],
+        "pass_error_reduction": [
+          -0.37489788912334454,
+          -0.23557552497273226
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600332,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.78962589241564,
+          "matched_ml": 22.98447373323143,
+          "excess_ml": 32.346891006454825,
+          "coverage": 0.4912301240894746
+        },
+        "fill": {
+          "requested_ml": 46.78956884890795,
+          "matched_ml": 25.007009971886877,
+          "excess_ml": 30.325003433972597,
+          "coverage": 0.5344569438679607
+        },
+        "pass_cells": [
+          25,
+          12
+        ],
+        "pass_error_reduction": [
+          0.46735210336129274,
+          -0.06474897365140131
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600333,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.778214724734426,
+          "matched_ml": 24.561850586906075,
+          "excess_ml": 28.540301136672497,
+          "coverage": 0.5035414011257626
+        },
+        "fill": {
+          "requested_ml": 48.778226133435965,
+          "matched_ml": 12.972381431609392,
+          "excess_ml": 40.13048252090812,
+          "coverage": 0.2659461497456388
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.22872657143833552,
+          -0.38322247726813363
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600334,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.87911085784435,
+          "matched_ml": 17.326090252026916,
+          "excess_ml": 30.479646753519773,
+          "coverage": 0.3695908462207473
+        },
+        "fill": {
+          "requested_ml": 46.87908152118325,
+          "matched_ml": 4.02980437502265,
+          "excess_ml": 43.77657966688275,
+          "coverage": 0.08596167510666142
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          -0.6212134032925567,
+          0.07706929010282504
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600335,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.22988218441606,
+          "matched_ml": 1.9516278989613056,
+          "excess_ml": 46.938141109421856,
+          "coverage": 0.029467482571190882
+        },
+        "fill": {
+          "requested_ml": 66.22981047257781,
+          "matched_ml": 1.2568836100399494,
+          "excess_ml": 47.633630223572254,
+          "coverage": 0.018977611457311312
+        },
+        "pass_cells": [
+          22,
+          23
+        ],
+        "pass_error_reduction": [
+          -0.4464215238001046,
+          -0.037108155606418114
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600336,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.050368988886476,
+          "matched_ml": 8.621363434940577,
+          "excess_ml": 60.3750457521528,
+          "coverage": 0.2152630213552566
+        },
+        "fill": {
+          "requested_ml": 40.05030216649175,
+          "matched_ml": 2.028956077992916,
+          "excess_ml": 66.96800887584686,
+          "coverage": 0.05066019401198053
+        },
+        "pass_cells": [
+          19,
+          16
+        ],
+        "pass_error_reduction": [
+          -0.5780469200264677,
+          -0.04698610962502592
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600337,
+        "family": 4,
+        "cut": {
+          "requested_ml": 56.04535224847496,
+          "matched_ml": 8.804976707324386,
+          "excess_ml": 33.70784316211939,
+          "coverage": 0.15710449402276663
+        },
+        "fill": {
+          "requested_ml": 56.045304983854294,
+          "matched_ml": 0.8764555677771568,
+          "excess_ml": 41.63707001134753,
+          "coverage": 0.015638340589450784
+        },
+        "pass_cells": [
+          28,
+          9
+        ],
+        "pass_error_reduction": [
+          -0.295227356817515,
+          -0.2502518368232787
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600338,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.04791973158717,
+          "matched_ml": 17.9044755641371,
+          "excess_ml": 36.741654854267836,
+          "coverage": 0.39745399278854276
+        },
+        "fill": {
+          "requested_ml": 45.04812508821488,
+          "matched_ml": 7.5330776162445545,
+          "excess_ml": 47.11350426077843,
+          "coverage": 0.16722288888811704
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          0.05695606242578366,
+          -0.10714870326202885
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600339,
+        "family": 4,
+        "cut": {
+          "requested_ml": 61.511106323450804,
+          "matched_ml": 8.747229119762778,
+          "excess_ml": 39.95029674842954,
+          "coverage": 0.14220568678713458
+        },
+        "fill": {
+          "requested_ml": 61.511093284934766,
+          "matched_ml": 4.028898198157549,
+          "excess_ml": 44.66932360082865,
+          "coverage": 0.06549872523797756
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          -0.005879882657018554,
+          0.0004516872072128919
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600340,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.239990551024675,
+          "matched_ml": 25.617595529183745,
+          "excess_ml": 33.1278492230922,
+          "coverage": 0.6064773025514397
+        },
+        "fill": {
+          "requested_ml": 42.23986668512225,
+          "matched_ml": 16.72060275450349,
+          "excess_ml": 42.025526519864805,
+          "coverage": 0.39584885243950896
+        },
+        "pass_cells": [
+          23,
+          9
+        ],
+        "pass_error_reduction": [
+          0.42822962019365995,
+          0.25123011018537855
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600341,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.97880824096501,
+          "matched_ml": 16.328343888744715,
+          "excess_ml": 24.272120092064142,
+          "coverage": 0.3475682866409237
+        },
+        "fill": {
+          "requested_ml": 46.97874467819929,
+          "matched_ml": 7.018189877271652,
+          "excess_ml": 33.58288202434778,
+          "coverage": 0.14939074948353134
+        },
+        "pass_cells": [
+          21,
+          18
+        ],
+        "pass_error_reduction": [
+          -0.03358400311759113,
+          -0.01361812924495065
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600342,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.33753909915686,
+          "matched_ml": 15.113739296793938,
+          "excess_ml": 33.99986028671265,
+          "coverage": 0.20608462572434064
+        },
+        "fill": {
+          "requested_ml": 73.33756843581796,
+          "matched_ml": 6.921685300767422,
+          "excess_ml": 42.19257924705744,
+          "coverage": 0.09438116709343858
+        },
+        "pass_cells": [
+          23,
+          27
+        ],
+        "pass_error_reduction": [
+          -0.06030475813955083,
+          -0.13137893734946848
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600343,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.96579337865114,
+          "matched_ml": 4.038628190755844,
+          "excess_ml": 78.39136244729161,
+          "coverage": 0.08981556617375963
+        },
+        "fill": {
+          "requested_ml": 44.96576730161905,
+          "matched_ml": 2.6803831569850445,
+          "excess_ml": 79.75010294467212,
+          "coverage": 0.05960941662589028
+        },
+        "pass_cells": [
+          21,
+          17
+        ],
+        "pass_error_reduction": [
+          -0.8707144344628661,
+          -0.31851990274022035
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600344,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.84276317432523,
+          "matched_ml": 11.527845868840814,
+          "excess_ml": 33.990029245615005,
+          "coverage": 0.2629361161157753
+        },
+        "fill": {
+          "requested_ml": 43.84280554950237,
+          "matched_ml": 8.936015423387289,
+          "excess_ml": 36.582477390766144,
+          "coverage": 0.20381942513459236
+        },
+        "pass_cells": [
+          21,
+          15
+        ],
+        "pass_error_reduction": [
+          -0.5504545443732596,
+          0.022840380864940668
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600345,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.84507033787668,
+          "matched_ml": 7.9424038995057336,
+          "excess_ml": 40.88029661215842,
+          "coverage": 0.11881809472800119
+        },
+        "fill": {
+          "requested_ml": 66.84519909322262,
+          "matched_ml": 5.04714110866189,
+          "excess_ml": 43.77623088657856,
+          "coverage": 0.07550491549322973
+        },
+        "pass_cells": [
+          26,
+          24
+        ],
+        "pass_error_reduction": [
+          -0.08853637656268387,
+          0.002332903445448009
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600346,
+        "family": 4,
+        "cut": {
+          "requested_ml": 51.068444736301906,
+          "matched_ml": 16.08189637772739,
+          "excess_ml": 55.30175589956343,
+          "coverage": 0.3149086771834977
+        },
+        "fill": {
+          "requested_ml": 51.06848385185003,
+          "matched_ml": 8.940826635807753,
+          "excess_ml": 62.4433602206409,
+          "coverage": 0.17507523156052845
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.21806270828118934,
+          -0.28203560931946825
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600347,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.49007118679583,
+          "matched_ml": 5.405682371929288,
+          "excess_ml": 60.594924027100205,
+          "coverage": 0.09741711005798097
+        },
+        "fill": {
+          "requested_ml": 55.49010541290045,
+          "matched_ml": 1.035238616168499,
+          "excess_ml": 64.96595125645399,
+          "coverage": 0.018656274095450263
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          -0.6855412243669998,
+          -0.6000559481885088
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      }
+    ]
+  },
+  "teacher": {
+    "resolved": 48,
+    "volume_coverage": {
+      "cut": 0.9980099528778494,
+      "fill": 0.9951507972134928
+    },
+    "success_count": 48,
+    "invalid_count": 0,
+    "cases": [
+      {
+        "case_id": 600300,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.51429436914623,
+          "matched_ml": 49.397408962249756,
+          "excess_ml": 0.8823962416499854,
+          "coverage": 0.9976393603425902
+        },
+        "fill": {
+          "requested_ml": 49.51434163376689,
+          "matched_ml": 49.05534349381924,
+          "excess_ml": 1.2250696308910847,
+          "coverage": 0.9907299961020862
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          0.9941057053466648,
+          0.9589935948717889
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600301,
+        "family": 4,
+        "cut": {
+          "requested_ml": 64.59819176234305,
+          "matched_ml": 64.53948910348117,
+          "excess_ml": 0.9064995683729649,
+          "coverage": 0.9990912646738187
+        },
+        "fill": {
+          "requested_ml": 64.59827488288283,
+          "matched_ml": 64.33054525405169,
+          "excess_ml": 1.1159894056618214,
+          "coverage": 0.9958554678229946
+        },
+        "pass_cells": [
+          27,
+          22
+        ],
+        "pass_error_reduction": [
+          0.9942772093403398,
+          0.9724025441095537
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600302,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.98979728668928,
+          "matched_ml": 44.92529411800206,
+          "excess_ml": 0.6264925468713045,
+          "coverage": 0.9985662711864162
+        },
+        "fill": {
+          "requested_ml": 44.989865738898516,
+          "matched_ml": 44.86553044989705,
+          "excess_ml": 0.6867386400699615,
+          "coverage": 0.9972363711925025
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.988200783758729,
+          0.9831374452114878
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600303,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.00769102014602,
+          "matched_ml": 44.87810283899307,
+          "excess_ml": 1.370062818750739,
+          "coverage": 0.9971207547373416
+        },
+        "fill": {
+          "requested_ml": 45.00764375552535,
+          "matched_ml": 44.907534029334784,
+          "excess_ml": 1.3411156833171844,
+          "coverage": 0.997775717237402
+        },
+        "pass_cells": [
+          21,
+          14
+        ],
+        "pass_error_reduction": [
+          0.972118689158579,
+          0.9624845298646715
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600304,
+        "family": 4,
+        "cut": {
+          "requested_ml": 50.94946827739478,
+          "matched_ml": 50.755893578752875,
+          "excess_ml": 0.2632541581988335,
+          "coverage": 0.9962006532121594
+        },
+        "fill": {
+          "requested_ml": 50.94951717182994,
+          "matched_ml": 50.707564689219,
+          "excess_ml": 0.31205732375383377,
+          "coverage": 0.9952511329637346
+        },
+        "pass_cells": [
+          23,
+          20
+        ],
+        "pass_error_reduction": [
+          0.995285816501761,
+          0.9873196314162611
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600305,
+        "family": 4,
+        "cut": {
+          "requested_ml": 52.85082454793155,
+          "matched_ml": 52.83261463046074,
+          "excess_ml": 0.7561247330158949,
+          "coverage": 0.9996554468614903
+        },
+        "fill": {
+          "requested_ml": 52.8507512062788,
+          "matched_ml": 52.62391036376358,
+          "excess_ml": 0.96525764092803,
+          "coverage": 0.9957078974785079
+        },
+        "pass_cells": [
+          22,
+          18
+        ],
+        "pass_error_reduction": [
+          0.9932777420753507,
+          0.9686801981879997
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600306,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.24628084152937,
+          "matched_ml": 40.23517039604485,
+          "excess_ml": 0.23794802837073803,
+          "coverage": 0.9997239385788648
+        },
+        "fill": {
+          "requested_ml": 40.24634929373861,
+          "matched_ml": 40.168264880776405,
+          "excess_ml": 0.3054076805710793,
+          "coverage": 0.9980598386106451
+        },
+        "pass_cells": [
+          18,
+          15
+        ],
+        "pass_error_reduction": [
+          0.9899866032610688,
+          0.9947486356354133
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600307,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.05331508256495,
+          "matched_ml": 58.98131802678108,
+          "excess_ml": 2.0497264340519905,
+          "coverage": 0.9987808126320562
+        },
+        "fill": {
+          "requested_ml": 59.053339529782534,
+          "matched_ml": 58.60964534804225,
+          "excess_ml": 2.421888057142496,
+          "coverage": 0.9924865522378034
+        },
+        "pass_cells": [
+          23,
+          17
+        ],
+        "pass_error_reduction": [
+          0.9455400696778609,
+          0.9824821729030564
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600308,
+        "family": 4,
+        "cut": {
+          "requested_ml": 68.30787449143827,
+          "matched_ml": 67.97686405479908,
+          "excess_ml": 1.0228471364825964,
+          "coverage": 0.9951541394150585
+        },
+        "fill": {
+          "requested_ml": 68.30793153494596,
+          "matched_ml": 68.10461217537522,
+          "excess_ml": 0.8956058882176876,
+          "coverage": 0.9970234882684638
+        },
+        "pass_cells": [
+          24,
+          25
+        ],
+        "pass_error_reduction": [
+          0.9927701846923733,
+          0.9741261797379397
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600309,
+        "family": 4,
+        "cut": {
+          "requested_ml": 60.03474700264633,
+          "matched_ml": 59.93934907019138,
+          "excess_ml": 0.38509746082127094,
+          "coverage": 0.9984109547017707
+        },
+        "fill": {
+          "requested_ml": 60.0347681902349,
+          "matched_ml": 59.81646757572889,
+          "excess_ml": 0.5085086449980737,
+          "coverage": 0.9963637635142645
+        },
+        "pass_cells": [
+          23,
+          22
+        ],
+        "pass_error_reduction": [
+          0.9941382304393669,
+          0.988249420221633
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600310,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.60400019586086,
+          "matched_ml": 47.55514487624169,
+          "excess_ml": 1.298632938414812,
+          "coverage": 0.9989737139858381
+        },
+        "fill": {
+          "requested_ml": 47.60394152253866,
+          "matched_ml": 47.352539375424385,
+          "excess_ml": 1.5017632395029068,
+          "coverage": 0.9947188795911942
+        },
+        "pass_cells": [
+          17,
+          18
+        ],
+        "pass_error_reduction": [
+          0.9519374196327893,
+          0.9806943057642438
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600311,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.085794197395444,
+          "matched_ml": 42.89527703076601,
+          "excess_ml": 0.6339000537991524,
+          "coverage": 0.9955781906733205
+        },
+        "fill": {
+          "requested_ml": 43.08582190424204,
+          "matched_ml": 42.61104390025139,
+          "excess_ml": 0.9186612442135811,
+          "coverage": 0.9889806441421533
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          0.9796494591944751,
+          0.9666499778795913
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600312,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.57811067812145,
+          "matched_ml": 39.56411383114755,
+          "excess_ml": 0.5414586048573256,
+          "coverage": 0.9996463487838586
+        },
+        "fill": {
+          "requested_ml": 39.57804385572672,
+          "matched_ml": 39.41097483038902,
+          "excess_ml": 0.6950963288545609,
+          "coverage": 0.995778744751845
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.9822971241324822,
+          0.9848505525646968
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600313,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.5118911433965,
+          "matched_ml": 55.45258545316756,
+          "excess_ml": 0.828791642561555,
+          "coverage": 0.9989316579023448
+        },
+        "fill": {
+          "requested_ml": 55.51197426393628,
+          "matched_ml": 55.18393823876977,
+          "excess_ml": 1.0980614461004734,
+          "coverage": 0.9940907159308218
+        },
+        "pass_cells": [
+          17,
+          22
+        ],
+        "pass_error_reduction": [
+          0.9896662270788957,
+          0.9748151393113424
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600314,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.23037583567202,
+          "matched_ml": 45.154287945479155,
+          "excess_ml": 0.4450078122317791,
+          "coverage": 0.9983177701094215
+        },
+        "fill": {
+          "requested_ml": 45.23037746548653,
+          "matched_ml": 44.98628340661526,
+          "excess_ml": 0.6134947761893272,
+          "coverage": 0.9946033159007455
+        },
+        "pass_cells": [
+          20,
+          15
+        ],
+        "pass_error_reduction": [
+          0.993021655543794,
+          0.9795008302647236
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600315,
+        "family": 4,
+        "cut": {
+          "requested_ml": 65.86124259047212,
+          "matched_ml": 65.47116278670728,
+          "excess_ml": 1.2369721662253141,
+          "coverage": 0.994077248038116
+        },
+        "fill": {
+          "requested_ml": 65.86107145994902,
+          "matched_ml": 65.27274753898382,
+          "excess_ml": 1.4358176849782467,
+          "coverage": 0.9910671978465616
+        },
+        "pass_cells": [
+          29,
+          21
+        ],
+        "pass_error_reduction": [
+          0.9950995735577698,
+          0.9462844093853443
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600316,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.881707195192575,
+          "matched_ml": 42.74751152843237,
+          "excess_ml": 0.6569961551576853,
+          "coverage": 0.9968705614692679
+        },
+        "fill": {
+          "requested_ml": 42.881677858531475,
+          "matched_ml": 42.724681086838245,
+          "excess_ml": 0.6803562864661217,
+          "coverage": 0.9963388379481986
+        },
+        "pass_cells": [
+          22,
+          8
+        ],
+        "pass_error_reduction": [
+          0.9794666529593526,
+          0.991832242573514
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600317,
+        "family": 4,
+        "cut": {
+          "requested_ml": 34.90981995128095,
+          "matched_ml": 34.69935222528875,
+          "excess_ml": 0.5305600352585316,
+          "coverage": 0.993971102506804
+        },
+        "fill": {
+          "requested_ml": 34.90979224443436,
+          "matched_ml": 34.60359247401357,
+          "excess_ml": 0.6268494762480259,
+          "coverage": 0.9912288286255956
+        },
+        "pass_cells": [
+          15,
+          13
+        ],
+        "pass_error_reduction": [
+          0.981925438527359,
+          0.9805200890371041
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600318,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.791759587824345,
+          "matched_ml": 59.52033190988005,
+          "excess_ml": 0.9274492040276527,
+          "coverage": 0.9954604500717927
+        },
+        "fill": {
+          "requested_ml": 59.79172047227621,
+          "matched_ml": 59.2331406660378,
+          "excess_ml": 1.2151473201811314,
+          "coverage": 0.9906579071178022
+        },
+        "pass_cells": [
+          25,
+          24
+        ],
+        "pass_error_reduction": [
+          0.9913831261776426,
+          0.9636674636179527
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600319,
+        "family": 4,
+        "cut": {
+          "requested_ml": 54.28550625219942,
+          "matched_ml": 54.19059726409614,
+          "excess_ml": 0.6329205352813005,
+          "coverage": 0.9982516698349951
+        },
+        "fill": {
+          "requested_ml": 54.28547691553831,
+          "matched_ml": 54.10675797611475,
+          "excess_ml": 0.7173009216785431,
+          "coverage": 0.9967077946150934
+        },
+        "pass_cells": [
+          23,
+          21
+        ],
+        "pass_error_reduction": [
+          0.996071378047952,
+          0.9736902210349566
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600320,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.07651126757264,
+          "matched_ml": 72.86566053517163,
+          "excess_ml": 0.8274633437395096,
+          "coverage": 0.9971146579284693
+        },
+        "fill": {
+          "requested_ml": 73.07660905644298,
+          "matched_ml": 72.8372186422348,
+          "excess_ml": 0.8564218878746033,
+          "coverage": 0.9967241170971237
+        },
+        "pass_cells": [
+          25,
+          27
+        ],
+        "pass_error_reduction": [
+          0.9917436062571564,
+          0.981895539275773
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600321,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.01878966018558,
+          "matched_ml": 44.01500360108913,
+          "excess_ml": 0.5375519394874573,
+          "coverage": 0.9999139899318976
+        },
+        "fill": {
+          "requested_ml": 44.01877988129854,
+          "matched_ml": 43.92497427761555,
+          "excess_ml": 0.6280913949012756,
+          "coverage": 0.9978689640209031
+        },
+        "pass_cells": [
+          18,
+          14
+        ],
+        "pass_error_reduction": [
+          0.9970107292375175,
+          0.9734080971484109
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600322,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.979773884639144,
+          "matched_ml": 48.87890303507447,
+          "excess_ml": 2.312255324795842,
+          "coverage": 0.9979405611426004
+        },
+        "fill": {
+          "requested_ml": 48.97980811074376,
+          "matched_ml": 48.73042041435838,
+          "excess_ml": 2.4612611159682274,
+          "coverage": 0.9949083570147618
+        },
+        "pass_cells": [
+          19,
+          17
+        ],
+        "pass_error_reduction": [
+          0.9435815184752073,
+          0.9544486560387462
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600323,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.30990677326918,
+          "matched_ml": 39.28944934159517,
+          "excess_ml": 0.11977180838584901,
+          "coverage": 0.9994795858511698
+        },
+        "fill": {
+          "requested_ml": 39.309874176979065,
+          "matched_ml": 38.939619436860085,
+          "excess_ml": 0.4700678400695324,
+          "coverage": 0.9905811262978854
+        },
+        "pass_cells": [
+          21,
+          12
+        ],
+        "pass_error_reduction": [
+          0.9885648163397316,
+          0.9880555279870107
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600324,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.45520795322955,
+          "matched_ml": 43.36594301275909,
+          "excess_ml": 0.1840109471231699,
+          "coverage": 0.9979458172063856
+        },
+        "fill": {
+          "requested_ml": 43.45518350601196,
+          "matched_ml": 43.12597727403045,
+          "excess_ml": 0.4244982264935971,
+          "coverage": 0.992424235605035
+        },
+        "pass_cells": [
+          19,
+          14
+        ],
+        "pass_error_reduction": [
+          0.9965953294555129,
+          0.9853258657218993
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600325,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.16730430908502,
+          "matched_ml": 59.102072613313794,
+          "excess_ml": 0.43517025187611585,
+          "coverage": 0.9988975043474947
+        },
+        "fill": {
+          "requested_ml": 59.16735157370567,
+          "matched_ml": 58.92113223671913,
+          "excess_ml": 0.6167152896523476,
+          "coverage": 0.9958385945891152
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.9971631062220556,
+          0.9818140902681941
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600326,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.936480371281505,
+          "matched_ml": 42.91385039687157,
+          "excess_ml": 0.7913140580058098,
+          "coverage": 0.9994729429563334
+        },
+        "fill": {
+          "requested_ml": 42.93637443333864,
+          "matched_ml": 42.877130676060915,
+          "excess_ml": 0.8285357616841793,
+          "coverage": 0.9986201965568913
+        },
+        "pass_cells": [
+          17,
+          16
+        ],
+        "pass_error_reduction": [
+          0.9756238137619696,
+          0.9861206388949464
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600327,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.407659702003,
+          "matched_ml": 47.34934330917895,
+          "excess_ml": 0.20240992307662964,
+          "coverage": 0.9987698951352878
+        },
+        "fill": {
+          "requested_ml": 47.4076303653419,
+          "matched_ml": 47.26915806531906,
+          "excess_ml": 0.2830564044415951,
+          "coverage": 0.997079113658377
+        },
+        "pass_cells": [
+          25,
+          8
+        ],
+        "pass_error_reduction": [
+          0.9954566560902863,
+          0.9925827366255313
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600328,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.45092515461147,
+          "matched_ml": 48.348224023357034,
+          "excess_ml": 0.7169586606323719,
+          "coverage": 0.9978803060844204
+        },
+        "fill": {
+          "requested_ml": 48.450842034071684,
+          "matched_ml": 47.73334879428148,
+          "excess_ml": 1.332415733486414,
+          "coverage": 0.9851913153689745
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.9740801479419344,
+          0.9829319945622802
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600329,
+        "family": 4,
+        "cut": {
+          "requested_ml": 33.025972777977586,
+          "matched_ml": 33.01286092028022,
+          "excess_ml": 0.16447436064481735,
+          "coverage": 0.9996029834522812
+        },
+        "fill": {
+          "requested_ml": 33.02599722519517,
+          "matched_ml": 32.893222756683826,
+          "excess_ml": 0.2846927382051945,
+          "coverage": 0.9959796984295133
+        },
+        "pass_cells": [
+          18,
+          10
+        ],
+        "pass_error_reduction": [
+          0.9947231113657591,
+          0.9890227457718436
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600330,
+        "family": 4,
+        "cut": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 61.965788714587696,
+          "excess_ml": 0.9725331328809262,
+          "coverage": 0.9980842736867682
+        },
+        "fill": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 61.89718656241894,
+          "excess_ml": 1.041643787175417,
+          "coverage": 0.9969792973661072
+        },
+        "pass_cells": [
+          22,
+          24
+        ],
+        "pass_error_reduction": [
+          0.9940087054408915,
+          0.9716721740232162
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600331,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.59684773348272,
+          "matched_ml": 49.56910340115428,
+          "excess_ml": 0.19746669568121433,
+          "coverage": 0.9994406029093315
+        },
+        "fill": {
+          "requested_ml": 49.59688847884536,
+          "matched_ml": 49.451401457190514,
+          "excess_ml": 0.3156526945531368,
+          "coverage": 0.9970666098999961
+        },
+        "pass_cells": [
+          24,
+          18
+        ],
+        "pass_error_reduction": [
+          0.9973429718058459,
+          0.9887602044424921
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600332,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.78962589241564,
+          "matched_ml": 46.69794719666243,
+          "excess_ml": 0.17056334763765335,
+          "coverage": 0.9980406191756265
+        },
+        "fill": {
+          "requested_ml": 46.78956884890795,
+          "matched_ml": 46.72159254550934,
+          "excess_ml": 0.1474427990615368,
+          "coverage": 0.9985471910711955
+        },
+        "pass_cells": [
+          25,
+          12
+        ],
+        "pass_error_reduction": [
+          0.9952656094318346,
+          0.9961580981961248
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600333,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.778214724734426,
+          "matched_ml": 48.70870150625706,
+          "excess_ml": 1.035800902172923,
+          "coverage": 0.9985749126147883
+        },
+        "fill": {
+          "requested_ml": 48.778226133435965,
+          "matched_ml": 48.666046001017094,
+          "excess_ml": 1.0789306834340096,
+          "coverage": 0.997700200656908
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.9766728868877209,
+          0.9775409411015813
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600334,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.87911085784435,
+          "matched_ml": 46.798104187473655,
+          "excess_ml": 1.2020664289593697,
+          "coverage": 0.9982720092406117
+        },
+        "fill": {
+          "requested_ml": 46.87908152118325,
+          "matched_ml": 46.71051632612944,
+          "excess_ml": 1.290281768888235,
+          "coverage": 0.9964042555958003
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          0.9958834682220403,
+          0.955118514716953
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600335,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.22988218441606,
+          "matched_ml": 66.14434951916337,
+          "excess_ml": 0.7094338070601225,
+          "coverage": 0.9987085487331153
+        },
+        "fill": {
+          "requested_ml": 66.22981047257781,
+          "matched_ml": 65.67624723538758,
+          "excess_ml": 1.1780168861150742,
+          "coverage": 0.9916417813483034
+        },
+        "pass_cells": [
+          22,
+          23
+        ],
+        "pass_error_reduction": [
+          0.9906362986552774,
+          0.9755271722864511
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600336,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.050368988886476,
+          "matched_ml": 40.04977084696293,
+          "excess_ml": 0.18789805471897125,
+          "coverage": 0.9999850652581075
+        },
+        "fill": {
+          "requested_ml": 40.05030216649175,
+          "matched_ml": 39.99843494966626,
+          "excess_ml": 0.2396870404481888,
+          "coverage": 0.998704948177173
+        },
+        "pass_cells": [
+          19,
+          16
+        ],
+        "pass_error_reduction": [
+          0.993915958949431,
+          0.9953488666194453
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600337,
+        "family": 4,
+        "cut": {
+          "requested_ml": 56.04535224847496,
+          "matched_ml": 56.002171942964196,
+          "excess_ml": 2.463674871250987,
+          "coverage": 0.9992295470761013
+        },
+        "fill": {
+          "requested_ml": 56.045304983854294,
+          "matched_ml": 55.69311836734414,
+          "excess_ml": 2.773210871964693,
+          "coverage": 0.9937160371129818
+        },
+        "pass_cells": [
+          28,
+          9
+        ],
+        "pass_error_reduction": [
+          0.9441046694274929,
+          0.9818525743151109
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600338,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.04791973158717,
+          "matched_ml": 44.989965157583356,
+          "excess_ml": 0.18363934941589832,
+          "coverage": 0.9987134905596278
+        },
+        "fill": {
+          "requested_ml": 45.04812508821488,
+          "matched_ml": 44.898612424731255,
+          "excess_ml": 0.2756374888122082,
+          "coverage": 0.996681045810656
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          0.9962673198111736,
+          0.9919092156186889
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600339,
+        "family": 4,
+        "cut": {
+          "requested_ml": 61.511106323450804,
+          "matched_ml": 61.46666780114173,
+          "excess_ml": 0.5162421148270369,
+          "coverage": 0.9992775528686576
+        },
+        "fill": {
+          "requested_ml": 61.511093284934766,
+          "matched_ml": 61.06054410338401,
+          "excess_ml": 0.9228531271219255,
+          "coverage": 0.9926753182639154
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.9911598917951675,
+          0.9825999027081054
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600340,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.239990551024675,
+          "matched_ml": 42.19877906143665,
+          "excess_ml": 0.566710950806737,
+          "coverage": 0.9990243489865784
+        },
+        "fill": {
+          "requested_ml": 42.23986668512225,
+          "matched_ml": 42.16544609516859,
+          "excess_ml": 0.6005149334669113,
+          "coverage": 0.9982381433514355
+        },
+        "pass_cells": [
+          23,
+          9
+        ],
+        "pass_error_reduction": [
+          0.9850601896169118,
+          0.9859283409226824
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600341,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.97880824096501,
+          "matched_ml": 46.91120353527367,
+          "excess_ml": 0.624429201707244,
+          "coverage": 0.998560953156909
+        },
+        "fill": {
+          "requested_ml": 46.97874467819929,
+          "matched_ml": 46.78045166656375,
+          "excess_ml": 0.7557938806712627,
+          "coverage": 0.995779090884743
+        },
+        "pass_cells": [
+          21,
+          18
+        ],
+        "pass_error_reduction": [
+          0.9920922946540943,
+          0.9746908947824408
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600342,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.33753909915686,
+          "matched_ml": 73.02162726409733,
+          "excess_ml": 1.1081190314143896,
+          "coverage": 0.9956923583891684
+        },
+        "fill": {
+          "requested_ml": 73.33756843581796,
+          "matched_ml": 72.9784551076591,
+          "excess_ml": 1.1519137769937515,
+          "coverage": 0.995103282862819
+        },
+        "pass_cells": [
+          23,
+          27
+        ],
+        "pass_error_reduction": [
+          0.9966300531779555,
+          0.9740326544512882
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600343,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.96579337865114,
+          "matched_ml": 44.8317020200193,
+          "excess_ml": 0.4508832935243845,
+          "coverage": 0.997017925214781
+        },
+        "fill": {
+          "requested_ml": 44.96576730161905,
+          "matched_ml": 44.839782640337944,
+          "excess_ml": 0.44340407475829124,
+          "coverage": 0.9971982094637453
+        },
+        "pass_cells": [
+          21,
+          17
+        ],
+        "pass_error_reduction": [
+          0.9958865674358476,
+          0.9811298988555758
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600344,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.84276317432523,
+          "matched_ml": 43.75659814104438,
+          "excess_ml": 0.5514640361070633,
+          "coverage": 0.9980346805939615
+        },
+        "fill": {
+          "requested_ml": 43.84280554950237,
+          "matched_ml": 43.67949813604355,
+          "excess_ml": 0.6291670724749565,
+          "coverage": 0.9962751605100993
+        },
+        "pass_cells": [
+          21,
+          15
+        ],
+        "pass_error_reduction": [
+          0.9965678866811735,
+          0.972765549148472
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600345,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.84507033787668,
+          "matched_ml": 66.69516651891172,
+          "excess_ml": 1.5449239872395992,
+          "coverage": 0.9977574439190916
+        },
+        "fill": {
+          "requested_ml": 66.84519909322262,
+          "matched_ml": 66.57448690384626,
+          "excess_ml": 1.6662604175508025,
+          "coverage": 0.9959501625689107
+        },
+        "pass_cells": [
+          26,
+          24
+        ],
+        "pass_error_reduction": [
+          0.9959091947899033,
+          0.9485701546003175
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600346,
+        "family": 4,
+        "cut": {
+          "requested_ml": 51.068444736301906,
+          "matched_ml": 50.984584260731936,
+          "excess_ml": 0.8057525847107172,
+          "coverage": 0.9983578807617308
+        },
+        "fill": {
+          "requested_ml": 51.06848385185003,
+          "matched_ml": 50.96045322716236,
+          "excess_ml": 0.8304589428007603,
+          "coverage": 0.9978845930691604
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.984892151056588,
+          0.9801758778848314
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      },
+      {
+        "case_id": 600347,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.49007118679583,
+          "matched_ml": 55.37804588675499,
+          "excess_ml": 1.1600498110055923,
+          "coverage": 0.9979811649607777
+        },
+        "fill": {
+          "requested_ml": 55.49010541290045,
+          "matched_ml": 55.33343134447932,
+          "excess_ml": 1.2052967213094234,
+          "coverage": 0.9971765404434662
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.972030210968552,
+          0.9826147267065883
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": true
+      }
+    ]
+  },
+  "zero": {
+    "resolved": 48,
+    "volume_coverage": {
+      "cut": 0.0,
+      "fill": 4.905590488559376e-07
+    },
+    "success_count": 0,
+    "invalid_count": 0,
+    "cases": [
+      {
+        "case_id": 600300,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.51429436914623,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 49.51434163376689,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 5.266561410048086e-07
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          1.370479354445564e-07,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600301,
+        "family": 4,
+        "cut": {
+          "requested_ml": 64.59819176234305,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 64.59827488288283,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 3.532200065628277e-07
+        },
+        "pass_cells": [
+          27,
+          22
+        ],
+        "pass_error_reduction": [
+          -1.4189323516156094e-07,
+          -1.146847681265939e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600302,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.98979728668928,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 44.989865738898516,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.52072652775732e-07
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          2.6813962916705236e-07,
+          -1.6642294031754545e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600303,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.00769102014602,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 45.00764375552535,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 4.345433894109163e-07
+        },
+        "pass_cells": [
+          21,
+          14
+        ],
+        "pass_error_reduction": [
+          -1.1702875468699858e-07,
+          -1.0197427813274373e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600304,
+        "family": 4,
+        "cut": {
+          "requested_ml": 50.94946827739478,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 50.94951717182994,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 5.118209854921143e-07
+        },
+        "pass_cells": [
+          23,
+          20
+        ],
+        "pass_error_reduction": [
+          1.1078185824242581e-07,
+          8.312706389901336e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600305,
+        "family": 4,
+        "cut": {
+          "requested_ml": 52.85082454793155,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 52.8507512062788,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 3.7005669021789677e-07
+        },
+        "pass_cells": [
+          22,
+          18
+        ],
+        "pass_error_reduction": [
+          -1.7617134040470717e-07,
+          6.743932801089869e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600306,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.24628084152937,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 40.24634929373861,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 6.479353418842979e-07
+        },
+        "pass_cells": [
+          18,
+          15
+        ],
+        "pass_error_reduction": [
+          1.5942804865165527e-07,
+          -8.624983549587739e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600307,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.05331508256495,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 59.053339529782534,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 4.415843760382408e-07
+        },
+        "pass_cells": [
+          23,
+          17
+        ],
+        "pass_error_reduction": [
+          -4.461696034852025e-08,
+          3.046618364255238e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600308,
+        "family": 4,
+        "cut": {
+          "requested_ml": 68.30787449143827,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 68.30793153494596,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 3.3403738870947897e-07
+        },
+        "pass_cells": [
+          24,
+          25
+        ],
+        "pass_error_reduction": [
+          -9.56701255994119e-08,
+          4.8988370582314644e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600309,
+        "family": 4,
+        "cut": {
+          "requested_ml": 60.03474700264633,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 60.0347681902349,
+          "matched_ml": 4.237517714500427e-05,
+          "excess_ml": 0.0005150213837623596,
+          "coverage": 7.058439371453575e-07
+        },
+        "pass_cells": [
+          23,
+          22
+        ],
+        "pass_error_reduction": [
+          1.736606214386427e-07,
+          1.0796617633257455e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600310,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.60400019586086,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 47.60394152253866,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.16265379758476e-07
+        },
+        "pass_cells": [
+          17,
+          18
+        ],
+        "pass_error_reduction": [
+          3.2975390962253215e-07,
+          -1.8262969958549036e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600311,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.085794197395444,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 43.08582190424204,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 5.295803136537758e-07
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          -6.793057849563411e-08,
+          9.003931522588715e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600312,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.57811067812145,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 39.57804385572672,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 6.588762240067153e-07
+        },
+        "pass_cells": [
+          23,
+          14
+        ],
+        "pass_error_reduction": [
+          0.0,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600313,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.5118911433965,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 55.51197426393628,
+          "matched_ml": 9.778887033462524e-06,
+          "excess_ml": 0.0005476176738739014,
+          "coverage": 1.7615815620190332e-07
+        },
+        "pass_cells": [
+          17,
+          22
+        ],
+        "pass_error_reduction": [
+          9.126073929888179e-08,
+          -2.2246105646495096e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600314,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.23037583567202,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 45.23037746548653,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 4.3240351203897857e-07
+        },
+        "pass_cells": [
+          20,
+          15
+        ],
+        "pass_error_reduction": [
+          6.755840842309624e-08,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600315,
+        "family": 4,
+        "cut": {
+          "requested_ml": 65.86124259047212,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 65.86107145994902,
+          "matched_ml": 1.6298145055770874e-05,
+          "excess_ml": 0.000541098415851593,
+          "coverage": 2.474624948317458e-07
+        },
+        "pass_cells": [
+          29,
+          21
+        ],
+        "pass_error_reduction": [
+          0.0,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600316,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.881707195192575,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 42.881677858531475,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.841304390460302e-07
+        },
+        "pass_cells": [
+          22,
+          8
+        ],
+        "pass_error_reduction": [
+          1.6249450296434986e-07,
+          3.0183599286637275e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600317,
+        "family": 4,
+        "cut": {
+          "requested_ml": 34.90981995128095,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 34.90979224443436,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 6.536103944221263e-07
+        },
+        "pass_cells": [
+          15,
+          13
+        ],
+        "pass_error_reduction": [
+          -9.058704564246511e-08,
+          -1.0453063481463687e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600318,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.791759587824345,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 59.79172047227621,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 4.3613115466922557e-07
+        },
+        "pass_cells": [
+          25,
+          24
+        ],
+        "pass_error_reduction": [
+          1.1597212457026274e-07,
+          -1.0754473356300309e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600319,
+        "family": 4,
+        "cut": {
+          "requested_ml": 54.28550625219942,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 54.28547691553831,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 3.6027636079083546e-07
+        },
+        "pass_cells": [
+          23,
+          21
+        ],
+        "pass_error_reduction": [
+          -1.1820825940311863e-07,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600320,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.07651126757264,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 73.07660905644298,
+          "matched_ml": 3.91155481338501e-05,
+          "excess_ml": 0.0005182810127735138,
+          "coverage": 5.352676956266265e-07
+        },
+        "pass_cells": [
+          25,
+          27
+        ],
+        "pass_error_reduction": [
+          2.3929148473822437e-07,
+          -4.379542839494377e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600321,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.01878966018558,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 44.01877988129854,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 5.924069717414469e-07
+        },
+        "pass_cells": [
+          18,
+          14
+        ],
+        "pass_error_reduction": [
+          -1.255851009851483e-07,
+          9.91439809139294e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600322,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.979773884639144,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 48.97980811074376,
+          "matched_ml": 1.6298145055770874e-05,
+          "excess_ml": 0.000541098415851593,
+          "coverage": 3.327523255893659e-07
+        },
+        "pass_cells": [
+          19,
+          17
+        ],
+        "pass_error_reduction": [
+          5.331219332660453e-08,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600323,
+        "family": 4,
+        "cut": {
+          "requested_ml": 39.30990677326918,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 39.309874176979065,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 5.804496594253084e-07
+        },
+        "pass_cells": [
+          21,
+          12
+        ],
+        "pass_error_reduction": [
+          -1.3241488172610616e-07,
+          1.212544427087181e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600324,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.45520795322955,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 43.45518350601196,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.751015352709047e-07
+        },
+        "pass_cells": [
+          19,
+          14
+        ],
+        "pass_error_reduction": [
+          1.3711509094793684e-07,
+          -8.847461541172663e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600325,
+        "family": 4,
+        "cut": {
+          "requested_ml": 59.16730430908502,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 59.16735157370567,
+          "matched_ml": 3.585591912269592e-05,
+          "excess_ml": 0.000521540641784668,
+          "coverage": 6.060085193779487e-07
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.0,
+          -1.1531398880215704e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600326,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.936480371281505,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 42.93637443333864,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.832589264362444e-07
+        },
+        "pass_cells": [
+          17,
+          16
+        ],
+        "pass_error_reduction": [
+          1.5769199468440576e-07,
+          1.517280477925098e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600327,
+        "family": 4,
+        "cut": {
+          "requested_ml": 47.407659702003,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 47.4076303653419,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 4.81302332604252e-07
+        },
+        "pass_cells": [
+          25,
+          8
+        ],
+        "pass_error_reduction": [
+          9.99547654645383e-08,
+          -1.1764937024594246e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600328,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.45092515461147,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 48.450842034071684,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 4.709392472897278e-07
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          0.0,
+          -2.4099806950061975e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600329,
+        "family": 4,
+        "cut": {
+          "requested_ml": 33.025972777977586,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 33.02599722519517,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 5.921932934701708e-07
+        },
+        "pass_cells": [
+          18,
+          10
+        ],
+        "pass_error_reduction": [
+          0.0,
+          1.7065963275886276e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600330,
+        "family": 4,
+        "cut": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 62.08472605794669,
+          "matched_ml": 3.259629011154175e-05,
+          "excess_ml": 0.0005248002707958221,
+          "coverage": 5.250291364919296e-07
+        },
+        "pass_cells": [
+          22,
+          24
+        ],
+        "pass_error_reduction": [
+          6.025277121679551e-08,
+          9.536960987599485e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600331,
+        "family": 4,
+        "cut": {
+          "requested_ml": 49.59684773348272,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 49.59688847884536,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 3.9433469854196716e-07
+        },
+        "pass_cells": [
+          24,
+          18
+        ],
+        "pass_error_reduction": [
+          6.286889697726394e-08,
+          -1.4890203359207987e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600332,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.78962589241564,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 46.78956884890795,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 4.876600413173453e-07
+        },
+        "pass_cells": [
+          25,
+          12
+        ],
+        "pass_error_reduction": [
+          1.6276001935100481e-07,
+          -3.047918923915205e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600333,
+        "family": 4,
+        "cut": {
+          "requested_ml": 48.778214724734426,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 48.778226133435965,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.014294373914963e-07
+        },
+        "pass_cells": [
+          24,
+          12
+        ],
+        "pass_error_reduction": [
+          1.0482929702071431e-07,
+          2.0379670195858068e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600334,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.87911085784435,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 46.87908152118325,
+          "matched_ml": 3.259629011154175e-05,
+          "excess_ml": 0.0005248002707958221,
+          "coverage": 6.953269785546558e-07
+        },
+        "pass_cells": [
+          21,
+          22
+        ],
+        "pass_error_reduction": [
+          2.971635074677792e-07,
+          6.845556110857132e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600335,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.22988218441606,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 66.22981047257781,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 3.4451862258501675e-07
+        },
+        "pass_cells": [
+          22,
+          23
+        ],
+        "pass_error_reduction": [
+          -1.5682140164230418e-07,
+          9.825771385418847e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600336,
+        "family": 4,
+        "cut": {
+          "requested_ml": 40.050368988886476,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 40.05030216649175,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 6.511069999129958e-07
+        },
+        "pass_cells": [
+          19,
+          16
+        ],
+        "pass_error_reduction": [
+          4.1433413811020614e-07,
+          -1.653119148237181e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600337,
+        "family": 4,
+        "cut": {
+          "requested_ml": 56.04535224847496,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 56.045304983854294,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 4.071242557186999e-07
+        },
+        "pass_cells": [
+          28,
+          9
+        ],
+        "pass_error_reduction": [
+          -1.0998723709576552e-07,
+          1.5563496225112772e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600338,
+        "family": 4,
+        "cut": {
+          "requested_ml": 45.04791973158717,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 45.04812508821488,
+          "matched_ml": 2.9336661100387573e-05,
+          "excess_ml": 0.0005280598998069764,
+          "coverage": 6.51229347346631e-07
+        },
+        "pass_cells": [
+          20,
+          16
+        ],
+        "pass_error_reduction": [
+          1.255178159187409e-07,
+          1.8506651988658973e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600339,
+        "family": 4,
+        "cut": {
+          "requested_ml": 61.511106323450804,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 61.511093284934766,
+          "matched_ml": 3.585591912269592e-05,
+          "excess_ml": 0.000521540641784668,
+          "coverage": 5.82917929235989e-07
+        },
+        "pass_cells": [
+          22,
+          25
+        ],
+        "pass_error_reduction": [
+          0.0,
+          1.0064331712467123e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600340,
+        "family": 4,
+        "cut": {
+          "requested_ml": 42.239990551024675,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 42.23986668512225,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 6.173559278400437e-07
+        },
+        "pass_cells": [
+          23,
+          9
+        ],
+        "pass_error_reduction": [
+          2.165546911792049e-07,
+          -1.454525249133809e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600341,
+        "family": 4,
+        "cut": {
+          "requested_ml": 46.97880824096501,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 46.97874467819929,
+          "matched_ml": 1.30385160446167e-05,
+          "excess_ml": 0.0005443580448627472,
+          "coverage": 2.7754075026758396e-07
+        },
+        "pass_cells": [
+          21,
+          18
+        ],
+        "pass_error_reduction": [
+          -2.052847478672959e-07,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600342,
+        "family": 4,
+        "cut": {
+          "requested_ml": 73.33753909915686,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 73.33756843581796,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 3.555753571521116e-07
+        },
+        "pass_cells": [
+          23,
+          27
+        ],
+        "pass_error_reduction": [
+          -9.401835265876457e-08,
+          4.402916620183106e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600343,
+        "family": 4,
+        "cut": {
+          "requested_ml": 44.96579337865114,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 44.96576730161905,
+          "matched_ml": 1.955777406692505e-05,
+          "excess_ml": 0.0005378387868404388,
+          "coverage": 4.3494807807318e-07
+        },
+        "pass_cells": [
+          21,
+          17
+        ],
+        "pass_error_reduction": [
+          1.5543796416661593e-07,
+          -1.4330516084903877e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600344,
+        "family": 4,
+        "cut": {
+          "requested_ml": 43.84276317432523,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 43.84280554950237,
+          "matched_ml": 2.2817403078079224e-05,
+          "excess_ml": 0.0005345791578292848,
+          "coverage": 5.204366552755475e-07
+        },
+        "pass_cells": [
+          21,
+          15
+        ],
+        "pass_error_reduction": [
+          -7.673642432592942e-08,
+          0.0
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600345,
+        "family": 4,
+        "cut": {
+          "requested_ml": 66.84507033787668,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 66.84519909322262,
+          "matched_ml": 3.259629011154175e-05,
+          "excess_ml": 0.0005248002707958221,
+          "coverage": 4.876384625032355e-07
+        },
+        "pass_cells": [
+          26,
+          24
+        ],
+        "pass_error_reduction": [
+          1.412034520420491e-07,
+          5.240830847075273e-08
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600346,
+        "family": 4,
+        "cut": {
+          "requested_ml": 51.068444736301906,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 51.06848385185003,
+          "matched_ml": 2.60770320892334e-05,
+          "excess_ml": 0.0005313195288181305,
+          "coverage": 5.106286719786517e-07
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          5.0815395225001225e-08,
+          1.8251315037076665e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      },
+      {
+        "case_id": 600347,
+        "family": 4,
+        "cut": {
+          "requested_ml": 55.49007118679583,
+          "matched_ml": 0.0,
+          "excess_ml": 0.0,
+          "coverage": 0.0
+        },
+        "fill": {
+          "requested_ml": 55.49010541290045,
+          "matched_ml": 1.6298145055770874e-05,
+          "excess_ml": 0.000541098415851593,
+          "coverage": 2.9371263461290613e-07
+        },
+        "pass_cells": [
+          23,
+          18
+        ],
+        "pass_error_reduction": [
+          0.0,
+          -1.927032899917691e-07
+        ],
+        "both_passes_resolved": true,
+        "both_passes_improved_55pct": false
+      }
+    ]
+  }
+}

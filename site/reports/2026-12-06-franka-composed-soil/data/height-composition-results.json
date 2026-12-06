@@ -1,0 +1,481 @@
+{
+  "local": {
+    "fit": {
+      "updates": 96000,
+      "anneal": true,
+      "training_cases": 768,
+      "loss": 0.001049372018314898,
+      "seed": 42,
+      "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905"
+    },
+    "blocks": {
+      "validation": {
+        "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 48,
+          "successes": 46,
+          "invalid": 0,
+          "initial_mae_mm": 0.2649913728237152,
+          "final_mae_mm": 0.07504452764987946,
+          "mean_relative_improvement": 0.712596595287323
+        },
+        "shuffled": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2649913728237152,
+          "final_mae_mm": 0.33810561895370483,
+          "mean_relative_improvement": -0.32385385036468506
+        },
+        "zero": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2649913728237152,
+          "final_mae_mm": 0.2649913728237152,
+          "mean_relative_improvement": -6.95387569749073e-08
+        },
+        "teacher": {
+          "cases": 48,
+          "successes": 48,
+          "invalid": 0,
+          "initial_mae_mm": 0.2649913728237152,
+          "final_mae_mm": 0.004523132927715778,
+          "mean_relative_improvement": 0.9827709197998047
+        },
+        "target_removed_volume_overlap": 0.9344074726104736,
+        "target_deposited_volume_overlap": 0.856715202331543,
+        "successes_by_family": {
+          "0": [
+            14,
+            16
+          ],
+          "1": [
+            16,
+            16
+          ],
+          "2": [
+            16,
+            16
+          ]
+        },
+        "failed_ids": [
+          100003,
+          100045
+        ]
+      },
+      "heldout": {
+        "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 48,
+          "successes": 45,
+          "invalid": 0,
+          "initial_mae_mm": 0.2665126323699951,
+          "final_mae_mm": 0.08240195363759995,
+          "mean_relative_improvement": 0.6884147524833679
+        },
+        "shuffled": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2665126323699951,
+          "final_mae_mm": 0.3608860671520233,
+          "mean_relative_improvement": -0.38700050115585327
+        },
+        "zero": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2665126323699951,
+          "final_mae_mm": 0.2665126323699951,
+          "mean_relative_improvement": -6.705522537231445e-08
+        },
+        "teacher": {
+          "cases": 48,
+          "successes": 48,
+          "invalid": 0,
+          "initial_mae_mm": 0.2665126323699951,
+          "final_mae_mm": 0.004296179860830307,
+          "mean_relative_improvement": 0.9838685989379883
+        },
+        "target_removed_volume_overlap": 0.9263057112693787,
+        "target_deposited_volume_overlap": 0.847322940826416,
+        "successes_by_family": {
+          "0": [
+            16,
+            16
+          ],
+          "1": [
+            15,
+            16
+          ],
+          "2": [
+            14,
+            16
+          ]
+        },
+        "failed_ids": [
+          200001,
+          200011,
+          200047
+        ]
+      },
+      "parallel": {
+        "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 12,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2814266085624695,
+          "final_mae_mm": 0.38774144649505615,
+          "mean_relative_improvement": -0.3779119849205017
+        },
+        "shuffled": {
+          "cases": 12,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2814266085624695,
+          "final_mae_mm": 0.4010220766067505,
+          "mean_relative_improvement": -0.4239901900291443
+        },
+        "zero": {
+          "cases": 12,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2814266085624695,
+          "final_mae_mm": 0.2814266085624695,
+          "mean_relative_improvement": -6.95387569749073e-08
+        },
+        "teacher": {
+          "cases": 12,
+          "successes": 12,
+          "invalid": 0,
+          "initial_mae_mm": 0.2814266085624695,
+          "final_mae_mm": 0.009664677083492279,
+          "mean_relative_improvement": 0.9662198424339294
+        },
+        "target_removed_volume_overlap": 0.32409343123435974,
+        "target_deposited_volume_overlap": 0.3360348641872406,
+        "successes_by_family": {
+          "3": [
+            0,
+            12
+          ]
+        },
+        "failed_ids": [
+          300000,
+          300001,
+          300002,
+          300003,
+          300004,
+          300005,
+          300006,
+          300007,
+          300008,
+          300009,
+          300010,
+          300011
+        ]
+      }
+    }
+  },
+  "broad": {
+    "fit": {
+      "training_cases": 3072,
+      "updates": 160000,
+      "actor_hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "max_folding_error_rad": 2.144157886505127e-05,
+      "seed": 42,
+      "flat_state_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+      "joint_loss": 0.0004917110200040042,
+      "waypoint_loss": 0.0029075269121676683,
+      "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07"
+    },
+    "blocks": {
+      "validation": {
+        "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 48,
+          "successes": 29,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.10968576371669769,
+          "mean_relative_improvement": 0.575304388999939
+        },
+        "shuffled": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.3984778821468353,
+          "mean_relative_improvement": -0.5630303025245667
+        },
+        "zero": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.2624393105506897,
+          "mean_relative_improvement": -5.21540641784668e-08
+        },
+        "teacher": {
+          "cases": 48,
+          "successes": 48,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.005376557819545269,
+          "mean_relative_improvement": 0.9796516299247742
+        },
+        "target_removed_volume_overlap": 0.8521186709403992,
+        "target_deposited_volume_overlap": 0.7437019348144531,
+        "successes_by_family": {
+          "4": [
+            29,
+            48
+          ]
+        },
+        "failed_ids": [
+          500000,
+          500003,
+          500006,
+          500010,
+          500012,
+          500018,
+          500021,
+          500025,
+          500027,
+          500029,
+          500033,
+          500034,
+          500035,
+          500037,
+          500038,
+          500039,
+          500040,
+          500041,
+          500045
+        ]
+      },
+      "heldout": {
+        "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 48,
+          "successes": 32,
+          "invalid": 0,
+          "initial_mae_mm": 0.25818490982055664,
+          "final_mae_mm": 0.10507412999868393,
+          "mean_relative_improvement": 0.5916498899459839
+        },
+        "shuffled": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.25818490982055664,
+          "final_mae_mm": 0.39986342191696167,
+          "mean_relative_improvement": -0.5737510919570923
+        },
+        "zero": {
+          "cases": 48,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.25818490982055664,
+          "final_mae_mm": 0.2581849694252014,
+          "mean_relative_improvement": -5.7121120278225135e-08
+        },
+        "teacher": {
+          "cases": 48,
+          "successes": 48,
+          "invalid": 0,
+          "initial_mae_mm": 0.25818490982055664,
+          "final_mae_mm": 0.005271944683045149,
+          "mean_relative_improvement": 0.9799584150314331
+        },
+        "target_removed_volume_overlap": 0.862601101398468,
+        "target_deposited_volume_overlap": 0.7439556121826172,
+        "successes_by_family": {
+          "4": [
+            32,
+            48
+          ]
+        },
+        "failed_ids": [
+          600003,
+          600004,
+          600005,
+          600006,
+          600008,
+          600016,
+          600022,
+          600025,
+          600026,
+          600033,
+          600040,
+          600041,
+          600042,
+          600043,
+          600044,
+          600045
+        ]
+      },
+      "parallel": {
+        "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07",
+        "model": "HeightField",
+        "whole_bed_only": false,
+        "policy": {
+          "cases": 24,
+          "successes": 11,
+          "invalid": 0,
+          "initial_mae_mm": 0.2746928930282593,
+          "final_mae_mm": 0.12820640206336975,
+          "mean_relative_improvement": 0.5380469560623169
+        },
+        "shuffled": {
+          "cases": 24,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2746928930282593,
+          "final_mae_mm": 0.393251895904541,
+          "mean_relative_improvement": -0.4457648694515228
+        },
+        "zero": {
+          "cases": 24,
+          "successes": 0,
+          "invalid": 0,
+          "initial_mae_mm": 0.2746928930282593,
+          "final_mae_mm": 0.2746928930282593,
+          "mean_relative_improvement": -4.967053968130131e-08
+        },
+        "teacher": {
+          "cases": 24,
+          "successes": 24,
+          "invalid": 0,
+          "initial_mae_mm": 0.2746928930282593,
+          "final_mae_mm": 0.008678714744746685,
+          "mean_relative_improvement": 0.9688193798065186
+        },
+        "target_removed_volume_overlap": 0.8545681834220886,
+        "target_deposited_volume_overlap": 0.7311533093452454,
+        "successes_by_family": {
+          "5": [
+            11,
+            24
+          ]
+        },
+        "failed_ids": [
+          700000,
+          700001,
+          700003,
+          700005,
+          700006,
+          700008,
+          700009,
+          700013,
+          700015,
+          700018,
+          700019,
+          700021,
+          700023
+        ]
+      }
+    },
+    "selection": {
+      "criterion": "max strict validation successes, then minimum final whole-bed MAE",
+      "candidates": {
+        "broad": {
+          "cases": 48,
+          "successes": 10,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.1347668617963791,
+          "mean_relative_improvement": 0.486296147108078
+        },
+        "broad-resolved": {
+          "cases": 48,
+          "successes": 29,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.1172231063246727,
+          "mean_relative_improvement": 0.5554572939872742
+        },
+        "broad-waypoints": {
+          "cases": 48,
+          "successes": 29,
+          "invalid": 0,
+          "initial_mae_mm": 0.2624393105506897,
+          "final_mae_mm": 0.10968576371669769,
+          "mean_relative_improvement": 0.575304388999939
+        }
+      },
+      "selected": "broad-waypoints"
+    },
+    "retention": {
+      "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07",
+      "model": "HeightField",
+      "whole_bed_only": false,
+      "policy": {
+        "cases": 48,
+        "successes": 44,
+        "invalid": 0,
+        "initial_mae_mm": 0.2665126323699951,
+        "final_mae_mm": 0.09305884689092636,
+        "mean_relative_improvement": 0.6484867930412292
+      }
+    }
+  },
+  "prior_on_local": {
+    "checkpoint_sha256": "c5ed41d294faf759ca3095dcbd5118413066b6d0be4e5f70ed86730873522c66",
+    "model": "HeightField",
+    "whole_bed_only": false,
+    "policy": {
+      "cases": 48,
+      "successes": 0,
+      "invalid": 0,
+      "initial_mae_mm": 0.2665126323699951,
+      "final_mae_mm": 0.4048885107040405,
+      "mean_relative_improvement": -0.5125395655632019
+    }
+  },
+  "local_on_broad": {
+    "heldout": {
+      "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+      "model": "HeightField",
+      "whole_bed_only": false,
+      "policy": {
+        "cases": 48,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.25818490982055664,
+        "final_mae_mm": 0.4405634105205536,
+        "mean_relative_improvement": -0.6839095950126648
+      }
+    },
+    "parallel": {
+      "checkpoint_sha256": "ea87df73fbd54c5571349b73c898a0d0748d68de3d7446f9c927d4944189e905",
+      "model": "HeightField",
+      "whole_bed_only": false,
+      "policy": {
+        "cases": 24,
+        "successes": 0,
+        "invalid": 0,
+        "initial_mae_mm": 0.2746928930282593,
+        "final_mae_mm": 0.3770367503166199,
+        "mean_relative_improvement": -0.33851179480552673
+      }
+    }
+  }
+}
