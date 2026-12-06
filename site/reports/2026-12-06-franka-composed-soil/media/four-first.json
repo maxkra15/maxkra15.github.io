@@ -1,0 +1,55 @@
+{
+  "title": "Interpolated demonstration policy \u00b7 First held-out sequence",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "6edb3a7cefa1d0948e3a7108294b3fabe7cc19f73366af81650d9cd2ad839e46",
+  "targets_sha256": "55116f367d067461690329cc95f1a5dd78cb1ff0768f585d71f98ba1c5902d5c",
+  "checkpoint_sha256": "a66da2c3ae62154814b4cfad3b07b7d5bb512fc6e5f29b6a0e05954cf31fc899",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 36 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 267000,
+      "family": "First half \u00b7 Passes 1 and 2",
+      "controls": 238,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.21475085616111755,
+      "terminal_mae_mm": 0.14844895899295807,
+      "crop_center_xy_m": [
+        0.543343722820282,
+        -0.0073847477324306965
+      ],
+      "pass_progress_at_end": [
+        0.38652700185775757,
+        0.5868893265724182
+      ]
+    },
+    {
+      "case_id": 289001,
+      "family": "Second half \u00b7 Passes 3 and 4",
+      "controls": 238,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.377366304397583,
+      "terminal_mae_mm": 0.2259424775838852,
+      "crop_center_xy_m": [
+        0.543343722820282,
+        -0.0073847477324306965
+      ],
+      "pass_progress_at_end": [
+        0.6629902124404907,
+        0.8166629076004028
+      ]
+    }
+  ],
+  "continuous_physics": true,
+  "controller": "Interpolated demonstration policy",
+  "physical_resets_between_halves": 0,
+  "frames": 249,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 16.6
+}

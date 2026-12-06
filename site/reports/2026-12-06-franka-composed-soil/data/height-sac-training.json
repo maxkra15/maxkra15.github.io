@@ -1,0 +1,80 @@
+{
+  "job": "franka-soil-generalist-height-sac-1",
+  "windows": 200,
+  "gpus": 8,
+  "episode_windows": [
+    {
+      "_step": 24,
+      "Soil/completed_episodes": 1865,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 1
+    },
+    {
+      "_step": 49,
+      "Soil/completed_episodes": 6754,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.06736748593426117
+    },
+    {
+      "_step": 74,
+      "Soil/completed_episodes": 7843,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.19801096519189085
+    },
+    {
+      "_step": 99,
+      "Soil/completed_episodes": 8135,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.21745543945912724
+    },
+    {
+      "_step": 124,
+      "Soil/completed_episodes": 8219,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.22216814697651782
+    },
+    {
+      "_step": 149,
+      "Soil/completed_episodes": 8156,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.21101029916625796
+    },
+    {
+      "_step": 174,
+      "Soil/completed_episodes": 6344,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.25740857503152587
+    },
+    {
+      "_step": 199,
+      "Soil/completed_episodes": 5565,
+      "Soil/invalid_rate": 0,
+      "Soil/success_rate": 0.1958670260557053
+    }
+  ],
+  "episodes": 52881,
+  "successes": 11912,
+  "invalid": 0,
+  "median_aggregate_rate": 947250,
+  "median_per_gpu_rate": 118406.25,
+  "initial_optimizer_window": 0,
+  "optimizer_windows": 200,
+  "terminal_summary": {
+    "Capture/actor_graphs": 1,
+    "Capture/learner_graphs": 1,
+    "Capture/replay_graph": 1,
+    "Loss/actor": 1.1908189058303833,
+    "Loss/alpha": -0.008265366777777672,
+    "Loss/critic": 4.331779479980469,
+    "Performance/collection_time": 0.06927776336669922,
+    "Performance/learning_time": 0.006884336471557617,
+    "Performance/steps_per_second": 860480,
+    "Soil/completed_episodes": 5565,
+    "Soil/final_mae_mm": 0.3576865641107349,
+    "Soil/initial_mae_mm": 0.18522038897641693,
+    "Soil/invalid_rate": 0,
+    "Soil/relative_improvement": -1.6844533812324956,
+    "Soil/success_rate": 0.1958670260557053
+  },
+  "url": "https://wandb.ai/nvidia-isaac/franka_sandshape/runs/franka-soil-generalist-height-sac-1"
+}

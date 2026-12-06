@@ -1,0 +1,589 @@
+{
+  "definition": "Sum of matched cut or fill volume across all cells and cases divided by summed requested cut or fill. Only the same sign in the same cell earns mass coverage. All maps in metres; 56 x 70 cm/28 x 32 grid. Each condition uses its measured rollout reset and frozen target. All source artifacts validated by case ID, native target, reference and endpoint MAE.",
+  "panels": {
+    "primary-paired": {
+      "heldout": {
+        "native": {
+          "cases": 48,
+          "strict_successes": 46,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.048200281872552646,
+          "cut": {
+            "matched_ml": 1624.0901928395033,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 359.48852612636983,
+            "coverage": 0.9504401599230555
+          },
+          "fill": {
+            "matched_ml": 1026.6762454994023,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 255.399938672781,
+            "coverage": 0.8319651417540437
+          }
+        },
+        "height": {
+          "cases": 48,
+          "strict_successes": 4,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.09323752714235091,
+          "cut": {
+            "matched_ml": 1171.6681914404035,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 260.85450244136155,
+            "coverage": 0.6856765148630037
+          },
+          "fill": {
+            "matched_ml": 620.286226272583,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 342.6427487283945,
+            "coverage": 0.5026477630423084
+          }
+        },
+        "shuffled": {
+          "cases": 48,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.19056629865926444,
+          "cut": {
+            "matched_ml": 909.0494033880532,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 1060.6035937089473,
+            "coverage": 0.5319883490112804
+          },
+          "fill": {
+            "matched_ml": 358.683914411813,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 850.0107224099338,
+            "coverage": 0.2906588274606116
+          }
+        },
+        "zero": {
+          "cases": 48,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.15639455887139775,
+          "cut": {
+            "matched_ml": 0.29284507036209106,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 0.17462484538555145,
+            "coverage": 0.00017137700648324136
+          },
+          "fill": {
+            "matched_ml": 0.0007920898497104645,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 0.0245547853410244,
+            "coverage": 6.418685023493021e-07
+          }
+        },
+        "teacher": {
+          "cases": 48,
+          "strict_successes": 48,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.01236337335458735,
+          "cut": {
+            "matched_ml": 1654.3646801728755,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 58.345388853922486,
+            "coverage": 0.9681572108045778
+          },
+          "fill": {
+            "matched_ml": 1211.7819455452263,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 97.61599265038967,
+            "coverage": 0.9819651935261534
+          }
+        }
+      },
+      "parallel": {
+        "native": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.20639342203919245,
+          "cut": {
+            "matched_ml": 162.54918463528156,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 263.18375999107957,
+            "coverage": 0.5063832330420476
+          },
+          "fill": {
+            "matched_ml": 107.7530737966299,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 110.89006252586842,
+            "coverage": 0.48433163232153426
+          }
+        },
+        "height": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.20937269177271187,
+          "cut": {
+            "matched_ml": 108.30702655948699,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 187.63614515773952,
+            "coverage": 0.33740472087523327
+          },
+          "fill": {
+            "matched_ml": 69.57186572253704,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 103.35730109363794,
+            "coverage": 0.31271363406901564
+          }
+        },
+        "shuffled": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.2326669855392538,
+          "cut": {
+            "matched_ml": 148.7255038227886,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 280.33777605742216,
+            "coverage": 0.46331885103313203
+          },
+          "fill": {
+            "matched_ml": 86.95516735315323,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 141.50835433974862,
+            "coverage": 0.39084860096364216
+          }
+        },
+        "zero": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.17329718113095233,
+          "cut": {
+            "matched_ml": 0.050051603466272354,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 0.027860049158334732,
+            "coverage": 0.00015592383830812716
+          },
+          "fill": {
+            "matched_ml": 0.00014016404747962952,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 0.004084315150976181,
+            "coverage": 6.300134141577054e-07
+          }
+        },
+        "teacher": {
+          "cases": 8,
+          "strict_successes": 8,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.012594993937195147,
+          "cut": {
+            "matched_ml": 310.91965618543327,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 12.383726658299565,
+            "coverage": 0.9685960656693935
+          },
+          "fill": {
+            "matched_ml": 219.816361553967,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 14.371984638273716,
+            "coverage": 0.9880369390051048
+          }
+        }
+      }
+    },
+    "broad-paired": {
+      "heldout": {
+        "native": {
+          "cases": 16,
+          "strict_successes": 7,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.08220717635205282,
+          "cut": {
+            "matched_ml": 419.31383055634797,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 111.41323135234416,
+            "coverage": 0.7464470632791621
+          },
+          "fill": {
+            "matched_ml": 220.6347337923944,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 104.1651382111013,
+            "coverage": 0.5833388956460634
+          }
+        },
+        "height": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.11469014576245432,
+          "cut": {
+            "matched_ml": 266.3187049329281,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 108.34806528873742,
+            "coverage": 0.47409076616846724
+          },
+          "fill": {
+            "matched_ml": 160.35008570179343,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 97.68371470272541,
+            "coverage": 0.4239515705539389
+          }
+        },
+        "shuffled": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.22362886011251248,
+          "cut": {
+            "matched_ml": 123.7828372977674,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 403.00386771559715,
+            "coverage": 0.2203536555488463
+          },
+          "fill": {
+            "matched_ml": 66.91906554624438,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 250.32464088872075,
+            "coverage": 0.1769281432820274
+          }
+        },
+        "zero": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.14986248217090697,
+          "cut": {
+            "matched_ml": 0.0998619943857193,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 0.05596131086349487,
+            "coverage": 0.0001777706505495371
+          },
+          "fill": {
+            "matched_ml": 0.00033248215913772583,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 0.008116476237773895,
+            "coverage": 8.790536838860385e-07
+          }
+        },
+        "teacher": {
+          "cases": 16,
+          "strict_successes": 16,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.01060610156855546,
+          "cut": {
+            "matched_ml": 543.8899328000844,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 22.297863848507404,
+            "coverage": 0.9682128599170233
+          },
+          "fill": {
+            "matched_ml": 373.98169888183475,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 22.121632006019354,
+            "coverage": 0.9887748291837102
+          }
+        }
+      },
+      "parallel": {
+        "native": {
+          "cases": 16,
+          "strict_successes": 5,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.08978782378627718,
+          "cut": {
+            "matched_ml": 476.72201902605593,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 136.06191030703485,
+            "coverage": 0.7368428205589519
+          },
+          "fill": {
+            "matched_ml": 280.3018484264612,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 95.47719033434987,
+            "coverage": 0.6346628289686116
+          }
+        },
+        "height": {
+          "cases": 16,
+          "strict_successes": 2,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.11343360971035768,
+          "cut": {
+            "matched_ml": 352.33862116001546,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 96.37752757407725,
+            "coverage": 0.5445902917129741
+          },
+          "fill": {
+            "matched_ml": 217.13572088629007,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 95.91841697692871,
+            "coverage": 0.49164132046024095
+          }
+        },
+        "shuffled": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.21176889354787168,
+          "cut": {
+            "matched_ml": 232.14863822795454,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 380.05874096415937,
+            "coverage": 0.35881929206936086
+          },
+          "fill": {
+            "matched_ml": 137.93744705617428,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 229.60784705355763,
+            "coverage": 0.3123196327845382
+          }
+        },
+        "zero": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.1735623484689443,
+          "cut": {
+            "matched_ml": 0.10730698704719543,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 0.04851631820201874,
+            "coverage": 0.00016585846645614415
+          },
+          "fill": {
+            "matched_ml": 0.00030314549803733826,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 0.008145812898874283,
+            "coverage": 6.863856961826342e-07
+          }
+        },
+        "teacher": {
+          "cases": 16,
+          "strict_successes": 16,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.011637624213887778,
+          "cut": {
+            "matched_ml": 628.0604300554842,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 20.462257554754615,
+            "coverage": 0.9707582202915979
+          },
+          "fill": {
+            "matched_ml": 436.98389641940594,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 28.939250390976667,
+            "coverage": 0.9894242134761662
+          }
+        }
+      }
+    },
+    "broad-landmark": {
+      "heldout": {
+        "landmark": {
+          "cases": 16,
+          "strict_successes": 11,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.057088730370326496,
+          "cut": {
+            "matched_ml": 498.1268276460469,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 128.4822216257453,
+            "coverage": 0.8867470627992812
+          },
+          "fill": {
+            "matched_ml": 298.68396557867527,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 86.41548361629248,
+            "coverage": 0.7896942228135132
+          }
+        },
+        "shuffled": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.25025257387564387,
+          "cut": {
+            "matched_ml": 132.98921124078333,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 502.4912965018302,
+            "coverage": 0.2367425039302511
+          },
+          "fill": {
+            "matched_ml": 57.323063258081675,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 317.4315164797008,
+            "coverage": 0.15155715440290973
+          }
+        },
+        "zero": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.14986248217090697,
+          "cut": {
+            "matched_ml": 0.0998619943857193,
+            "requested_ml": 561.7462391965091,
+            "excess_ml": 0.05596131086349487,
+            "coverage": 0.0001777706505495371
+          },
+          "fill": {
+            "matched_ml": 0.00033248215913772583,
+            "requested_ml": 378.22736566886306,
+            "excess_ml": 0.008116476237773895,
+            "coverage": 8.790536838860385e-07
+          }
+        }
+      },
+      "parallel": {
+        "landmark": {
+          "cases": 16,
+          "strict_successes": 10,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.07699533645271524,
+          "cut": {
+            "matched_ml": 536.8438665755093,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 154.8741632141173,
+            "coverage": 0.8297698303414248
+          },
+          "fill": {
+            "matched_ml": 316.7545632459223,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 93.00501924008131,
+            "coverage": 0.7171995059144822
+          }
+        },
+        "shuffled": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.22806203066595898,
+          "cut": {
+            "matched_ml": 229.0583502035588,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 451.58905372954905,
+            "coverage": 0.35404280503214086
+          },
+          "fill": {
+            "matched_ml": 131.7175468429923,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 250.95790205523372,
+            "coverage": 0.2982364596361592
+          }
+        },
+        "zero": {
+          "cases": 16,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.1735623484689443,
+          "cut": {
+            "matched_ml": 0.10730698704719543,
+            "requested_ml": 646.9792549032718,
+            "excess_ml": 0.04851631820201874,
+            "coverage": 0.00016585846645614415
+          },
+          "fill": {
+            "matched_ml": 0.00030314549803733826,
+            "requested_ml": 441.6547426953912,
+            "excess_ml": 0.008145812898874283,
+            "coverage": 6.863856961826342e-07
+          }
+        }
+      },
+      "validation": {
+        "landmark": {
+          "cases": 8,
+          "strict_successes": 6,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.05414215411292389,
+          "cut": {
+            "matched_ml": 254.02382598258555,
+            "requested_ml": 284.61321140639484,
+            "excess_ml": 57.43889743462205,
+            "coverage": 0.8925229602917794
+          },
+          "fill": {
+            "matched_ml": 145.5493620596826,
+            "requested_ml": 183.5290566086769,
+            "excess_ml": 43.78181789070368,
+            "coverage": 0.793058956163137
+          }
+        },
+        "shuffled": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.19249907719703124,
+          "cut": {
+            "matched_ml": 112.53539775498211,
+            "requested_ml": 284.61321140639484,
+            "excess_ml": 198.4624993056059,
+            "coverage": 0.3953976598587848
+          },
+          "fill": {
+            "matched_ml": 65.14223851263523,
+            "requested_ml": 183.5290566086769,
+            "excess_ml": 114.74997503682971,
+            "coverage": 0.35494237106842635
+          }
+        },
+        "zero": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.14927245761750133,
+          "cut": {
+            "matched_ml": 0.05286466330289841,
+            "requested_ml": 284.61321140639484,
+            "excess_ml": 0.02504698932170868,
+            "coverage": 0.00018574212715450432
+          },
+          "fill": {
+            "matched_ml": 0.00012386590242385864,
+            "requested_ml": 183.5290566086769,
+            "excess_ml": 0.004100613296031952,
+            "coverage": 6.749116718229918e-07
+          }
+        }
+      }
+    },
+    "primary-online": {
+      "heldout": {
+        "online": {
+          "cases": 48,
+          "strict_successes": 46,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.047574035436680005,
+          "cut": {
+            "matched_ml": 1581.8862032610923,
+            "requested_ml": 1708.776902873069,
+            "excess_ml": 315.66032697446644,
+            "coverage": 0.9257417984766603
+          },
+          "fill": {
+            "matched_ml": 1021.5616691857576,
+            "requested_ml": 1234.0375743806362,
+            "excess_ml": 240.12611899524927,
+            "coverage": 0.8278205545714277
+          }
+        }
+      },
+      "parallel": {
+        "online": {
+          "cases": 8,
+          "strict_successes": 0,
+          "invalid": 0,
+          "mean_final_mae_mm": 0.2087307246776098,
+          "cut": {
+            "matched_ml": 162.75275661610067,
+            "requested_ml": 321.0003294516355,
+            "excess_ml": 256.1288552824408,
+            "coverage": 0.5070174130167748
+          },
+          "fill": {
+            "matched_ml": 102.83664055168629,
+            "requested_ml": 222.47787797823548,
+            "excess_ml": 120.56188704445958,
+            "coverage": 0.4622331059888416
+          }
+        }
+      }
+    }
+  }
+}

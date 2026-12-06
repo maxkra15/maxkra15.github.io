@@ -1,0 +1,37 @@
+{
+  "checkpoint_sha256": "1353b7d703b6e9c17dd682dc4958630f65cb1b8298f2affa037131e33e7905f5",
+  "model": "HeightField",
+  "whole_bed_only": false,
+  "policy": {
+    "cases": 48,
+    "successes": 44,
+    "invalid": 0,
+    "initial_mae_mm": 0.2665126323699951,
+    "final_mae_mm": 0.08949224650859833,
+    "mean_relative_improvement": 0.6615476012229919
+  },
+  "shuffled": {
+    "cases": 48,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.2665126323699951,
+    "final_mae_mm": 0.34548506140708923,
+    "mean_relative_improvement": -0.32416510581970215
+  },
+  "zero": {
+    "cases": 48,
+    "successes": 0,
+    "invalid": 0,
+    "initial_mae_mm": 0.2665126323699951,
+    "final_mae_mm": 0.2665126323699951,
+    "mean_relative_improvement": -6.705522537231445e-08
+  },
+  "teacher": {
+    "cases": 48,
+    "successes": 48,
+    "invalid": 0,
+    "initial_mae_mm": 0.2665126323699951,
+    "final_mae_mm": 0.004296505823731422,
+    "mean_relative_improvement": 0.9838646650314331
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Franka soil shaping \u00b7 Final distributed MPM SAC checkpoint",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "b2d446438d741f5d19001b779dd0049dcb0ba147ed63d7484b7b486250a1c8cf",
+  "targets_sha256": "ca502bcfc1da437956a06bef851c72794c35bc04b9f6d8b037b395e65d7df2df",
+  "checkpoint_sha256": "d9309c825b78fd0317c4deb257ac8877d1a0a485a8e0f34c5b9309f297372843",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "MPM",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 21.5 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 200000,
+      "family": "Left elbow",
+      "controls": 187,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.1508939415216446,
+      "terminal_mae_mm": 0.028089798986911774,
+      "crop_center_xy_m": [
+        0.5540484189987183,
+        0.011984314769506454
+      ],
+      "pass_progress_at_end": [
+        0.8969119191169739,
+        0.8400545120239258
+      ]
+    },
+    {
+      "case_id": 200002,
+      "family": "Bifurcation",
+      "controls": 186,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.1950221061706543,
+      "terminal_mae_mm": 0.03402117267251015,
+      "crop_center_xy_m": [
+        0.5627602338790894,
+        -0.003559002885594964
+      ],
+      "pass_progress_at_end": [
+        0.890444815158844,
+        0.7482122778892517
+      ]
+    }
+  ],
+  "continuous_physics": false,
+  "frames": 209,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 13.933333333333334
+}

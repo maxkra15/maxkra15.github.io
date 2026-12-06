@@ -1,0 +1,107 @@
+{
+  "source_actor": "0c21d4f2d92b1386c86109bc758f49544d908461df1279315cdbeb739b5a9d51",
+  "adapted_actor": "84662df31dc5904bb793865601e1512c064ba1250d0e217358ed8c096cb6f980",
+  "native_goal_rows_sha256": "c1f853542c6cc1b72c533f35ca3c77ebe383e4b292419e9f0f4abd24b67f7c5d",
+  "result": "Matched controls on native MPM and measured surface maps for the same two reserved cases. No resets or control interpolations within each individual trial. First held-out case by family.",
+  "timing": "15 fps, real time; terminated actors hold their terminal frame",
+  "cases": [
+    {
+      "case_id": 600000,
+      "goal_sha256": "c1f853542c6cc1b72c533f35ca3c77ebe383e4b292419e9f0f4abd24b67f7c5d",
+      "sources": [
+        {
+          "movie": "mpm-wide-before.mp4",
+          "case_id": 600000,
+          "family": "First native oblique pair",
+          "controls": 240,
+          "success": false,
+          "invalid": false,
+          "initial_mae_mm": 0.1388382762670517,
+          "terminal_mae_mm": 0.07293651252985,
+          "crop_center_xy_m": [
+            0.5439953804016113,
+            -0.02686111256480217
+          ],
+          "pass_progress_at_end": [
+            0.6059278845787048,
+            0.34828895330429077
+          ],
+          "checkpoint_sha256": "0c21d4f2d92b1386c86109bc758f49544d908461df1279315cdbeb739b5a9d51"
+        },
+        {
+          "movie": "mpm-wide-landmark.mp4",
+          "case_id": 600000,
+          "family": "First native oblique pair",
+          "controls": 185,
+          "success": true,
+          "invalid": false,
+          "initial_mae_mm": 0.1388382762670517,
+          "terminal_mae_mm": 0.02651931345462799,
+          "crop_center_xy_m": [
+            0.5439953804016113,
+            -0.02686111256480217
+          ],
+          "pass_progress_at_end": [
+            0.8553160429000854,
+            0.7951396703720093
+          ],
+          "checkpoint_sha256": "84662df31dc5904bb793865601e1512c064ba1250d0e217358ed8c096cb6f980"
+        }
+      ],
+      "fps": 15,
+      "playback_speed": 1,
+      "sync": "same simulator control interval; completed episode held at terminal frame",
+      "duration_s": 8.733333333333333
+    },
+    {
+      "case_id": 700000,
+      "goal_sha256": "c1f853542c6cc1b72c533f35ca3c77ebe383e4b292419e9f0f4abd24b67f7c5d",
+      "sources": [
+        {
+          "movie": "mpm-wide-before.mp4",
+          "case_id": 700000,
+          "family": "First native parallel pair",
+          "controls": 240,
+          "success": false,
+          "invalid": false,
+          "initial_mae_mm": 0.1885746717453003,
+          "terminal_mae_mm": 0.13331486284732819,
+          "crop_center_xy_m": [
+            0.5407968163490295,
+            -0.029471663758158684
+          ],
+          "pass_progress_at_end": [
+            0.18747788667678833,
+            0.4704126715660095
+          ],
+          "checkpoint_sha256": "0c21d4f2d92b1386c86109bc758f49544d908461df1279315cdbeb739b5a9d51"
+        },
+        {
+          "movie": "mpm-wide-landmark.mp4",
+          "case_id": 700000,
+          "family": "First native parallel pair",
+          "controls": 240,
+          "success": false,
+          "invalid": false,
+          "initial_mae_mm": 0.1885746717453003,
+          "terminal_mae_mm": 0.09198811650276184,
+          "crop_center_xy_m": [
+            0.5407968163490295,
+            -0.029471663758158684
+          ],
+          "pass_progress_at_end": [
+            0.43808436393737793,
+            0.6518572568893433
+          ],
+          "checkpoint_sha256": "84662df31dc5904bb793865601e1512c064ba1250d0e217358ed8c096cb6f980"
+        }
+      ],
+      "fps": 15,
+      "playback_speed": 1,
+      "sync": "same simulator control interval; completed episode held at terminal frame",
+      "duration_s": 8.733333333333333
+    }
+  ],
+  "mp4_sha256": "dbde1aa0a8057da4d7ba9e57ef8f9af323c27d2377279d4bafdddd6159603c62",
+  "duration_s": 17.466666666666665
+}
