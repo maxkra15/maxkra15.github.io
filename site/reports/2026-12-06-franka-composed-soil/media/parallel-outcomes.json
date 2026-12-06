@@ -1,0 +1,53 @@
+{
+  "title": "Unseen parallel grooves \u00b7 11 of 24 held-out targets reached",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "8666128c098a3a12896fd5ae1ebeb6fa754ccecddf678ffa55489091b04220b3",
+  "targets_sha256": "2fc29b1af89e8ad49c65455492431572a30209c92ee114e857da704a4fc8ac95",
+  "checkpoint_sha256": "bd57075ed7f9f88e5523cd92e34598ed3b866f289d1b964f7c42a18f7c1b2f07",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 21.5 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 700000,
+      "family": "First reserved case",
+      "controls": 240,
+      "success": false,
+      "invalid": false,
+      "initial_mae_mm": 0.2892908751964569,
+      "terminal_mae_mm": 0.16597743332386017,
+      "crop_center_xy_m": [
+        0.5305623412132263,
+        -0.028612572699785233
+      ],
+      "pass_progress_at_end": [
+        0.3799653649330139,
+        0.6956613659858704
+      ]
+    },
+    {
+      "case_id": 700002,
+      "family": "First successful case",
+      "controls": 189,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.2968878448009491,
+      "terminal_mae_mm": 0.09108909219503403,
+      "crop_center_xy_m": [
+        0.5282212495803833,
+        -0.006119743455201387
+      ],
+      "pass_progress_at_end": [
+        0.7246841788291931,
+        0.812636137008667
+      ]
+    }
+  ],
+  "continuous_physics": false,
+  "frames": 237,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 15.8
+}

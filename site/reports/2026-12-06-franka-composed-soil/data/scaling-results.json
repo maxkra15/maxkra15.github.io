@@ -1,0 +1,116 @@
+{
+  "recipe": {
+    "base_training_cases": 3072,
+    "scaled_training_cases": 7680,
+    "optimizer_updates_each": 160000,
+    "hidden_dims": [
+      256,
+      256,
+      128
+    ],
+    "common_heldout_case_ranges": {
+      "oblique": [
+        600300,
+        600347
+      ],
+      "parallel": [
+        700300,
+        700347
+      ]
+    }
+  },
+  "conditions": {
+    "oblique": {
+      "3072": {
+        "cases": 48,
+        "successes": 31,
+        "invalid": 0,
+        "initial_mae_mm": 0.2606189250946045,
+        "final_mae_mm": 0.11488399654626846,
+        "mean_relative_improvement": 0.5666969418525696,
+        "cut": {
+          "target_recovery": 0.8614277839660645,
+          "precision": 0.8412395119667053
+        },
+        "deposit": {
+          "target_recovery": 0.7339771389961243,
+          "precision": 0.7147922515869141
+        }
+      },
+      "7680": {
+        "cases": 48,
+        "successes": 39,
+        "invalid": 0,
+        "initial_mae_mm": 0.2606189250946045,
+        "final_mae_mm": 0.10452469438314438,
+        "mean_relative_improvement": 0.6050195693969727,
+        "cut": {
+          "target_recovery": 0.8922355771064758,
+          "precision": 0.8381509780883789
+        },
+        "deposit": {
+          "target_recovery": 0.781667172908783,
+          "precision": 0.7342178225517273
+        }
+      },
+      "controls": {
+        "zero": 0,
+        "shuffled": 0,
+        "teacher": 48
+      },
+      "paired": {
+        "success_both": 30,
+        "only_3072": 1,
+        "only_7680": 9,
+        "neither": 8,
+        "lower_error_7680": 30
+      }
+    },
+    "parallel": {
+      "3072": {
+        "cases": 48,
+        "successes": 26,
+        "invalid": 0,
+        "initial_mae_mm": 0.27614784240722656,
+        "final_mae_mm": 0.12797197699546814,
+        "mean_relative_improvement": 0.540744960308075,
+        "cut": {
+          "target_recovery": 0.8326157927513123,
+          "precision": 0.8197614550590515
+        },
+        "deposit": {
+          "target_recovery": 0.7226028442382812,
+          "precision": 0.7127565741539001
+        }
+      },
+      "7680": {
+        "cases": 48,
+        "successes": 38,
+        "invalid": 0,
+        "initial_mae_mm": 0.27614784240722656,
+        "final_mae_mm": 0.10783622413873672,
+        "mean_relative_improvement": 0.6086189150810242,
+        "cut": {
+          "target_recovery": 0.8882901668548584,
+          "precision": 0.82343989610672
+        },
+        "deposit": {
+          "target_recovery": 0.8022871017456055,
+          "precision": 0.7430548071861267
+        }
+      },
+      "controls": {
+        "zero": 0,
+        "shuffled": 0,
+        "teacher": 48
+      },
+      "paired": {
+        "success_both": 22,
+        "only_3072": 4,
+        "only_7680": 16,
+        "neither": 6,
+        "lower_error_7680": 32
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Franka soil shaping \u00b7 Broader goal-conditioned policy",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "4461d7bb217de623b72fee163f49a45b4b20d7cdbe420e9d060886bafeffec2b",
+  "targets_sha256": "6aa875cd177e5a73ae343b38e7ea807f0623c0d55b0b02682f648a73c67eee9f",
+  "checkpoint_sha256": "0c21d4f2d92b1386c86109bc758f49544d908461df1279315cdbeb739b5a9d51",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 21.5 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 600300,
+      "family": "First fresh oblique pair",
+      "controls": 187,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.2526240646839142,
+      "terminal_mae_mm": 0.07627712190151215,
+      "crop_center_xy_m": [
+        0.542365550994873,
+        -0.054212022572755814
+      ],
+      "pass_progress_at_end": [
+        0.6994794607162476,
+        0.7995648980140686
+      ]
+    },
+    {
+      "case_id": 700300,
+      "family": "First fresh parallel pair",
+      "controls": 188,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.30647599697113037,
+      "terminal_mae_mm": 0.1024746522307396,
+      "crop_center_xy_m": [
+        0.5237110257148743,
+        -0.02689271792769432
+      ],
+      "pass_progress_at_end": [
+        0.6880033016204834,
+        0.7157375812530518
+      ]
+    }
+  ],
+  "continuous_physics": false,
+  "frames": 210,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 14.0
+}
