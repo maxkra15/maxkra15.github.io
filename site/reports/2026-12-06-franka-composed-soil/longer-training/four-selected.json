@@ -1,0 +1,55 @@
+{
+  "title": "Validation-selected four-contact policy",
+  "termination_protocol": "Both requested passes",
+  "source_trace_sha256": "062cb0a367eff7817f29524848d5e4a12a3bf350c077bb1a059060aee8c1ca90",
+  "targets_sha256": "dbf7b0088aa87d5d0860b4b3a4e20ae732f092f02ed263ad0e93582bc0ce0300",
+  "checkpoint_sha256": "aee4bc64a0b934a971ccd741f8de26e171dcf70870bdca4b8ab4634e618f7287",
+  "flat_sha256": "5b119ae96dc17fd712dfe4232061616d8df45707f7209e3514fa8f5cf0d09a42",
+  "model": "HeightField",
+  "control_hz": 30.0,
+  "fps": 15,
+  "playback_speed": 1.0,
+  "measurement": "Recorded Isaac Lab body poses; measured simulator surface heights and goal rasters. Left and close-up use physical metres; maps cover 36 cm on a shared \u00b110 mm scale.",
+  "cases": [
+    {
+      "case_id": 267900,
+      "family": "First two contacts",
+      "controls": 238,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.22603671252727509,
+      "terminal_mae_mm": 0.009626558050513268,
+      "crop_center_xy_m": [
+        0.5455920100212097,
+        -0.01879190094769001
+      ],
+      "pass_progress_at_end": [
+        0.9643545150756836,
+        0.959679126739502
+      ]
+    },
+    {
+      "case_id": 295301,
+      "family": "Last two contacts",
+      "controls": 238,
+      "success": true,
+      "invalid": false,
+      "initial_mae_mm": 0.25355449318885803,
+      "terminal_mae_mm": 0.042038995772600174,
+      "crop_center_xy_m": [
+        0.5455920100212097,
+        -0.01879190094769001
+      ],
+      "pass_progress_at_end": [
+        0.887593150138855,
+        0.874934732913971
+      ]
+    }
+  ],
+  "continuous_physics": true,
+  "controller": "Full-map four-contact joint policy",
+  "physical_resets_between_halves": 0,
+  "frames": 249,
+  "terminal_hold_s": 0.6666666666666666,
+  "duration_s": 16.6
+}
