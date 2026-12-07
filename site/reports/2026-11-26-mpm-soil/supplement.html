@@ -74,7 +74,7 @@ table.runs td,table.runs th{padding:6px 8px}
 @media screen and (max-width:760px){.cols{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr 28px}.fold-controls{margin-left:0}}
 #table5 code,#table6 code{white-space:nowrap;font-size:11px}
 @media print{.fold-controls,.glance-hint{display:none}details.fold{border:none;padding:0;margin:8px 0;break-inside:auto}details.fold>summary{break-after:avoid}code{font-size:9.5px}pre code{font-size:8.5px}#table5 code,#table6 code{font-size:8.5px}details.fold>summary{padding:6px 0 2px}details.fold>summary::before{content:none}.glance{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.glance a.card{break-inside:avoid;padding:8px 10px}.card .tag{font-size:8px}.card h4{font-size:11px;margin:2px 0 4px}.card p{font-size:9px;margin:0 0 6px}.badge{font-size:8.5px;padding:2px 6px}.cols{grid-template-columns:1fr 1fr 1fr;gap:14px}.cols h4{font-size:8.5px}.cols li{font-size:9.5px;margin:5px 0}.bars{font-size:9.5px;gap:4px}.bar{grid-template-columns:170px 1fr 20px}.bar-track{height:8px}details.fold>summary{font-size:11px}details.fold>summary .hint{font-size:10px}details.fold>summary .sum-h{font-size:12px}.key{font-size:inherit;padding-left:10px}}
-</style></head><body><main>
+video.loop{cursor:pointer}</style></head><body><main>
 <header><p class="no-print" style="font-size:13px;margin:0 0 22px"><a href="../../">← All reports</a></p><div class="eyebrow">Newton · Implicit material point method · Soil–tool interaction</div>
 <h1>Supplement: the full record of the MPM soil study</h1>
 <p class="subtitle">Six published experiments with open force data, replicated as built, predicted from independent parameters, calibrated on declared training sets and validated on held-out conditions, with a separate study of numerical uncertainty, and a robot rake calibration workflow demonstrated on synthetic logs.</p>
@@ -671,12 +671,43 @@ python -m examples.mpm_soil.subsoiler.run calibrate --design cohesion_tool_frict
   });
   window.addEventListener("hashchange", function () { reveal(location.hash, true); });
   if (location.hash) { reveal(location.hash, true); }
-  folds().forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      d.querySelectorAll("video.loop").forEach(function (video) {
-        if (d.open && !reduce) { video.play().catch(function () {}); } else { video.pause(); }
+  // Videos loop while they are on screen (and their fold, if any, is open); a click pauses or resumes them.
+  var videos = Array.prototype.slice.call(document.querySelectorAll("video.loop"));
+  var onScreen = new WeakMap();
+  function inOpenFold(video) {
+    var d = video.closest ? video.closest("details") : null;
+    while (d) { if (!d.open) { return false; } d = d.parentElement ? d.parentElement.closest("details") : null; }
+    return true;
+  }
+  function update(video) {
+    if (onScreen.get(video) && inOpenFold(video) && !video.dataset.userPaused) {
+      var started = video.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    } else {
+      video.pause();
+    }
+  }
+  if (reduce) {
+    videos.forEach(function (video) { video.controls = true; });
+  } else {
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { onScreen.set(entry.target, entry.isIntersecting); update(entry.target); });
+      }, { threshold: 0.2 });
+      videos.forEach(function (video) { observer.observe(video); });
+    } else {
+      videos.forEach(function (video) { onScreen.set(video, true); update(video); });
+    }
+    videos.forEach(function (video) {
+      video.addEventListener("click", function () {
+        if (video.paused) { delete video.dataset.userPaused; onScreen.set(video, true); update(video); }
+        else { video.dataset.userPaused = "1"; video.pause(); }
       });
+      video.addEventListener("ended", function () { video.currentTime = 0; update(video); });
     });
+  }
+  folds().forEach(function (d) {
+    d.addEventListener("toggle", function () { d.querySelectorAll("video.loop").forEach(update); });
   });
   var restore = [];
   window.addEventListener("beforeprint", function () {
