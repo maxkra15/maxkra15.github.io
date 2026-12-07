@@ -774,11 +774,11 @@ def figure_rake_search():
     )
 
 
-def _captions_from_paper() -> dict:
-    """Figure numbers and captions as printed in index.html, keyed by figure file name."""
+def _captions_from_paper(page: str = "index.html") -> dict:
+    """Figure numbers and captions as printed in ``page`` (the paper or the supplement), keyed by figure file name."""
     import re  # noqa: PLC0415
 
-    path = REPORT / "index.html"
+    path = REPORT / page
     if not path.is_file():
         return {}
     html = path.read_text()
@@ -816,20 +816,22 @@ def main():
                    figures_rev3.figure_collapse_diagnostics, figures_rev3.figure_packing_law)
     for function in figure_rev3:
         function()
-    paper = _captions_from_paper()
+    paper = _captions_from_paper("index.html")
+    supplement = _captions_from_paper("supplement.html")
+    entries = []
+    for k, v in CAPTIONS.items():
+        entry = {"id": k, "svg": f"{k}.svg", "pdf": f"{k}.pdf", "png": f"{k}.png"}
+        if k in supplement:
+            entry.update(supplement_number=supplement[k]["number"], supplement_caption=supplement[k]["caption"])
+        if k in paper:
+            entry.update(paper_number=paper[k]["number"], paper_caption=paper[k]["caption"])
+        if k not in paper and k not in supplement:
+            entry["caption"] = v
+        entries.append(entry)
     manifest = {
-        "captions": "taken from index.html when the paper contains the figure",
-        "figures": [
-            {
-                "id": k,
-                "number": paper.get(k, {}).get("number"),
-                "caption": paper.get(k, {}).get("caption", v),
-                "svg": f"{k}.svg",
-                "pdf": f"{k}.pdf",
-                "png": f"{k}.png",
-            }
-            for k, v in CAPTIONS.items()
-        ],
+        "captions": "paper_number and paper_caption from index.html (the paper), supplement_number and "
+        "supplement_caption from supplement.html (the full record)",
+        "figures": entries,
     }
     (FIGURES / "figures.json").write_text(json.dumps(manifest, indent=1) + "\n")
 

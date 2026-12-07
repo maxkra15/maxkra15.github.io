@@ -1,0 +1,10 @@
+<figure id="fig3"><div class="lifecycle">
+<div><b>Baseline</b><small>prior parameters, training data</small></div>
+<div><b>Qualification</b><small>Δt against Δt/2 at three probes, change ≤ δ</small></div>
+<div><b>Identifiability</b><small>sensitivities, singular values, rank</small></div>
+<div><b>Search</b><small>CMA-ES on training groups</small></div>
+<div><b>Export and retest</b><small>reload, parameter read-back, training retest</small></div>
+<div><b>Validation</b><small>held-out groups, <i>J</i><sub>val</sub> ≤ 1, Δt/2 retest</small></div>
+</div>
+<div class="outcomes"><span class="ok">accepted</span><span class="no">rejected: validation limits not met</span><span class="no">rejected_numerics: qualification failed</span></div>
+<figcaption><strong>Figure 3.</strong> Calibration lifecycle of newton-calibration as used for every experiment. Every simulated candidate, trace and decision is archived with hashes of the template, asset, evidence and code, so the reported scores can be recomputed without simulation.</figcaption></figure>

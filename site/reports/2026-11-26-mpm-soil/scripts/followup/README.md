@@ -29,3 +29,12 @@ Column-collapse diagnosis (revision of 6 December 2026):
 - `sliding_layer.py` launches layers one to eight particles thick along a rough floor and records
   how far they slide, the check that the floor contact stops thin layers.
 - `calibrate_vr.py` repeats the declared collapse calibration with the solver's overpacking recovery.
+
+Videos of the paper (revision of 7 December 2026; set `NEWTON_CALIBRATION` to a newton-calibration checkout):
+
+- `compare_sim.py` simulates the column collapse at the measured friction to 0.9 s with one numerical variant and
+  stores positions and speeds every 10 ms; `render_compare.py` renders the default against the overpacking recovery,
+  coloured by speed, with the runout and the farthest particle against time.
+- `rod_law_video_sim.py` simulates rod intrusion into the loosest and densest sand with the calibrated packing law and
+  records each particle's plastic volume ratio; `render_rod_law.py` renders the packing fraction around the rod and the
+  force against depth.

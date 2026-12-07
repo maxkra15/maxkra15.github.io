@@ -826,6 +826,9 @@
       "scripts/followup/export_collapse_diagnostics.py"
      ],
      "rod_check": "rod-sand-lit-vr05 on OSMO: constant friction with the recovery, slopes 4-8 % higher"
+    },
+    "videos": {
+     "media/collapse-runout.mp4": "default discretization against overpacking recovery at the measured friction, to 0.9 s, coloured by particle speed; workstation GPU, 0.25 ms"
     }
    },
    "subsoiler": {
@@ -906,11 +909,14 @@
     "rodlaw-lhs1-cal": "rejected_numerics",
     "rodlaw-glass-cal2": "rejected_numerics",
     "rodlaw-lhs1-cal2": "rejected_numerics",
-    "rodlaw-sand-cal2": "running at this revision",
-    "rodlaw-lhs1-cal3": "running at this revision"
+    "rodlaw-sand-cal2": "rejected_validation: mu_c 0.605, k 3.87; training objective 0.25; 7 of 9 held-out packings within 1.2 scales, the densest 13.8 scales off",
+    "rodlaw-lhs1-cal3": "no_feasible_candidate after 12 generations of 8; best mu_c 0.51, k 6.8 misses only the loosest training packing (5.0 scales)"
    },
    "plate_runs_workstation": "poppy seeds and 0.3 mm glass, close packings: loose friction without the law, with k = 1 and k = 4 (1 ms, 250 iterations), and k = 4 at 0.5 ms with 1000 iterations; close-packed angle and calibrated constant from the case archive",
-   "hardware": "OSMO L40S GPUs (Warp 1.20.0.dev20261120) and the workstation RTX PRO 6000 Blackwell (Warp 1.20.0.dev20261117)"
+   "hardware": "OSMO L40S GPUs (Warp 1.20.0.dev20261120) and the workstation RTX PRO 6000 Blackwell (Warp 1.20.0.dev20261117)",
+   "videos": {
+    "media/rod-packing-law.mp4": "loosest and densest sand with the calibrated law, coloured by packing fraction; workstation GPU, 0.25 ms"
+   }
   }
  },
  "derived_files": {
@@ -956,7 +962,12 @@
   "scripts/followup/sliding_layer.py": "thin layers launched along a rough floor",
   "scripts/followup/calibrate_vr.py": "the collapse calibration repeated with overpacking recovery",
   "scripts/followup/export_collapse_diagnostics.py": "collects the diagnostics into data/",
-  "scripts/followup/export_packing_law.py": "collects the packing-law tests into data/packing_law.json"
+  "scripts/followup/export_packing_law.py": "collects the packing-law tests into data/packing_law.json",
+  "scripts/paper/": "builds the paper page (build_paper.py) and Figure 2 (make_montage.py)",
+  "scripts/followup/compare_sim.py": "collapse simulations for the comparison video",
+  "scripts/followup/render_compare.py": "renders the collapse comparison video",
+  "scripts/followup/rod_law_video_sim.py": "rod intrusion with the calibrated packing law, recording packing fractions",
+  "scripts/followup/render_rod_law.py": "renders the packing-law video"
  },
  "acceptance_limits": {
   "plate_intrusion": {
@@ -1002,7 +1013,7 @@
   "The compaction-hardening box of experiment E was chosen after seven parameter sets were simulated on the training methods 3 and 5 only (data/exploratory_runs.json, group plate_compaction_box); method 4 was not simulated with this material before the calibration.",
   "The follow-up cases H and I were chosen after the results of the main study, to lie inside the model's expected range; choosing them is a selection, and every calibration attempt is recorded."
  ],
- "revised": "2026-12-06",
+ "revised": "2026-12-07",
  "revisions": [
   {
    "date": "2026-11-26",
@@ -1043,6 +1054,10 @@
   {
    "date": "2026-12-06",
    "summary": "packing law in the solver (Section 3.10, Figure 14): rod sweeps, plate predictions of the close packings and the first calibration attempts; Section 4 counts 42 runs"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "restructured into a 12-page paper (index.html, report.pdf) and a supplement with the full record (supplement.html, supplement.pdf); new videos of the collapse runout and of the packing law; final outcomes of the sand and LHS-1 packing-law calibrations; 44 calibration runs"
   }
  ],
  "videos": {
@@ -1059,5 +1074,9 @@
    "franka-rake": "experiment G, converted from the animation of revision 1 (rendering needs an X server)",
    "column-collapse": "follow-up H, prediction from the rods' friction angle (21.9°) with a rough base, 0.25 ms; pauses at the three measured times"
   }
+ },
+ "documents": {
+  "index.html": "the paper: five experiments, predictions, calibration, the packing law and open items (report.pdf)",
+  "supplement.html": "the full record: nine experiments, every calibration run, the numerical study and the appendix (supplement.pdf)"
  }
 }

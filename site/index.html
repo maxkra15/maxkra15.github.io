@@ -134,36 +134,36 @@
         <p class="summary">Two seven-joint Franka policies shape simulated sand toward a requested surface. On 16 held-out MPM targets, the MPM-trained actor completed 16 and the height-field-trained actor completed 11. The report includes matched wrong-goal controls, withheld geometry and dedicated-GPU training throughput.</p>
       </article>
       <article class="report-card" aria-labelledby="mpm-soil-title">
-        <p class="date"><time datetime="2026-11-26">26 November 2026</time> · revised <time datetime="2026-11-30">30 November 2026</time></p>
-        <h2 id="mpm-soil-title"><a href="reports/2026-11-26-mpm-soil/">Implicit MPM soil in Newton: validation against published granular, sand, soil and clay experiments</a></h2>
+        <p class="date"><time datetime="2026-11-26">26 November 2026</time> · revised <time datetime="2026-12-07">7 December 2026</time></p>
+        <h2 id="mpm-soil-title"><a href="reports/2026-11-26-mpm-soil/">Implicit MPM soil in Newton: what it predicts from measured parameters, and what calibration adds</a></h2>
         <p class="summary">
-          Do simulated soil forces match measurements? Newton's implicit MPM is tested against six published
-          experiments: plate intrusion in five granular media, rod intrusion at controlled packing, rod pull-out,
-          probe penetration in dry loam, plate sinkage in moist field sand and clay at 100 g. Loose and coarse
-          media are predicted from independent parameters; packing- and state-dependent strength is the missing
-          physics; a study of numerical uncertainty separates artefacts from model error.
+          Do simulated soil forces match measurements? Newton's implicit MPM is tested against published experiments,
+          from granular intrusion and a collapsing granular column to moist field sand and a robot raking workflow.
+          Dry granular forces and flow are predicted from measured friction; strength that depends on packing and
+          moisture is the missing physics, which calibration with newton-calibration refuses to paper over. A packing
+          law added to the solver reproduces the packing effect in rod intrusion. A supplement holds the full record.
         </p>
         <ul class="chips" aria-label="Report topics">
           <li>Implicit MPM</li>
           <li>Granular media</li>
           <li>Sand and soil</li>
-          <li>Clay at 100 g</li>
           <li>Calibration and validation</li>
+          <li>Packing law</li>
           <li>Franka FR3</li>
         </ul>
-        <p class="method">5 granular media · 38 packings · 15 pulled rods · 15 probes · 3 sand preparations · 4 centrifuge tests · prediction from independent parameters, calibration and held-out validation</p>
+        <p class="method">5 experiments in the paper, 9 in the supplement · 44 calibration runs · prediction from independent parameters, calibration and held-out validation · 12 pages</p>
         <a class="read-report" href="reports/2026-11-26-mpm-soil/">Read the paper <span aria-hidden="true">→</span></a>
         <figure>
-          <div class="figure-preview" tabindex="0" role="region" aria-label="Scrollable plate-intrusion stress maps">
-            <img src="reports/2026-11-26-mpm-soil/figures/rft-maps.svg"
-                 alt="Heat maps of measured and simulated lift and drag per unit depth over attack and intrusion angle, with literature parameters and after calibration."
+          <div class="figure-preview" tabindex="0" role="region" aria-label="Scrollable overview of the replicated experiments">
+            <img src="reports/2026-11-26-mpm-soil/figures/replicas.svg"
+                 alt="Five panels: a plate moving through a granular bed, a rod pushed into loose and dense sand beds, a plate sinking into moist sand, a granular column collapsing along a floor, and a robot arm raking soil in a bin."
                  loading="lazy" decoding="async">
           </div>
           <figcaption>
-            Stress per unit depth on a plate moved through poppy seeds: measured by Li et al. (2013), simulated
-            with literature parameters, and simulated after calibration on five of 78 motions.
+            The five experiments of the paper as replicated in Newton's implicit MPM: plate intrusion, rod intrusion at
+            controlled packing, plate sinkage in moist sand, a granular column collapse and robot raking.
             <span class="figure-help">Scroll horizontally on smaller screens to keep the figure labels readable.</span>
-            <a href="reports/2026-11-26-mpm-soil/figures/rft-maps.svg">Open the figure at full size</a>
+            <a href="reports/2026-11-26-mpm-soil/figures/replicas.svg">Open the figure at full size</a>
           </figcaption>
         </figure>
       </article>

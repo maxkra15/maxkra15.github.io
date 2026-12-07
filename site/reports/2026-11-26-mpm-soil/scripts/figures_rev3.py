@@ -635,7 +635,9 @@ def figure_packing_law():
     data = _load("packing_law.json")["rod"]
     import sys  # noqa: PLC0415
 
-    sys.path.insert(0, str(Path.home() / "Work" / "newton-calibration-mpm"))
+    import os  # noqa: PLC0415
+
+    sys.path.insert(0, os.environ.get("NEWTON_CALIBRATION", "."))  # a newton-calibration checkout
     from examples.mpm_soil.rod_intrusion import protocol as rod  # noqa: PLC0415
 
     dataset = rod.load_dataset()
@@ -663,10 +665,15 @@ def figure_packing_law():
             ax.plot(law["packings"], np.maximum(law["slope_N_per_m"], 3.0), color=TEAL, lw=1.2, zorder=4)
         finished = [c for c in entry.get("calibrations", {}).values() if c.get("train_slopes") and c.get("heldout_slopes")]
         calibration = finished[-1] if finished else None
+        train, held = rod.split(dataset, medium)
         if calibration:
-            train, held = rod.split(dataset, medium)
             ax.plot(train, calibration["train_slopes"], "o", ms=3.4, color=AMBER, zorder=6)
             ax.plot(held, calibration["heldout_slopes"], "o", ms=3.4, mfc="white", mec=AMBER, zorder=6)
+        else:
+            searched = [c for c in entry.get("calibrations", {}).values()
+                        if c.get("acceptance") == "no_feasible_candidate" and c.get("best_search")]
+            if searched:
+                ax.plot(train, searched[-1]["best_search"]["train_slopes"], "x", ms=4.5, mew=1.2, color=AMBER, zorder=6)
         ax.axvline(entry["critical_fraction"], color=MUTED, lw=0.6, ls=(0, (2, 2)))
         ax.set_yscale("log")
         ax.set_ylim(10, 1500)
@@ -686,6 +693,8 @@ def figure_packing_law():
     if any(c.get("train_slopes") for e in data.values() for c in e.get("calibrations", {}).values()):
         handles.append(Line2D([], [], ls="none", marker="o", ms=3.4, color=AMBER,
                               label="calibrated packing law: training (filled), held out (open)"))
+        handles.append(Line2D([], [], ls="none", marker="x", ms=4.5, mew=1.2, color=AMBER,
+                              label="best fit without a feasible candidate (training packings)"))
     figure.legend(handles=handles, loc="outside lower center", ncol=3, fontsize=5.8)
     save(figure, "packing-law-rods", "Rod intrusion with the packing law.")
 

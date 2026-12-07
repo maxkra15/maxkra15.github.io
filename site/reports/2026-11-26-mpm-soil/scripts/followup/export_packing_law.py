@@ -56,6 +56,15 @@ def _calibration(run: Path):
              "max_error_scales": b["metrics"][i][1]}
             for b in batches if b["purpose"] == "train" for i in range(len(b["trial_ids"])) if b["valid_mask"][i]
         ]
+        search = [b for b in batches if b["purpose"] == "train"]
+        best = None
+        for b in search:
+            for i, trial in enumerate(b["trial_ids"]):
+                if b["valid_mask"][i] and (best is None or b["objectives"][i] < best[0]):
+                    values = np.ravel([e["trace"]["values"] for e in b["episode_records"] if e["trial_id"] == trial])
+                    best = (b["objectives"][i], dict(zip(names, b["parameter_values"][i], strict=True)), values)
+        if best is not None:
+            out["best_search"] = {"objective": best[0], "parameters": best[1], "train_slopes": best[2].tolist()}
         retest = [b for b in batches if b["purpose"] == "training_retest"]
         validation = [b for b in batches if b["purpose"] == "validation"]
         if retest:
