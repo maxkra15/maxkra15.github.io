@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Learning Digging in 3D MPM Environments · AMMI</title>
+  <meta name="description" content="A short AMMI research paper on recurrent excavator control in three-dimensional MPM soil, measuring full-bucket pickup from empty and partially filled starts.">
+  <link rel="canonical" href="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Learning Digging in 3D MPM Environments">
+  <meta property="og:description" content="Three-dimensional soil simulation, source-qualified bucket loads, and an independent evaluation across six material families.">
+  <meta property="og:url" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
+  <meta property="og:image" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/media/learned-scoop.jpg">
+  <meta property="og:image:alt" content="A simulated excavator raises a bucket filled with soil from a commanded cut.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="paper.css">
+</head>
+<body>
+  <a class="skip" href="#paper">Skip to paper</a>
+  <div class="page">
+    <header class="masthead">
+      <a href="../">AMMI Research</a>
+      <a href="../../../">All reports</a>
+    </header>
+    <main id="paper">
+      <article aria-labelledby="title">
+        <header class="title-block">
+          <p class="kicker">Research paper <span>·</span> Living edition</p>
+          <h1 id="title">Learning Digging in<br class="title-break"> 3D MPM Environments</h1>
+          <p class="byline">Maximilian Krause <span>·</span> <time datetime="2026-12-07">7 December 2026</time></p>
+        </header>
+        <section class="abstract" aria-labelledby="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>We train a recurrent excavator policy to lift soil from a commanded cut in a three-dimensional material point method (MPM) simulation. The policy uses terrain measurements, joint encoders and bucket reaction forces. We score the original volume and origin of material retained in the raised bucket. Training from partially filled states improved conditional scoop completion from 5/8 to 7/8 over the common starting policy. On 144 independent empty starts, the same policies completed 3 and 6 full scoops, respectively. The results establish learned full-bucket excavation in nominal soil and identify acquisition from fresh starts as the remaining bottleneck.</p>
+        </section>
+        <nav class="contents" aria-label="Paper sections">
+          <a href="#introduction">Introduction</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#discussion">Discussion</a>
+          <a href="#conclusion">Conclusion</a>
+          <a href="#references">References</a>
+        </nav>
+        <section class="body-section" id="introduction">
+          <h2><span>1</span> Introduction</h2>
+          <p>An autonomous digging skill must remove material from the requested cut and lift it securely. A lower surface can also result from soil pushed sideways. We track individual material points so the task can distinguish the two outcomes.</p>
+          <p>AMMI’s mission layer can specify a work area and desired elevation. This study isolates one excavation skill, from the terrain command to a lifted load. The policy supplies the entire digging motion on the empty-start evaluations. Hauling, dumping and multi-machine coordination belong to the broader worksite experiments.</p>
+        </section>
+        <section class="body-section" id="method">
+          <h2><span>2</span> Method</h2>
+          <h3>Simulation and policy</h3>
+          <p>Each episode begins with a fixed-base excavator facing a settled bed of 86,585 material points. Newton advances implicit MPM on a 15 cm sparse grid at 120 Hz. The rigid articulation advances at 480 Hz with joint limits and pose-dependent hydraulic effort limits. Two-way contact feeds the soil reaction back to the machine. We vary cut location and design elevation. The material tests cover nominal, loose, frictional, stiff, cohesive and hard-cohesive soil with synthetic parameters.</p>
+          <p>A 64-unit gated recurrent network trained with proximal policy optimization (PPO) requests swing, boom, stick and bucket velocities at 5 Hz. It reads two 24 × 32 maps of current and target elevation, the cut location relative to the tool, joint encoders, signed bucket reaction and the preceding command. The current surface estimate excludes material in the bucket. Additional simulator measurements are available to the critic during training. <a class="cite" href="#ref-ppo" aria-label="Reference 1">[1]</a> <a class="cite" href="#ref-newton" aria-label="Reference 2">[2]</a></p>
+          <h3>Outcome and training starts</h3>
+          <p>At reset, a particle is eligible if it lies inside the requested footprint and above the design surface. At 30 Hz, we sum the original volume represented by particles whose centers lie inside the bucket cavity. A full scoop requires 585–650 L gross, at least 90% eligible material, a mouth with upward component of at least 0.5 and at least 10 cm of sampled steel clearance above the surveyed ground. All four conditions must hold for 0.4 s within a 30 s episode.</p>
+          <p>Partial reward follows increases in sustained, raised volume from the commanded cut. The objective also penalizes excessive reaction, work against resistance, rapid lip motion and target soil left outside the cut. From a common checkpoint, one arm trains from empty buckets. The other alternates empty starts with native states reached by replaying previously issued policy commands until a still-buried bucket holds 400–575 L with at least 90% assigned material. The approach warms the recurrent state. PPO uses only the subsequent sampled actions and their rewards.</p>
+        </section>
+        <section class="body-section" id="results">
+          <h2><span>3</span> Results</h2>
+          <figure class="evidence">
+            <video controls playsinline preload="none" poster="media/learned-scoop.jpg" width="1440" height="808" aria-label="One learned excavation from empty to a certified full bucket in nominal three-dimensional MPM soil">
+              <source src="media/learned-scoop.mp4" type="video/mp4">
+              <a href="media/learned-scoop.mp4">Download the excavation video</a>
+            </video>
+            <figcaption><strong>Figure 1.</strong> A selected off-centre nominal-soil success, replayed with the frozen policy from an empty bucket at 1×. The raised bucket held 612 L, including 565 L from the commanded cut. The separate ground measurement found 173 L of original target soil displaced outside the cut. <a href="media/learned-scoop.mp4">Open MP4</a></figcaption>
+          </figure>
+          <p><strong>Finishing a partly filled scoop.</strong> On four separately held-out nominal sites selected for a feasible partial-load handoff, we sampled two continuations per site and policy. The parent finished 5/8, the empty-trained policy 6/8 and the partial-load policy 7/8. Five of the six misses across policies exceeded 650 L. These are eight attempts at four sites per policy.</p>
+          <p><strong>Digging from empty.</strong> We evaluated the deterministic policy mean on 96 new nominal cases and 48 new cases split evenly across six material families. All four policies saw the same 144 initial machine and material states. All 576 first episodes remained valid.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Matched empty-start results">
+            <table>
+              <caption>Table 1. Full-scoop counts and mean sustained volume from the commanded cut.</caption>
+              <thead>
+                <tr><th scope="col">Frozen policy</th><th scope="col">Nominal full</th><th scope="col">Mixed full</th><th scope="col">Nominal volume</th><th scope="col">Mixed volume</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Common parent</th><td>5/96</td><td>1/48</td><td>160.6 L</td><td>155.0 L</td></tr>
+                <tr><th scope="row">Empty-start PPO</th><td>2/96</td><td>0/48</td><td>175.7 L</td><td>133.7 L</td></tr>
+                <tr><th scope="row">Partial-load PPO</th><td>2/96</td><td>1/48</td><td>153.5 L</td><td>113.6 L</td></tr>
+                <tr><th scope="row">Nominal specialist</th><td>4/96</td><td>1/48</td><td>256.6 L</td><td>145.8 L</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>All three successes in the mixed panel came from its nominal subset. The partial-load arm sustained less assigned soil on average than empty-start PPO in both panels. Its conditional gain did not carry over to reliable acquisition from empty.</p>
+        </section>
+        <section class="body-section" id="discussion">
+          <h2><span>4</span> Discussion</h2>
+          <p>At six paired locations, the boom spent a median 91.3% of the first contact second at its simulated hydraulic torque limit in hard-cohesive soil, compared with 21.7% in nominal soil. At one second, the hard cases held zero assigned soil, while nominal cases held 22–201 L. In the same contact study, the current 80 kN penalty threshold missed 15 of 41 policy readings at which the boom operated near its limit for at least half of the preceding rigid substeps. A bucket force alone gives an incomplete measure of the effort available at the current pose.</p>
+          <figure class="evidence">
+            <img src="media/bucket-force-and-boom-limit.png" width="1530" height="850" loading="lazy" alt="Scatter plot of 60 policy readings comparing bucket force with time near the boom torque limit. Fifteen near-limit readings are below the 80 kilonewton penalty threshold.">
+            <figcaption><strong>Figure 2.</strong> Bucket reaction and boom torque utilization during contact across 12 nominal and hard-cohesive runs. A rigid substep is near the limit at 99% or more of the available torque.</figcaption>
+          </figure>
+          <p>Werner et al. trained in planar MPM and used a normalized Cartesian shovel interface, force relative to machine capability, and plastic compaction history in the material model. They report 201 policy strokes during field construction of a 42 m embankment. This motivates separate tests of capability-aware force sensing and incremental tool-space commands through the existing servo. The field study measures embankment shaping. Our evidence is confined to simulated source-qualified pickup with one bucket geometry. <a class="cite" href="#ref-werner" aria-label="Reference 3">[3]</a></p>
+        </section>
+        <section class="body-section" id="conclusion">
+          <h2><span>5</span> Conclusion</h2>
+          <p>Full scoops in nominal soil establish that the task is feasible under the learned controller. The next benchmark should measure whether the policy acquires the load independently as terrain and material change. We will compare the proposed interfaces on the same independent empty starts, preserving the full-scoop definition and reporting results by soil family. The partly filled test will remain a separate measure of retention and lift. Testing repeated passes on the same bed will help determine whether explicit compaction memory improves transfer. Hydraulic and soil parameters still require field calibration.</p>
+        </section>
+        <section class="body-section references" id="references">
+          <h2>References</h2>
+          <ol>
+            <li id="ref-ppo">J. Schulman et al. <cite>Proximal Policy Optimization Algorithms.</cite> 2017. <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li>
+            <li id="ref-newton">Newton Physics. <cite>Newton GPU physics simulation engine.</cite> <a href="https://github.com/newton-physics/newton">Project documentation</a></li>
+            <li id="ref-werner">L. Werner et al. <cite>Size Doesn’t Matter: Material-State Reinforcement Learning for Excavator Transferable Soil Manipulation.</cite> 2026. <a href="https://arxiv.org/abs/2609.12677">arXiv:2609.12677</a></li>
+          </ol>
+          <p class="availability">This page documents research findings. AMMI code and policy checkpoints are private. Further results will update this edition.</p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <a href="../#learning">AMMI RL and controllers</a>
+      <a href="../archive/excavation-studies/">Earlier excavation studies</a>
+    </footer>
+  </div>
+</body>
+</html>
