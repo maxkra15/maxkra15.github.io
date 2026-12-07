@@ -84,3 +84,9 @@ footer { border-top: 1px solid var(--line); padding-bottom: 2rem; }
   figure, table, .abstract { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+
+.criteria { max-width: 66ch; margin: .65rem 0; padding-left: 1.4rem; }
+.criteria li { margin-block: .3rem; padding-left: .25rem; }
+.description-table th, .description-table td { text-align: left; vertical-align: top; }
+.description-table tbody th { width: 24%; }
+.description-table td { white-space: normal; }

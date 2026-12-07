@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Learning Digging in 3D MPM Environments · AMMI</title>
-  <meta name="description" content="A short AMMI research paper on recurrent excavator control in three-dimensional MPM soil, measuring full-bucket pickup from empty and partially filled starts.">
+  <meta name="description" content="Simulation, policy training, and matched evaluations of recurrent hydraulic excavator control in three-dimensional material point method soil.">
   <link rel="canonical" href="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Learning Digging in 3D MPM Environments">
-  <meta property="og:description" content="Three-dimensional soil simulation, source-qualified bucket loads, and an independent evaluation across six material families.">
+  <meta property="og:description" content="Three-dimensional soil simulation, source-qualified bucket loads, and matched evaluations across six material families.">
   <meta property="og:url" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:image" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/media/learned-scoop.jpg">
   <meta property="og:image:alt" content="A simulated excavator raises a bucket filled with soil from a commanded cut.">
@@ -32,11 +32,15 @@
         </header>
         <section class="abstract" aria-labelledby="abstract">
           <h2 id="abstract">Abstract</h2>
-          <p>We train a recurrent excavator policy to lift soil from a commanded cut in a three-dimensional material point method (MPM) simulation. The policy uses terrain measurements, joint encoders and bucket reaction forces. We score the original volume and origin of material retained in the raised bucket. Training from partially filled states improved conditional scoop completion from 5/8 to 7/8 over the common starting policy. On 144 independent empty starts, the same policies completed 3 and 6 full scoops, respectively. The results establish learned full-bucket excavation in nominal soil and identify acquisition from fresh starts as the remaining bottleneck.</p>
+          <p>
+            We train a recurrent excavator policy to acquire and lift soil from a commanded cut in a three-dimensional material point method (MPM) simulation. The policy receives terrain measurements, joint encoders and bucket reaction forces. A simulator-side scoring rule uses the original volume and location of individual material points to verify source, capacity and retention. We test whether training from partly filled states improves independent excavation and whether bounded tool-space corrections improve over joint-velocity commands. On four selected nominal sites, conditional completion was 7/8 after partial-load training, 6/8 after empty-start training and 5/8 for the parent. On the same 144 fresh empty starts per policy, the parent completed 6 full scoops and the partial-load policy completed 3. In a separate 72-site comparison, the parent and joint-space residual shared one nominal success and the tool-space residual completed zero. All certified empty-start scoops in the three matched panels occurred in nominal soil. On the 144-site panel, 485 of 560 failed rollouts never simultaneously held the minimum 526.5 L of original target material. These experiments establish learned full-bucket pickup in nominal material and show that insufficient cavity load is the most common observed shortfall.
+          </p>
         </section>
         <nav class="contents" aria-label="Paper sections">
           <a href="#introduction">Introduction</a>
-          <a href="#method">Method</a>
+          <a href="#method">Simulation and task</a>
+          <a href="#learning">Learning</a>
+          <a href="#evaluation">Evaluation</a>
           <a href="#results">Results</a>
           <a href="#discussion">Discussion</a>
           <a href="#conclusion">Conclusion</a>
@@ -44,35 +48,103 @@
         </nav>
         <section class="body-section" id="introduction">
           <h2><span>1</span> Introduction</h2>
-          <p>An autonomous digging skill must remove material from the requested cut and lift it securely. A lower surface can also result from soil pushed sideways. We track individual material points so the task can distinguish the two outcomes.</p>
-          <p>AMMI’s mission layer can specify a work area and desired elevation. This study isolates one excavation skill, from the terrain command to a lifted load. The policy supplies the entire digging motion on the empty-start evaluations. Hauling, dumping and multi-machine coordination belong to the broader worksite experiments.</p>
+          <p>An autonomous excavator has to remove soil from a specified area and carry it clear of the ground. A before-and-after height map captures the shape change, but the surface can drop when the bucket pushes material sideways. In this study we tag the material specified by the cut, then measure how much of it the bucket actually acquires and retains. The scoring instrument can distinguish clean acquisition, displacement beyond the cut, and a load lost during lift.</p>
+          <p>In AMMI, a worksite planner can issue a cut location and design elevation to the machine controller. The policy studied here owns the four joint demands from the first observation of an empty-bucket trial through lift. This isolates a single pickup within the wider worksite workflow. Dumping, base motion, grading and fleet coordination are outside the evaluated task.</p>
+          <p>Egli, Terenzi and Hutter trained a bucket-filling policy with a randomized analytical earthmoving model and evaluated it on a 12 t hydraulic excavator. Werner et al. trained with planar MPM and used normalized end-effector commands, force relative to machine capability, and plastic compaction history. Their field study reports 201 strokes to construct a 42 m embankment. In the AMMI experiments the material can move across and beyond the cutting plane, and particle provenance is part of the pickup outcome. We examine which failures occur during acquisition, which occur during lift, and which parts of the Werner interface transfer to this task. <a class="cite" href="#ref-egli" aria-label="Reference 1">[1]</a> <a class="cite" href="#ref-werner" aria-label="Reference 2">[2]</a></p>
         </section>
         <section class="body-section" id="method">
-          <h2><span>2</span> Method</h2>
-          <h3>Simulation and policy</h3>
-          <p>Each episode begins with a fixed-base excavator facing a settled bed of 86,585 material points. Newton advances implicit MPM on a 15 cm sparse grid at 120 Hz. The rigid articulation advances at 480 Hz with joint limits and pose-dependent hydraulic effort limits. Two-way contact feeds the soil reaction back to the machine. We vary cut location and design elevation. The material tests cover nominal, loose, frictional, stiff, cohesive and hard-cohesive soil with synthetic parameters.</p>
-          <p>A 64-unit gated recurrent network trained with proximal policy optimization (PPO) requests swing, boom, stick and bucket velocities at 5 Hz. It reads two 24 × 32 maps of current and target elevation, the cut location relative to the tool, joint encoders, signed bucket reaction and the preceding command. The current surface estimate excludes material in the bucket. Additional simulator measurements are available to the critic during training. <a class="cite" href="#ref-ppo" aria-label="Reference 1">[1]</a> <a class="cite" href="#ref-newton" aria-label="Reference 2">[2]</a></p>
-          <h3>Outcome and training starts</h3>
-          <p>At reset, a particle is eligible if it lies inside the requested footprint and above the design surface. At 30 Hz, we sum the original volume represented by particles whose centers lie inside the bucket cavity. A full scoop requires 585–650 L gross, at least 90% eligible material, a mouth with upward component of at least 0.5 and at least 10 cm of sampled steel clearance above the surveyed ground. All four conditions must hold for 0.4 s within a 30 s episode.</p>
-          <p>Partial reward follows increases in sustained, raised volume from the commanded cut. The objective also penalizes excessive reaction, work against resistance, rapid lip motion and target soil left outside the cut. From a common checkpoint, one arm trains from empty buckets. The other alternates empty starts with native states reached by replaying previously issued policy commands until a still-buried bucket holds 400–575 L with at least 90% assigned material. The approach warms the recurrent state. PPO uses only the subsequent sampled actions and their rewards.</p>
+          <h2><span>2</span> Simulation and task</h2>
+          <h3>Machine and material</h3>
+          <p>Each world contains one fixed-base excavator with swing, boom, stick and bucket joints, and a settled circular stock of radius 3.05 m. The stock starts with 86,585 representative material points. Each point carries a rest volume of about 0.415 L, as well as velocity and constitutive history. These are numerical integration points representing bulk material. A lagged bucket proxy sends the bucket motion to MPM and returns the material reaction to the articulated machine at unit proxy mass scale. The velocity servo is constrained by joint stops and a pose- and direction-dependent hydraulic effort envelope with a 128.5 kW implement power limit. <a class="cite" href="#ref-newton" aria-label="Reference 3">[3]</a></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Simulation and control timing">
+            <table class="description-table">
+              <caption>Table 1. Configuration used for the principal pickup studies.</caption>
+              <thead><tr><th scope="col">Subsystem</th><th scope="col">Configuration</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Material solver</th><td>Newton implicit MPM, 0.15 m sparse grid, APIC transfer, Q1 velocity and P0 strain basis, PIC512 collider basis, at most 50 solver iterations. Particle projection outside colliders disabled.</td></tr>
+                <tr><th scope="row">Contact and rigid motion</th><td>Material and two-way bucket force updates at 120 Hz. MJWarp rigid articulation integrated at 480 Hz.</td></tr>
+                <tr><th scope="row">Observations and control</th><td>Terrain scan at 10 Hz. Bounded velocity commands, scoring and reward at 30 Hz. New policy action at 5 Hz, held for six 30 Hz controls.</td></tr>
+                <tr><th scope="row">Episode clock</th><td>At most 30 s, or 900 controls and 150 policy decisions. An admitted pickup can end the episode earlier.</td></tr>
+                <tr><th scope="row">Terrain command</th><td>Radially oriented 1.60 m × 1.20 m cut footprint. Commanded grade varies from −0.76 m to −0.68 m in the simulation frame.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>We define six synthetic material families spanning nominal, loose, frictional, stiff, cohesive and hard-cohesive behavior. The family specifies the friction, Young’s modulus and compressive, deviatoric and tensile yield settings. Within a family we draw a shared stiffness and yield multiplier from 0.80 to 1.25, a modulus-only multiplier from 0.90 to 1.10, and a tensile-ratio multiplier from 0.80 to 1.25, all log-uniform. Friction is perturbed by up to 0.04. The constitutive profiles in these experiments have no active hardening or softening law. In particular, prior disturbance does not soften the configured cohesive yield parameters in the hard case. Material names denote synthetic test conditions. No field measurements establish their strengths or texture labels.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Baseline parameters for the six simulated soils">
+            <table>
+              <caption>Table 2. Constitutive parameters before within-family randomization. The tensile limit is a fraction of the compressive yield pressure.</caption>
+              <thead><tr><th scope="col">Family</th><th scope="col">Friction</th><th scope="col">Young’s modulus</th><th scope="col">Compressive yield</th><th scope="col">Deviatoric intercept</th><th scope="col">Tensile ratio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nominal</th><td>0.55</td><td>0.50 MPa</td><td>50 kPa</td><td>0 kPa</td><td>0</td></tr>
+                <tr><th scope="row">Loose</th><td>0.35</td><td>0.25 MPa</td><td>20 kPa</td><td>0 kPa</td><td>0</td></tr>
+                <tr><th scope="row">Frictional</th><td>0.75</td><td>0.50 MPa</td><td>80 kPa</td><td>0 kPa</td><td>0</td></tr>
+                <tr><th scope="row">Stiff</th><td>0.55</td><td>1.50 MPa</td><td>150 kPa</td><td>0 kPa</td><td>0</td></tr>
+                <tr><th scope="row">Cohesive</th><td>0.50</td><td>0.75 MPa</td><td>80 kPa</td><td>3 kPa</td><td>0.05</td></tr>
+                <tr><th scope="row">Hard cohesive</th><td>0.65</td><td>2.00 MPa</td><td>200 kPa</td><td>15 kPa</td><td>0.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>What counts as a full scoop</h3>
+          <p>At reset, we record the immutable IDs of material points inside the commanded footprint and above its design grade. At each 30 Hz control we count the original volumes of points whose centers are inside a closed measurement cavity fitted to the bucket interior. The boundary at the opening is used for counting. It does not close the physical bucket mouth. <var>G</var> is the gross volume in the cavity and <var>A</var> is the volume from the assigned source. Points inside the bucket are excluded from the terrain estimate supplied to the policy.</p>
+          <p>A pickup is certified when all four of the following hold together for 12 consecutive controls (0.4 s).</p>
+          <ol class="criteria">
+            <li>Gross volume <var>G</var> is between 585 and 650 L.</li>
+            <li>Source purity <var>A</var>/<var>G</var> is at least 90%.</li>
+            <li>The upward component of the opening direction is at least 0.5.</li>
+            <li>Every sampled point on the steel is at least 0.10 m above the support-connected ground reference. The score excludes airborne and carried material from this ground estimate and applies the original stock grade as a lower bound.</li>
+          </ol>
+          <p>The certificate tests source according to original stock position. In diagnostics we additionally track first entry through the open mouth and whether the same grain IDs remain in the cavity throughout a chosen lift window. This can distinguish genuinely on-site intake from assigned material that first entered the bucket after being pushed off-site. The extra diagnostic does not change the reported certificate.</p>
+        </section>
+        <section class="body-section" id="learning">
+          <h2><span>3</span> Learning</h2>
+          <h3>Policy inputs and action interface</h3>
+          <p>The actor has 1,554 input features. The actor and critic each use a terrain encoder followed by a single 64-unit gated recurrent unit (GRU) and a 64-unit ELU hidden layer in the policy or value head. Its memory can integrate how the surveyed terrain, measured bucket load and machine motion change in response to preceding actions. The four normalized outputs become swing, boom, stick and curl velocity demands. The hydraulic servo and joint guards constrain the actual motion. Neither the ground-truth soil family nor particle identifiers enter the actor.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Policy and value function observations">
+            <table class="description-table">
+              <caption>Table 3. Information available at inference and during training.</caption>
+              <thead><tr><th scope="col">Input</th><th scope="col">Channels</th><th scope="col">Representation</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Terrain and design</th><td>1,536</td><td>Two 24 × 32 rasters of surveyed surface and desired grade. The map encoder processes local heights and coverage so missing returns can be distinguished from measured flat ground.</td></tr>
+                <tr><th scope="row">Bucket reaction</th><td>3</td><td>Signed force components in the bucket frame, scaled by 100 kN.</td></tr>
+                <tr><th scope="row">Joint encoders</th><td>9</td><td>Sine and cosine of swing, three range-normalized arm positions and four velocity readings normalized by rated speeds.</td></tr>
+                <tr><th scope="row">Previous action</th><td>4</td><td>Most recent bounded normalized joint demand.</td></tr>
+                <tr><th scope="row">Cut direction</th><td>2</td><td>Horizontal tooth-to-cut offset in the upper-carriage frame, scaled by 3 m.</td></tr>
+                <tr><th scope="row">Critic only</th><td>8 extra</td><td>Source share, fill fraction, steel clearance, mouth-up component, two tip-to-cut offsets, tip height relative to the surface reference, and time remaining.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The surveyed map uses simulated LiDAR with 24 elevation channels, a 144° horizontal field of view and a 0.4–35 m range. We model 12 mm range noise, 2% beam dropout and one 30 Hz control of scan latency. Before the first scan arrives, the map encodes unknown coverage. Those choices approximate an available sensor interface. The current simulation does not establish equivalence to a surveyed real machine or installation.</p>
+          <h3>Optimization and reward</h3>
+          <p>We update the recurrent actor and an asymmetric critic with proximal policy optimization (PPO). Training samples actions from a Gaussian policy. Held-out empty-start evaluation uses its deterministic mean. The base and reset-curriculum runs use Adam with fixed learning rate 0.0003, three epochs per update, PPO clipping at 0.2, entropy coefficient 0.005, and generalized advantage estimation with λ = 0.99. The discount per policy decision is 0.998<sup>6</sup> ≈ 0.98806 because each decision spans six native controls. The 30 s deadline ends the objective with zero continuation value. The primary reward pays 12 once for certification. A dense term weighted by 8 pays only new increases in the best sustained raised volume from the cut, normalized by the requested load and attenuated for low purity. The sustained estimate uses a rolling minimum. This gives partial credit for lifting a clean load while discouraging brief volume spikes during penetration. A timeout with a partly filled bucket remains a failed episode. <a class="cite" href="#ref-ppo" aria-label="Reference 4">[4]</a></p>
+          <p>The continuous costs apply to squared force excess above 80 kN, work against the measured resistance, and squared lip overspeed above 1.5 m/s, with respective weights of 0.32, 0.15 and 2 in the normalized objective. A valid terminal additionally pays for new assigned soil settled outside the cut, with a maximum cost of 0.4. An invalid episode receives a penalty of 2. The cut geometry and certificate stay fixed across the learning comparisons. These terms leave entry angle, path, lift timing and curl for the policy to discover.</p>
+          <h3>Training from states reached in simulation</h3>
+          <p>The empty-only and partial-load arms start from identical actor, critic and optimizer states. The partial-load arm interleaves ordinary resets with physically reached states from previously successful nominal trajectories. We replay recorded joint demands in MPM until the bucket is still below the lift threshold, holds 400–575 L and meets the 90% source rule. The recurrent state is reconstructed from the observations and preceding bounded commands seen during that prefix. PPO stores only the subsequently sampled policy actions and their rewards. In a separate comparison we move the admission window earlier to 300–400 L and compare with the 400–575 L window using a shared newer parent. The two windows are disjoint at their boundary.</p>
+          <p>In each reset ablation, both arms perform eight updates from 4,800 policy decisions per arm. Four L40S workers each contribute one selected learning lane per 24-world physics fixture. The handoff-window comparison uses one pooled minibatch per epoch. A separate nominal-specialization run uses 16 L40S GPUs, 192 learning worlds and 24 PPO updates, yielding 691,200 policy decisions. The smaller ablations address which starting state teaches a skill. The larger run increases nominal exposure.</p>
+          <h3>Joint-space and tool-space corrections</h3>
+          <p>Inspired by the Cartesian interface in Werner et al., we train two small residual policies on a common frozen parent. One issues a correction in the original four joint velocities. The other requests incremental yaw, radial tooth travel, tooth height and bucket pitch. Measured-state inverse kinematics maps these requests to the same joint interface. Both respect a common 0.30 Euclidean norm cap on the issued normalized joint correction. The hydraulic and software guards act downstream. Both arms sample with a fixed Gaussian standard deviation of 0.50 before the tanh transform. The joint and tool residuals scale that transformed sample by 0.25 and 0.15, respectively, before projection into the shared motor envelope. We train only the added policy head and the critic for six PPO updates and 21,600 decisions per arm on one L40S each. The reference actor uses the same joint-stop projection with zero learned correction. <a class="cite" href="#ref-werner" aria-label="Reference 2">[2]</a></p>
+        </section>
+        <section class="body-section" id="evaluation">
+          <h2><span>4</span> Evaluation protocol</h2>
+          <p>Each empty-start panel compares frozen actors on the same initial robot state, material points and histories, cut geometry, source IDs and initial sensor inputs. Each actor runs once per site, with no operation scripted before the policy takes control. Only the first outcome enters the denominator and a native invalid is a failure. The two curriculum panels combine nominal-only and six-family cases. The action-interface panel is balanced across the same six families. Within each panel we pair by site. The repeated policies on a matched site are multiple outcomes of one sampled condition.</p>
+          <p>The primary endpoint is the full pickup certificate. Mean sustained assigned volume measures the best minimum assigned volume over a raised 0.4 s window. It can be positive without a full pickup. Peak assigned volume localizes failures before that window. We also report off-cut displacement and peak bucket force when available. The selected partial-load continuations and single-site engineering probes answer separate questions. None is counted as a fresh-start success.</p>
         </section>
         <section class="body-section" id="results">
-          <h2><span>3</span> Results</h2>
+          <h2><span>5</span> Results</h2>
           <figure class="evidence">
             <video controls playsinline preload="none" poster="media/learned-scoop.jpg" width="1440" height="808" aria-label="One learned excavation from empty to a certified full bucket in nominal three-dimensional MPM soil">
               <source src="media/learned-scoop.mp4" type="video/mp4">
               <a href="media/learned-scoop.mp4">Download the excavation video</a>
             </video>
-            <figcaption><strong>Figure 1.</strong> A selected off-centre nominal-soil success, replayed with the frozen policy from an empty bucket at 1×. The raised bucket held 612 L, including 565 L from the commanded cut. The separate ground measurement found 173 L of original target soil displaced outside the cut. <a href="media/learned-scoop.mp4">Open MP4</a></figcaption>
+            <figcaption><strong>Figure 1.</strong> A selected off-centre nominal-soil success. The frozen policy controls the machine from an empty bucket. At 1× playback the pickup takes about 4.2 s. The raised bucket held 612 L gross and 565 L from the commanded cut. A separate ground measurement found 173 L of assigned soil displaced outside the cut. <a href="media/learned-scoop.mp4">Open MP4</a></figcaption>
           </figure>
-          <p><strong>Finishing a partly filled scoop.</strong> On four separately held-out nominal sites selected for a feasible partial-load handoff, we sampled two continuations per site and policy. The parent finished 5/8, the empty-trained policy 6/8 and the partial-load policy 7/8. Five of the six misses across policies exceeded 650 L. These are eight attempts at four sites per policy.</p>
-          <p><strong>Digging from empty.</strong> We evaluated the deterministic policy mean on 96 new nominal cases and 48 new cases split evenly across six material families. All four policies saw the same 144 initial machine and material states. All 576 first episodes remained valid.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Matched empty-start results">
+          <h3>5.1 Partly filled starts improve conditional completion</h3>
+          <p>On four held-out nominal sites selected for a feasible partly filled handoff, we sampled two continuations per policy per site. The parent completed 5/8, the empty-trained policy 6/8 and the partial-load policy 7/8. Five of the six misses across the three actors exceeded 650 L. During training the partial-load arm completed 26/29 admitted handoffs and 0/25 new empty starts. The empty-only arm completed 3/17 recurring-site episodes and 0/16 new empty starts. These counts show what the policy can finish once the bucket already contains material.</p>
+          <h3>5.2 Independent excavation remains unreliable</h3>
+          <p>The first panel used 96 new nominal sites and 48 mixed sites, eight per family. All 576 first episodes remained valid. The original parent achieved the highest full-pickup count. The nominal specialist sustained more assigned soil on nominal sites, averaging 256.6 L against the parent’s 160.6 L, with one fewer full pickup there. All three successes in the mixed panel occurred on its nominal sites.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Results on 144 matched empty starts per policy">
             <table>
-              <caption>Table 1. Full-scoop counts and mean sustained volume from the commanded cut.</caption>
-              <thead>
-                <tr><th scope="col">Frozen policy</th><th scope="col">Nominal full</th><th scope="col">Mixed full</th><th scope="col">Nominal volume</th><th scope="col">Mixed volume</th></tr>
-              </thead>
+              <caption>Table 4. Full pickups and mean sustained assigned volume on 144 fresh starts per actor.</caption>
+              <thead><tr><th scope="col">Frozen policy</th><th scope="col">Nominal full</th><th scope="col">Mixed full</th><th scope="col">Nominal volume</th><th scope="col">Mixed volume</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Common parent</th><td>5/96</td><td>1/48</td><td>160.6 L</td><td>155.0 L</td></tr>
                 <tr><th scope="row">Empty-start PPO</th><td>2/96</td><td>0/48</td><td>175.7 L</td><td>133.7 L</td></tr>
@@ -81,32 +153,65 @@
               </tbody>
             </table>
           </div>
-          <p>All three successes in the mixed panel came from its nominal subset. The partial-load arm sustained less assigned soil on average than empty-start PPO in both panels. Its conditional gain did not carry over to reliable acquisition from empty.</p>
-          <p>In a second matched evaluation, three frozen actors each faced 192 fresh empty starts, with 96 nominal-only and 96 balanced across six soils. The common parent completed 2/192 full pickups. Training with handoffs at 300–400 L completed 3/192, and handoffs at 400–575 L completed 1/192. All six full pickups occurred in nominal soil. Three native invalids count as failures. This comparison provides little evidence that moving the training handoff earlier improves excavation from empty.</p>
-          <p>We then trained bounded corrections to the same frozen parent in joint velocity and incremental tool coordinates. On 72 matched empty starts across six soils, the projected parent and the joint-space policy each completed 1/72 full pickups at the same nominal site. The tool-space policy completed 0/72. Five invalid episodes count as failures. None of the three policies retained assigned soil through the required raised hold on any of the 12 hard-cohesive sites.</p>
+          <p>The minimum source volume for any full scoop is 526.5 L (90% of 585 L). Of the 560 misses in this panel, 485 never reached that assigned volume, even briefly. Another 12 reached the assigned minimum at some point but never reached the gross minimum. The remaining 63 reached both peak thresholds separately without certification. Separate peaks do not establish that all gates coincided.</p>
+          <p>Failure stage varied by soil. On the eight hard-cohesive sites, the largest assigned volume across four actors was one point, about 0.415 L. On loose soil, 16 of 32 policy–site trials acquired at least 150 L and three retained that much through a legal raised window. On stiff soil, all 32 acquired at least 150 L and 27 retained it through the raised window. The 150 L threshold describes partial progress and is below the required load. On a separate selected loose-soil recording, a frozen policy did complete a full scoop. That trajectory establishes feasibility on one loose site outside these panels.</p>
+          <h3>5.3 Moving the handoff earlier gives a small count difference</h3>
+          <p>During training the earlier and later handoff arms finished 10/21 and 3/19 conditional episodes, respectively, and 1/20 and 2/18 ordinary empty starts. The subsequent matched evaluation used 96 fresh nominal-only sites and 96 mixed sites, 16 per family. The earlier handoff completed one more full scoop than the common parent and two more than the later handoff. All six completed scoops across the three actors occurred on nominal material. These small counts leave the direction and size of any generalization benefit uncertain.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Results on 192 matched starts per handoff policy">
+            <table>
+              <caption>Table 5. Matched empty-start evaluation after changing the handoff window. Invalids are included as failures.</caption>
+              <thead><tr><th scope="col">Frozen policy</th><th scope="col">Nominal full</th><th scope="col">Mixed full</th><th scope="col">All full</th><th scope="col">Invalid</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Common parent</th><td>1/96</td><td>1/96</td><td>2/192</td><td>2</td></tr>
+                <tr><th scope="row">300–400 L handoff</th><td>2/96</td><td>1/96</td><td>3/192</td><td>0</td></tr>
+                <tr><th scope="row">400–575 L handoff</th><td>1/96</td><td>0/96</td><td>1/192</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>5.4 Neither action residual adds a new success</h3>
+          <p>The action-interface comparison bound three frozen actors to 72 fresh starts, with 12 sites per family. The projected parent and joint residual succeeded at the same nominal site. The tool residual completed no pickups. On all 12 hard-cohesive sites, no actor retained any assigned material through the raised dwell. Parent and joint residual each briefly enclosed up to 2.90 L assigned at one of those sites.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Joint versus tool action results on 72 matched starts">
+            <table>
+              <caption>Table 6. Frozen action-interface comparison. Volume and force means include valid early measurements from episodes later classified as invalid.</caption>
+              <thead><tr><th scope="col">Frozen policy</th><th scope="col">Full</th><th scope="col">Invalid</th><th scope="col">Sustained assigned</th><th scope="col">Off-cut displacement</th><th scope="col">Peak reaction</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Projected parent</th><td>1/72</td><td>2</td><td>49.37 L</td><td>217.52 L</td><td>104.72 kN</td></tr>
+                <tr><th scope="row">Joint residual</th><td>1/72</td><td>1</td><td>48.97 L</td><td>210.98 L</td><td>102.61 kN</td></tr>
+                <tr><th scope="row">Tool residual</th><td>0/72</td><td>2</td><td>44.26 L</td><td>211.35 L</td><td>106.46 kN</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Each paired contrast has 70 jointly valid sites. Against the projected parent, the joint residual gained 5.29 L of sustained assigned soil on average, displaced 4.69 L less and reduced peak reaction by 1.49 kN. The tool residual held 3.09 L less, displaced 5.31 L less and raised peak reaction by 1.85 kN. During training, the common correction cap bound 2.9% of joint residuals and 17.9% of tool residuals. The two interfaces therefore shared a joint-space bound while producing different exploration after inverse kinematics. This test qualifies neither interface for hard-soil pickup.</p>
         </section>
         <section class="body-section" id="discussion">
-          <h2><span>4</span> Discussion</h2>
-          <p>At six paired locations, the boom spent a median 91.3% of the first contact second at its simulated hydraulic torque limit in hard-cohesive soil, compared with 21.7% in nominal soil. At one second, the hard cases held zero assigned soil, while nominal cases held 22–201 L. In the same contact study, the current 80 kN penalty threshold missed 15 of 41 policy readings at which the boom operated near its limit for at least half of the preceding rigid substeps. A bucket force alone gives an incomplete measure of the effort available at the current pose.</p>
+          <h2><span>6</span> Discussion and limitations</h2>
+          <h3>Actuator effort and soil acquisition</h3>
+          <p>In a six-location diagnostic using a frozen force-feedback residual controller, the boom spent a median 91.3% of the first contact second at its simulated hydraulic pressure-derived torque cap in hard-cohesive soil, compared with 21.7% in nominal soil. At one second, hard cases held zero assigned soil and nominal cases held 22–201 L. The 80 kN reward threshold missed 15 of 41 policy readings where the boom was near its limit for at least half of the preceding rigid substeps. A reaction scalar measures tool loading. The remaining torque available to change the motion also depends on pose and load direction.</p>
           <figure class="evidence">
             <img src="media/bucket-force-and-boom-limit.png" width="1530" height="850" loading="lazy" alt="Scatter plot of 60 policy readings comparing bucket force with time near the boom torque limit. Fifteen near-limit readings are below the 80 kilonewton penalty threshold.">
-            <figcaption><strong>Figure 2.</strong> Bucket reaction and boom torque utilization during contact across 12 nominal and hard-cohesive runs. A rigid substep is near the limit at 99% or more of the available torque.</figcaption>
+            <figcaption><strong>Figure 2.</strong> Bucket reaction and boom torque utilization during the first contact second of 12 nominal and hard-cohesive runs. At each policy observation the vertical coordinate is the fraction of preceding rigid substeps at or above 99% of available boom torque.</figcaption>
           </figure>
-          <p>We tested 120 and 240 Hz material and force updates from the same measured 24.5 L hard-cohesive bite, holding rigid integration at 480 Hz and replaying identical joint demands. The original load continuously retained at first clearance rose from 12.0 to 12.9 L. Neither run sustained the required purity, mouth orientation and clearance together for 0.4 s. We kept 120 Hz for training. This single comparison measures retention after entry.</p>
-          <p>Werner et al. trained in planar MPM and used a normalized Cartesian shovel interface, force relative to machine capability, and plastic compaction history in the material model. They report 201 policy strokes during field construction of a 42 m embankment. This motivates separate tests of capability-aware force sensing and incremental tool-space commands through the existing servo. The field study measures embankment shaping. Our evidence is confined to simulated source-qualified pickup with one bucket geometry. <a class="cite" href="#ref-werner" aria-label="Reference 3">[3]</a></p>
+          <p>In a separate one-state retention test, we doubled material and force-feedback updates from 120 to 240 Hz, held rigid integration at 480 Hz and replayed the same joint demands. The hard-cohesive bucket began with 24.5 L assigned. Original soil continuously retained at first 10 cm clearance changed from 12.03 to 12.86 L. Neither cadence produced a clean, upright 0.4 s hold. This test starts after acquisition and provides a narrow check of retention at one solver setting change.</p>
+          <p>A controlled hard-soil diagnostic altered the approach before contact. Relative to a slowed reference it added 1.64° of negative pitch with a 15 mm difference at the lower tooth. The first two seconds after each measured entry held 31.12 L of sustained, on-site material versus 24.90 L for the slowed reference. The unmodified motion subsequently raised the most on-site material, 49.38 L, compared with 36.10 L for the tilted motion. Pitch differed by just 0.25° at each branch’s actual first-grain entry. This diagnostic changed the approach but did not isolate entry angle, and none of the three runs achieved full pickup.</p>
+          <h3>Simulation cost</h3>
+          <p>In a headless PPO update on one RTX PRO 6000 Blackwell, 12, 24 and 48 parallel MPM worlds delivered 115.6, 128.2 and 128.2 aggregate 30 Hz controls/s. At the same batch sizes the measured peaks were 8,746, 14,919 and 27,625 MiB. The matched configuration used six controls per policy decision, so 128.2 controls/s is 21.4 policy decisions/s across the GPU. The 16-GPU nominal training run reported 183.6 policy decisions/s (1,101.8 native controls/s) in its own L40S setup. These rates include PPO and exclude construction, bed settling and rendering. The single-GPU comparison has one timed update at each batch size. In the 16-GPU nominal course, 115 out of 4,631 completed stochastic training episodes passed the certificate, with 34 invalids included as failures. These training counts use the evolving policy.</p>
+          <h3>Scope and next measurements</h3>
+          <p>The largest held-out exposure is 16 mixed-panel sites per family per actor, and rare full pickups carry substantial sampling uncertainty. A fixed base, one bucket geometry, a 15 cm grid and synthetic constitutive profiles limit external validity. Soil history changes in the benchmark through deformation and transport. It lacks a calibrated change in yield strength leading to the progressive breakup of bonded soil. The tests provide no real-machine performance or safety validation. The nominal video shows one selected trajectory and should be read alongside the full denominators.</p>
+          <p>The next comparisons should use matched undisturbed and repeat-pass cases to measure force–displacement, material movement through the mouth and off-cut loss. Capability-relative sensing can be evaluated against fixed-threshold sensing on matched starts. A calibrated soil-history model would require independent force and deformation measurements, including the difference between first-cut and repeat-cut resistance. Analytical soil can support faster exploration. In a separate prescribed hard-soil descent at 0.24 m/s, the baseline analytical model averaged 3.3 kN of vertical reaction with the cutting edge leading and 2.3 kN with the plate flat. MPM produced 140.6 and 749.5 kN under the same prescribed trajectories. A prescribed tool can exceed a free machine’s available effort, so this comparison measures the model gap under an imposed displacement. All frozen policy endpoints in this paper use native MPM.</p>
         </section>
         <section class="body-section" id="conclusion">
-          <h2><span>5</span> Conclusion</h2>
-          <p>Full scoops in nominal soil establish that the task is feasible under the learned controller. The next benchmark should measure whether the policy acquires the load independently as terrain and material change. We will compare the proposed interfaces on the same independent empty starts, preserving the full-scoop definition and reporting results by soil family. The partly filled test will remain a separate measure of retention and lift. Testing repeated passes on the same bed will help determine whether explicit compaction memory improves transfer. Hydraulic and soil parameters still require field calibration.</p>
+          <h2><span>7</span> Conclusion</h2>
+          <p>A learned recurrent policy can execute a full, source-qualified excavation from an empty bucket in nominal 3D MPM soil. Physically reached training states support learning to finish a partly loaded scoop. The matched empty-start results show that acquiring the required material under joint and hydraulic limits is a distinct and unresolved learning problem. The scoring rule and paired site protocol make it possible to test changes in the soil and control interfaces while retaining the same pickup outcome.</p>
         </section>
         <section class="body-section references" id="references">
           <h2>References</h2>
           <ol>
-            <li id="ref-ppo">J. Schulman et al. <cite>Proximal Policy Optimization Algorithms.</cite> 2017. <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li>
+            <li id="ref-egli">P. Egli, L. Terenzi and M. Hutter. <cite>Reinforcement Learning-Based Bucket Filling for Autonomous Excavation.</cite> IEEE Transactions on Field Robotics, 2024. <a href="https://doi.org/10.1109/TFR.2024.3432508">DOI</a></li>
+            <li id="ref-werner">L. Werner, P. Eyschen, S. Costello, P. Micarelli, A. Cramariuc and M. Hutter. <cite>Size Doesn’t Matter: Material-State Reinforcement Learning for Excavator Transferable Soil Manipulation.</cite> 2026. <a href="https://arxiv.org/abs/2609.12677">arXiv:2609.12677</a></li>
             <li id="ref-newton">Newton Physics. <cite>Newton GPU physics simulation engine.</cite> <a href="https://github.com/newton-physics/newton">Project documentation</a></li>
-            <li id="ref-werner">L. Werner et al. <cite>Size Doesn’t Matter: Material-State Reinforcement Learning for Excavator Transferable Soil Manipulation.</cite> 2026. <a href="https://arxiv.org/abs/2609.12677">arXiv:2609.12677</a></li>
+            <li id="ref-ppo">J. Schulman et al. <cite>Proximal Policy Optimization Algorithms.</cite> 2017. <a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li>
           </ol>
-          <p class="availability">This page documents research findings. AMMI code and policy checkpoints are private. Further results will update this edition.</p>
+          <p class="availability">This living research paper publishes methods, measurements and selected recordings. The principal simulator release is based on Isaac Lab b394817136b0, Newton 838ddf544927 and Warp 1.20.0. AMMI’s implementation, training artifacts and policy checkpoints remain private.</p>
         </section>
       </article>
     </main>
