@@ -6,6 +6,8 @@ The full record moves to supplement.html (see make_supplement.py); this page cit
 """
 
 import json
+
+PR = '<a href="https://github.com/newton-physics/newton/pull/5885">newton-physics/newton#5885</a>'
 import re
 import sys
 from pathlib import Path
@@ -94,13 +96,14 @@ def build(report: Path):
       "validates it on held-out conditions. From independently measured friction angles, MPM predicts plate intrusion "
       "into loose and coarse dry granular media within 7–12 % of the largest measured stress and, once a numerical loss "
       "of volume is corrected, the deposit of a collapsing granular column within the measurement scatter; calibrating "
-      "on that deposit recovers the measured friction angle within 0.4°. MPM misses wherever the soil's state sets the "
-      "force: rod resistance rises 5- to 16-fold with packing while a constant friction rises 1.1-fold, closely packed "
+      "on that deposit recovers the measured friction angle within 0.4°. With one constant friction, MPM misses wherever "
+      "the soil's state sets the force: rod resistance rises 5- to 16-fold with packing while a constant friction rises 1.1-fold, closely packed "
       "media come out twice too stiff, and moist field sand reaches a tenth of the measured pressure. Calibration was "
       "accepted for three granular media and for a robot raking workflow on synthetic logs, and refused, with a reason, "
       "where the model could not represent the data. A packing law we added to the solver, in which friction and "
-      "dilatancy follow each particle's packing, reproduces the packing effect in rod intrusion and, with a small "
-      "slope, predicts closely packed media from loose ones.</p>\n"
+      "dilatancy follow each particle's packing, reproduces the packing effect in rod intrusion, predicts closely "
+      "packed media from loose ones with a small slope, and raises the pull-out force of buried rods from about half "
+      "of the measured one to 55–101 %; it is proposed to Newton as an experimental feature.</p>\n"
       '<div class="findings">'
       "<div class=\"finding\"><b>7–12 %</b><p>Error of plate-intrusion stresses predicted from measured friction for "
       "loose and coarse granular media; a granular collapse is predicted within the scatter once volume is conserved."
@@ -326,10 +329,13 @@ def build(report: Path):
       "densest. The same mismatch explains the closely packed media of the plate intrusion. Section 7 adds packing to the "
       "model.</p>\n"
       '<h3 id="moist"><span class="n">5.4</span>Moist natural sand</h3>\n'
-      "<p>With the friction and cohesion measured in triaxial tests, the replica reaches about a tenth of the plate "
+      "<p>With the friction of the drained triaxial tests at each preparation's density, which already makes the "
+      "friction depend on packing, and the measured cohesion of zero, the replica reaches about a tenth of the plate "
       "pressure measured at 80 mm sinkage in moist Cullinan sand, and it barely distinguishes the preparations, whose "
-      "measured pressures differ far more than their densities (supplement). Moisture adds suction and the preparation adds "
-      "structure, and a constant friction and cohesion carry neither.</p>\n</section>\n\n")
+      "measured pressures differ far more than their densities (supplement). Calibrating the cohesion, or the solver's "
+      "compaction hardening, did not reproduce how the pressure grows with sinkage either (Section 6). Packing alone "
+      "therefore does not explain this case; the suction of a sand with 6.5 % water and the structure each preparation "
+      "leaves are the likely missing pieces, and neither is in the model.</p>\n</section>\n\n")
 
     # ---------------------------------------------------------------- 6 calibration
     t3 = fig("table", "outcomes")
@@ -389,8 +395,11 @@ def build(report: Path):
       "is sheared, which brings it to the critical packing <i>φ</i><sub>c</sub> and the critical friction "
       f"<i>μ</i><sub>c</sub>; loose material starts weaker (Video {n_v2}). The law sets the friction and the dilatancy of "
       "the solver's existing yield surface and flow rule, which already track <i>J</i><sub>p</sub> for compaction "
-      "hardening. With <i>k</i> = 0, the default, the solver is unchanged and its 359 implicit-MPM tests pass; the change "
-      "is local and not yet proposed to Newton.</p>\n"
+      "hardening. With <i>k</i> = 0, the default, the solver is unchanged. We have proposed the law to Newton as an "
+      f"experimental feature (draft pull request {PR}). There its attributes are named after the solid fraction "
+      "(<code>mpm:solid_fraction</code>, <code>mpm:solid_fraction_critical</code>, "
+      "<code>mpm:solid_fraction_slope</code>), because the solver already uses “packing” for the space its "
+      "particles fill, and all 321 implicit-MPM tests of current Newton pass.</p>\n"
       "<p><strong>Rod intrusion.</strong> Without fitting, with the tabulated angle as the critical friction, the critical "
       "packing reported by Ruck et al. and <i>k</i> = 4, the law reproduces how strongly rod resistance rises with "
       "packing: 6.6-fold in sand against 6.4-fold measured and 8.7-fold in the lunar simulant against 8.1-fold, where a "
@@ -406,7 +415,15 @@ def build(report: Path):
       "frictions calibrated on the close packings themselves and four times better than their tabulated angles. With "
       "<i>k</i> = 4 they come out twice too stiff, at either time step. The slope that fits is therefore not the same in "
       "both experiments, and loose material in this law cannot contract back towards the critical state; a compaction cap "
-      "that depends on the packing would add that.</p>\n")
+      "that depends on the packing would add that.</p>\n"
+      "<p><strong>Rod pull-out.</strong> With a constant friction the simulated peak force of the 15 rods of "
+      f"{cite('douglas2026', 'Douglas et al. (2026)')} is 20–54 % of the measured one, and no friction fits both "
+      "short and long rods (supplement Section 3.4). Without fitting, with the tilt-table friction as the critical "
+      "friction, <i>φ</i><sub>0</sub> from the bulk density and an assumed grain density, and four settings declared "
+      "together (<i>k</i> = 3 or 4, <i>φ</i><sub>c</sub> = 0.57 or 0.59), the law raises the four 5 cm rods buried 5–20 cm "
+      "deep from 42–54 % of the measured force to 55–72 % at the weakest setting and 72–101 % at the strongest. The "
+      "eleven rods that reach the surface stay at 17–38 %: the dilation the law adds raises the resistance of the "
+      "confined, buried rods but not of those at the surface, whose deficit remains unexplained.</p>\n")
     S(figure("packing-law-rods", "packing-law-rods", w7, h7,
              "Three panels of rod-intrusion force slope against packing fraction for sand, glass beads and a lunar "
              "simulant, measured and simulated with a constant friction and with the packing law.",
@@ -427,18 +444,22 @@ def build(report: Path):
     S('<section id="discussion"><h2><span class="n">8</span>Discussion and limitations</h2>\n'
       "<p>Implicit MPM in Newton predicts dry granular forces and flow from a measured friction angle when the material "
       "is near its critical state, and calibration can then be trusted on held-out conditions. Where the soil's state "
-      "sets the strength (packing, moisture, structure), calibrating a constant friction cannot fix the model: the fits "
-      "compensate at the training conditions and fail elsewhere, and newton-calibration says so instead of releasing "
-      "them. A packing law captures part of the missing physics; a compaction cap for loose material and a cohesion that "
-      "depends on moisture are the next steps. Numerical choices matter as much as material parameters in two places: "
+      "sets the strength, calibrating one constant friction cannot fix the model: the fits compensate at the training "
+      "conditions and fail elsewhere, and newton-calibration says so instead of releasing them. For packing in dry "
+      "granular media this was the missing physics: friction and dilatancy that follow the packing reproduced the "
+      "packing effect in rod intrusion, predicted close packings from loose ones and recovered most of the pull-out "
+      "force of buried rods (Section 7). For moist sand it was "
+      "not: friction from the triaxial tests at each preparation's density and the solver's compaction hardening were "
+      "both tried, and neither reproduced how the pressure grows with sinkage, which leaves suction and structure, not "
+      "yet in the model; the packing law of Section 7 was not run on this case. Numerical choices matter as much as material parameters in two places: "
       "the default discretization loses volume in dense granular flow, and the end of a granular flow depends on the "
       "transfer and integration schemes.</p>\n<ul>"
       "<li>The five experiments of this paper were chosen from nine; the column collapse was added after the first "
       "results, to test a case inside the model's expected range.</li>"
       "<li>Several datasets are single tests (moist sand, collapse) or digitized from a figure (collapse); the robot logs "
       "are synthetic.</li>"
-      "<li>The packing law is a local change tested on two experiments, and the overpacking recovery is experimental in "
-      "Newton.</li>"
+      "<li>The packing law was tested on three experiments with few settings and is proposed to Newton as an "
+      "experimental feature; the overpacking recovery is experimental in Newton.</li>"
       "<li>Results hold for the resolutions, time steps and solver settings tested, on the stated Newton and Warp "
       "revisions.</li></ul>\n</section>\n\n")
 
@@ -446,11 +467,14 @@ def build(report: Path):
     S('<section id="conclusion"><h2><span class="n">9</span>Conclusion</h2>\n'
       "<p>Implicit MPM in Newton predicts soil–tool forces from measured friction for dry granular media near their "
       "critical state and, once its volume is conserved, the deposit of a granular flow; calibration recovers the "
-      "measured friction from that deposit and was accepted wherever the model could represent the material. It does not "
-      "capture strength that depends on the soil's state, and calibration cannot make up for that: newton-calibration "
-      "refused such fits with a reason rather than releasing them. A packing law in the solver reproduces the packing "
-      "effect in rod intrusion and predicts close packings from loose ones, but not yet with one slope for every "
-      "experiment. For robots on real soils, state-dependent strength in the solver matters more than further tuning of "
+      "measured friction from that deposit and was accepted wherever the model could represent the material. With one "
+      "constant friction it misses strength that depends on the soil's state, and calibration cannot make up for that: "
+      "newton-calibration refused such fits with a reason rather than releasing them. Friction and dilatancy that follow "
+      "the packing recover most of that strength in dry granular media, reproducing the packing effect in rod intrusion, "
+      "predicting close packings from loose ones and most of the pull-out force of buried rods, though not yet with one "
+      "slope for every experiment or for rods at the surface. In moist sand, "
+      "friction from the triaxial tests at each preparation's density and the solver's compaction hardening did not "
+      "reproduce the measurements, which leaves suction as the next candidate. For robots on real soils, state-dependent strength in the solver matters more than further tuning of "
       "a constant friction.</p>\n</section>\n\n")
     S('<section id="open"><h2><span class="n">10</span>Open items: what to revisit</h2>\n'
       "<p>These runs ended without a conclusion about the model and should be repeated before they are used; the "
@@ -467,15 +491,16 @@ def build(report: Path):
       "its repetitions are reported.</li>"
       "<li><strong>Column collapse</strong>: why the experiment's early front is steeper, and a rheology that lets a "
       "granular surface stop as abruptly as real grains do.</li>"
-      "<li><strong>Packing law</strong>: compaction of loose material, one slope for different experiments, and "
-      "time-step convergence at large slopes.</li>"
+      "<li><strong>Packing law</strong>: compaction of loose material, one slope for different experiments, "
+      "time-step convergence at large slopes, and the pull-out resistance of rods at the surface.</li>"
       "<li><strong>newton-calibration</strong>: a conservation check in the qualification, validation reported per "
       "observable, and probe points that stay within the measured force range.</li></ul>\n</section>\n\n")
 
     # ---------------------------------------------------------------- 10 conclusion and availability
     S('<section id="availability"><h2>Data and code</h2>\n'
       "<p>The simulations are the <code>examples/mpm_soil</code> case of newton-calibration, prepared on commit "
-      "<code>c52a6ce</code> and not yet merged; the packing law is a local change to Newton <code>9deb629</code>. The "
+      "<code>c52a6ce</code> and not yet merged; the packing law ran as a local change to Newton <code>9deb629</code> "
+      f"and is proposed to Newton in {PR} with renamed attributes and the same law. The "
       "<a href=\"supplement.html\">supplement</a> (<a href=\"supplement.pdf\">PDF</a>) holds the full record of all nine "
       "experiments, every calibration run, the numerical study and the details of each replica. Data, figures, videos "
       "and scripts are in this report's folder: <a href=\"data/\">data</a>, <a href=\"figures/figures.json\">figures</a>, "

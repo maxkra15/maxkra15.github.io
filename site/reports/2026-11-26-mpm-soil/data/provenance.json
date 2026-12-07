@@ -916,6 +916,18 @@
    "hardware": "OSMO L40S GPUs (Warp 1.20.0.dev20261120) and the workstation RTX PRO 6000 Blackwell (Warp 1.20.0.dev20261117)",
    "videos": {
     "media/rod-packing-law.mp4": "loosest and densest sand with the calibrated law, coloured by packing fraction; workstation GPU, 0.25 ms"
+   },
+   "renamed_and_proposed": "after these runs the attributes were renamed with the same law (mpm:packing_dilatancy to mpm:solid_fraction_slope, mpm:packing_fraction to mpm:solid_fraction, mpm:critical_packing_fraction to mpm:solid_fraction_critical), the packing fraction is capped at one instead of ten times its initial value (only material compacted to Jp < phi_0 is affected), invalid inputs are rejected, and the law was proposed to Newton as the draft pull request newton-physics/newton#5885 (commit c6fc525 on Newton main 8e9b99a), where all 321 implicit-MPM tests pass",
+   "pullout_workstation": {
+    "description": "rod pull-out (C), 15 straight rods, literature setup at 1 ms without fitting: the constant friction and the packing law with the tilt-table friction as critical friction, phi_0 = 1630 / 2650 (grain density assumed) and k = 3 or 4 with phi_c = 0.57 or 0.59; all five declared and run together",
+    "runs": [
+     "constant",
+     "k3_c059",
+     "k3_c057",
+     "k4_c059",
+     "k4_c057"
+    ],
+    "data": "data/pullout_packing_law.json"
    }
   }
  },
@@ -945,7 +957,8 @@
   "column_collapse.json": "column collapse (H): digitized measurements, free-surface outlines and observations of the predictions at the measured and the calibrated friction, and every calibration attempt with its time-step check, search and validation",
   "subsoiler.json": "subsoiler (I): measured forces and soil, predictions with the DEM-derived soil, the time-step, resolution and share-width checks, both calibration designs with every candidate, and the low-tool-friction diagnostic",
   "collapse_diagnostics.json": "column-collapse diagnostics: scores, area, packing, speeds and the farthest particle through time for every numerical variant, the free surfaces of the default and corrected predictions, the moving particles at 0.6 s and the sliding-layer test",
-  "packing_law.json": "packing law: rod slopes per packing for the constant friction and the law (k sweep, with and without overpacking recovery), every calibration attempt with its time-step probes, and the plate-intrusion predictions of the close packings"
+  "packing_law.json": "packing law: rod slopes per packing for the constant friction and the law (k sweep, with and without overpacking recovery), every calibration attempt with its time-step probes, and the plate-intrusion predictions of the close packings",
+  "pullout_packing_law.json": "rod pull-out with the packing law: measured and predicted peak force per rod for the constant friction and four law settings, with their normalized RMSE"
  },
  "scripts": {
   "scripts/export_data.py": "derives data/ from the newton-calibration archive and run directories",
@@ -967,7 +980,9 @@
   "scripts/followup/compare_sim.py": "collapse simulations for the comparison video",
   "scripts/followup/render_compare.py": "renders the collapse comparison video",
   "scripts/followup/rod_law_video_sim.py": "rod intrusion with the calibrated packing law, recording packing fractions",
-  "scripts/followup/render_rod_law.py": "renders the packing-law video"
+  "scripts/followup/render_rod_law.py": "renders the packing-law video",
+  "scripts/followup/pullout_law_sweep.py": "rod pull-out with the packing law, one setting per run",
+  "scripts/followup/export_pullout_law.py": "collects the pull-out runs into data/pullout_packing_law.json"
  },
  "acceptance_limits": {
   "plate_intrusion": {
@@ -1058,6 +1073,10 @@
   {
    "date": "2026-12-07",
    "summary": "restructured into a 12-page paper (index.html, report.pdf) and a supplement with the full record (supplement.html, supplement.pdf); new videos of the collapse runout and of the packing law; final outcomes of the sand and LHS-1 packing-law calibrations; 44 calibration runs"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "rod pull-out with the packing law (paper Section 7, supplement Section 3.4); the law proposed to Newton as a draft pull request with renamed attributes; wording on strength that depends on the soil's state made precise (the packing law was not run on moist sand)"
   }
  ],
  "videos": {

@@ -46,9 +46,9 @@ def main(out):
     worlds = [
         {
             "friction": LAW["mu_c"],
-            "packing_dilatancy": LAW["k"],
-            "packing_fraction": phi,
-            "critical_packing_fraction": fixed["critical_fraction"],
+            "solid_fraction_slope": LAW["k"],
+            "solid_fraction": phi,
+            "solid_fraction_critical": fixed["critical_fraction"],
             "bulk_density": fixed["grain_density"] * phi,
             "gravity": fixed["gravity"],
             "radius": 0.5 * float(numeric["rod_diameter"]),

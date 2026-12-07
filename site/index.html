@@ -139,9 +139,11 @@
         <p class="summary">
           Do simulated soil forces match measurements? Newton's implicit MPM is tested against published experiments,
           from granular intrusion and a collapsing granular column to moist field sand and a robot raking workflow.
-          Dry granular forces and flow are predicted from measured friction; strength that depends on packing and
-          moisture is the missing physics, which calibration with newton-calibration refuses to paper over. A packing
-          law added to the solver reproduces the packing effect in rod intrusion. A supplement holds the full record.
+          Dry granular forces and flow are predicted from measured friction. With one constant friction the model
+          misses strength that depends on packing and moisture, and calibration with newton-calibration refuses to
+          paper over it. A packing law added to the solver, now proposed to Newton, recovers the packing effect in rod
+          intrusion and much of the pull-out force of buried rods; moisture remains open. A supplement holds the full
+          record.
         </p>
         <ul class="chips" aria-label="Report topics">
           <li>Implicit MPM</li>

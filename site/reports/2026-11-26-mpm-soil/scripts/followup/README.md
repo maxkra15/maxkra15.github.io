@@ -38,3 +38,12 @@ Videos of the paper (revision of 7 December 2026; set `NEWTON_CALIBRATION` to a 
 - `rod_law_video_sim.py` simulates rod intrusion into the loosest and densest sand with the calibrated packing law and
   records each particle's plastic volume ratio; `render_rod_law.py` renders the packing fraction around the rod and the
   force against depth.
+
+Rod pull-out with the packing law (revision of 7 December 2026):
+
+- `pullout_law_sweep.py` predicts the 15 straight rods of the pull-out case (C) with the constant friction or with the
+  packing law at one slope and critical packing; `export_pullout_law.py` collects the five runs into
+  `data/pullout_packing_law.json`.
+- The runs used Newton's attribute names of that day, `mpm:packing_dilatancy`, `mpm:packing_fraction` and
+  `mpm:critical_packing_fraction`. These scripts and `rod_law_video_sim.py` use the names proposed to Newton,
+  `mpm:solid_fraction_slope`, `mpm:solid_fraction` and `mpm:solid_fraction_critical`, for the same law.
