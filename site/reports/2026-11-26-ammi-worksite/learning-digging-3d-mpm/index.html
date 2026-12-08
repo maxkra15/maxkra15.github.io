@@ -28,12 +28,12 @@
         <header class="title-block">
           <p class="kicker">Research paper <span>·</span> Living edition</p>
           <h1 id="title">Learning Digging in<br class="title-break"> 3D MPM Environments</h1>
-          <p class="byline">Maximilian Krause <span>·</span> <time datetime="2026-12-07">7 December 2026</time></p>
+          <p class="byline">Maximilian Krause <span>·</span> <time datetime="2026-12-07">7 December 2026</time> <span>·</span> Updated <time datetime="2026-12-08">8 December 2026</time></p>
         </header>
         <section class="abstract" aria-labelledby="abstract">
           <h2 id="abstract">Abstract</h2>
           <p>
-            We train a recurrent excavator policy to acquire and lift soil from a commanded cut in a three-dimensional material point method (MPM) simulation. The policy receives terrain measurements, joint encoders and bucket reaction forces. A simulator-side scoring rule uses the original volume and location of individual material points to verify source, capacity and retention. We test whether training from partly filled states improves independent excavation and whether bounded tool-space corrections improve over joint-velocity commands. On four selected nominal sites, conditional completion was 7/8 after partial-load training, 6/8 after empty-start training and 5/8 for the parent. On the same 144 fresh empty starts per policy, the parent completed 6 full scoops and the partial-load policy completed 3. In a separate 72-site comparison, the parent and joint-space residual shared one nominal success and the tool-space residual completed zero. All certified empty-start scoops in the three matched panels occurred in nominal soil. On the 144-site panel, 485 of 560 failed rollouts never simultaneously held the minimum 526.5 L of original target material. These experiments establish learned full-bucket pickup in nominal material and show that insufficient cavity load is the most common observed shortfall.
+            We train a recurrent excavator policy to acquire and lift soil from a commanded cut in a three-dimensional material point method (MPM) simulation. The policy receives terrain measurements, joint encoders and bucket reaction forces. A simulator-side scoring rule uses the original volume and location of individual material points to verify source, capacity and retention. We test whether training from partly filled states improves independent excavation and whether bounded tool-space corrections improve over joint-velocity commands. On four selected nominal sites, conditional completion was 7/8 after partial-load training, 6/8 after empty-start training and 5/8 for the parent. On the same 144 fresh empty starts per policy, the parent completed 6 full scoops and the partial-load policy completed 3. In a separate 72-site comparison, the parent and joint-space residual shared one nominal success and the tool-space residual completed zero. All certified empty-start scoops in the three matched panels occurred in nominal soil. On the 144-site panel, 485 of 560 failed rollouts never simultaneously held the minimum 526.5 L of original target material. These experiments establish learned full-bucket pickup in nominal material and show that insufficient cavity load is the most common observed shortfall. A dry loose follow-up records one clean pickup in eight fresh full-load tests and three complete bin deliveries from a selected cut.
           </p>
         </section>
         <nav class="contents" aria-label="Paper sections">
@@ -42,6 +42,7 @@
           <a href="#learning">Learning</a>
           <a href="#evaluation">Evaluation</a>
           <a href="#results">Results</a>
+          <a href="#loose-transfer">Loose-soil transfer</a>
           <a href="#discussion">Discussion</a>
           <a href="#conclusion">Conclusion</a>
           <a href="#references">References</a>
@@ -182,6 +183,13 @@
             </table>
           </div>
           <p>Each paired contrast has 70 jointly valid sites. Against the projected parent, the joint residual gained 5.29 L of sustained assigned soil on average, displaced 4.69 L less and reduced peak reaction by 1.49 kN. The tool residual held 3.09 L less, displaced 5.31 L less and raised peak reaction by 1.85 kN. During training, the common correction cap bound 2.9% of joint residuals and 17.9% of tool residuals. The two interfaces therefore shared a joint-space bound while producing different exploration after inverse kinematics. This test qualifies neither interface for hard-soil pickup.</p>
+          <h3 id="loose-transfer">5.5 Loose-soil pickup and delivery</h3>
+          <p>In a matched follow-up on dry loose MPM soil, each of three actors ran 24 fresh empty starts. Eight starts per actor requested 585 L. The parent and ordinary PPO control each passed zero of those eight under the stricter history check. An actor-only rehearsal pass after the same PPO update used eight successful partial-lift histories recorded in native MPM. The resulting actor passed one of eight. That run held 587.6 L gross, including 529.9 L from the commanded cut. The stricter check also required the load to stay below its episode limit throughout and the final off-cut movement to remain within 58.5 L. All 72 first episodes were valid. Neither timing variant in a separate matched test added a clean 585 L pickup. Parent and both variants scored 0/24 each.</p>
+          <p>On a selected cut, native loose-soil runs started with empty buckets and delivered 600.4 L, 599.6 L and 596.7 L into three physical bins. The frozen pickup policy controlled excavation, measured feedback controlled the loaded carry, and a separate frozen policy controlled bucket opening. The simulator switched phases after a qualified pickup and a stable carry. Every grain tracked from pickup settled inside the corresponding bin. The three runs establish feasibility with different receivers at one proven cut. The test of new cut and receiver combinations remains incomplete.</p>
+          <p>In a separate native open-ground trial, a learned scoop handed off 512.5 L to feedback carry and release. Of that load, 325.3 L settled inside the commanded pad and 187.1 L settled outside. The bucket retained the tracked load until release and the simulation remained valid. The trial missed the placement criterion. Open-ground placement still needs to account for where the stream lands during opening.</p>
+          <h3 id="analytical-transfer">5.6 Analytical pretraining and native MPM transfer</h3>
+          <p>A separate analytical-soil PPO run reached 11,383 aggregate policy decisions per second over 2,048 worlds on four L40S GPUs. In a paired transfer test across six material families, the existing and modified analytical tooth-contact models each produced 3/48 native MPM passes at 300 L and 0/48 at 585 L.</p>
+          <p>In a native hard-soil diagnostic, a frozen actor ran 12 starts at each of 10%, 20% and 100% of the original tensile and deviatoric bond terms. The best sustained, pure raised loads were 65.1 L, 132.8 L and 0 L. Full pickups were 0/12 at each strength. One invalid simulation at 10% is included as a failure. Field calibration would require independent force and deformation measurements.</p>
         </section>
         <section class="body-section" id="discussion">
           <h2><span>6</span> Discussion and limitations</h2>
@@ -201,7 +209,7 @@
         </section>
         <section class="body-section" id="conclusion">
           <h2><span>7</span> Conclusion</h2>
-          <p>A learned recurrent policy can execute a full, source-qualified excavation from an empty bucket in nominal 3D MPM soil. Physically reached training states support learning to finish a partly loaded scoop. The matched empty-start results show that acquiring the required material under joint and hydraulic limits is a distinct and unresolved learning problem. The scoring rule and paired site protocol make it possible to test changes in the soil and control interfaces while retaining the same pickup outcome.</p>
+          <p>A learned recurrent policy can execute a full, source-qualified excavation from an empty bucket in nominal 3D MPM soil. Physically reached training states support learning to finish a partly loaded scoop. The matched empty-start results show that acquiring the required material under joint and hydraulic limits is a distinct and unresolved learning problem. The loose-soil follow-up demonstrates selected full pickups and bin deliveries with a learned pickup, learned opening and feedback carry. Reliable delivery across fresh cuts and open-ground targets remains unresolved.</p>
         </section>
         <section class="body-section references" id="references">
           <h2>References</h2>
