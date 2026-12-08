@@ -1,0 +1,77 @@
+{
+  "workload": "One L40S, analytical height field, SAC cut-only training",
+  "profiles": [
+    {
+      "num_envs": 1024,
+      "end_to_end_control_steps_per_second": 61796.9325805695,
+      "peak_vram_mib": 29340,
+      "actual_replay_capacity": 1048576,
+      "requested_replay_capacity": 1048576,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1280,
+      "end_to_end_control_steps_per_second": 71333.64446725878,
+      "peak_vram_mib": 35822,
+      "actual_replay_capacity": 1310720,
+      "requested_replay_capacity": 1310720,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1536,
+      "end_to_end_control_steps_per_second": 78914.44442908754,
+      "peak_vram_mib": 42038,
+      "actual_replay_capacity": 1572864,
+      "requested_replay_capacity": 1572864,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1600,
+      "end_to_end_control_steps_per_second": 80237.44926262561,
+      "peak_vram_mib": 43898,
+      "actual_replay_capacity": 1638400,
+      "requested_replay_capacity": 1638400,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1664,
+      "end_to_end_control_steps_per_second": 83423.50839631139,
+      "peak_vram_mib": 45374,
+      "actual_replay_capacity": 1703936,
+      "requested_replay_capacity": 1703936,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1696,
+      "end_to_end_control_steps_per_second": 83407.91114686735,
+      "peak_vram_mib": 46220,
+      "actual_replay_capacity": 1736704,
+      "requested_replay_capacity": 1736704,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1728,
+      "end_to_end_control_steps_per_second": 83766.93467664227,
+      "peak_vram_mib": 47020,
+      "actual_replay_capacity": 1769472,
+      "requested_replay_capacity": 1769472,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1792,
+      "end_to_end_control_steps_per_second": 85659.36780796284,
+      "peak_vram_mib": 48330,
+      "actual_replay_capacity": 1835008,
+      "requested_replay_capacity": 1835008,
+      "exit_code": 0
+    },
+    {
+      "num_envs": 1856,
+      "end_to_end_control_steps_per_second": null,
+      "peak_vram_mib": 48492,
+      "actual_replay_capacity": null,
+      "requested_replay_capacity": 1900544,
+      "exit_code": 1
+    }
+  ]
+}

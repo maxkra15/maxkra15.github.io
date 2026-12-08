@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A research report on Franka soil manipulation, streaming MPM, policy transfer, and observations for deforming surfaces.">
+  <link rel="canonical" href="https://maxkra15.github.io/reports/2026-12-08-franka-soil-manipulation/">
+  <link rel="stylesheet" href="report.css">
+  <script src="report.js" defer></script>
+  <title>Franka soil manipulation · Maximilian Krause</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to article</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a href="../../">Research reports</a>
+      <time datetime="2026-12-08">8 December 2026</time>
+    </div>
+    <div class="wrap hero">
+      <p class="eyebrow">RSS granular-terrain study · Tabletop manipulation</p>
+      <h1>Franka soil manipulation</h1>
+      <p class="subtitle">Streaming granular simulation, goal-conditioned policy transfer, and the challenge of initiating a cut.</p>
+      <p class="byline">Maximilian Krause</p>
+      <nav aria-label="Article sections">
+        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a>
+        <a href="#observations">Interactive observations</a><a href="#reproduction">Reproduction</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <figure class="hero-film">
+      <video controls playsinline preload="none" poster="../2026-12-06-franka-composed-soil/media/mpm-before-after.jpg" aria-label="Matched Franka fork rollouts in streaming MPM before and after native adaptation">
+        <source src="../2026-12-06-franka-composed-soil/media/mpm-before-after.mp4" type="video/mp4">
+        <a href="../2026-12-06-franka-composed-soil/media/mpm-before-after.mp4">Download the matched rollout</a>
+      </video>
+      <figcaption><strong>Figure 1.</strong> Matched rollouts on a held-out fork in streaming MPM. Native adaptation raised the second region’s improvement from 42% to 82%. The two runs share the bed, tool and requested surface. <a href="../2026-12-06-franka-composed-soil/media/mpm-before-after.json">Recording provenance</a></figcaption>
+    </figure>
+
+    <section class="abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>We study tabletop soil shaping with a seven-joint Franka Panda and compare a fast deformable height field with a streaming material point method (MPM). On the prescribed stroke used in the RSS study, streaming MPM advances the same tabletop scene 5.8 times faster than full MPM. Demonstration-trained policies reproduce withheld, physically generated strokes and two-pass shapes. On the same 16 native MPM short-stroke targets, an MPM-trained actor completes 16 and a height-field-trained actor completes 11. For two-pass elbows and forks, native adaptation improves completion from 4/48 to 46/48. The online learning result is more limited. After 5,000 updates, a PPO policy with success-guided resets completes 81/126 held-out cuts from mid-contact and 0/126 from approach. Matched interventions show that many in-contact starts can succeed with a vertical lift, which explains why aggregate training success overstates autonomous cutting. We outline a camera-based reconstruction experiment for transfer and compare direct height fields with a native surfel reconstruction in the browser. On one synthetic-depth sequence, fusion preserved many occluded cells and had 4.73 mm median error in the edited region.</p>
+    </section>
+
+    <section id="method">
+      <p class="eyebrow section-label">01 · Method</p>
+      <h2>Shape the surface with seven joint commands</h2>
+      <div class="two-col">
+        <div>
+          <p>A rounded tool redistributes sand in a 56 × 70 cm tray. A target height map specifies where material should be removed and deposited. The policy receives a 28 × 32 surface representation, target-relative height error, joint feedback and tool pose, and commands seven joint targets. The cut-only PPO experiment relaxes deposition, keeping the requested excavation and limiting unintended removal outside it.</p>
+          <p><strong>Height-field physics.</strong> Swept tool contact moves material between neighboring columns. Slope-dependent flux relaxes steep faces and a pressure law couples the soil back to the arm. <strong>Streaming MPM.</strong> A moving particle pool advances the contact neighborhood. Settled columns outside the pool retain height and grain count for later particle reconstruction.</p>
+        </div>
+        <figure>
+          <img loading="lazy" src="../2026-12-05-franka-soil-shaping/figures/target-maps.png" alt="Signed requested surface changes for local cuts, bends, parallel cuts, and the withheld fork and corner designs">
+          <figcaption><strong>Figure 2.</strong> Target height changes on a common scale. Blue requests excavation and red requests deposition.</figcaption>
+        </figure>
+      </div>
+      <p class="paper-note">The RSS Stage 1 benchmark uses a prescribed motion and 30 Hz control. The later large-scale PPO experiment uses 15 Hz control, a 64-control horizon and a binary cut-only objective. These protocols answer different questions.</p>
+    </section>
+
+    <section id="throughput">
+      <p class="eyebrow section-label">02 · Simulation cost</p>
+      <h2>Restricting material updates to the tool neighborhood</h2>
+      <p>We replay the same Franka joint commands in the two MPM configurations using a 6 mm grid and four physics steps per control step. Full MPM advances all 901,320 material points. The streaming run reaches 57,466 live and supporting points in a pool with 100,000 slots.</p>
+      <div class="table-scroll" tabindex="0">
+        <table aria-label="RSS prescribed-stroke simulation performance">
+          <thead><tr><th scope="col">Prescribed stroke</th><th scope="col">Control steps/s</th><th scope="col">Peak GPU memory</th></tr></thead>
+          <tbody><tr><th scope="row">Full MPM</th><td>6.8</td><td>10.46 GiB</td></tr>
+          <tr><th scope="row">Streaming MPM</th><td><strong>39.3</strong></td><td><strong>3.24 GiB</strong></td></tr></tbody>
+        </table>
+      </div>
+      <p>A separate same-GPU L40S sweep of the analytical height field and SAC learner reached 85,659 end-to-end control steps/s at 1,792 trays. This is a different learner workload and soil model. The measured MPM speedup above is the controlled full-versus-streaming comparison.</p>
+      <details><summary>Density, solver fidelity and training measurements</summary>
+        <p>Particle density affects the result as well as cost. For one prescribed-motion panel, two particle samples per voxel edge produced peaks around 8 mm, while the one-sample runs in that panel produced no final ridge above 0.5 mm. For a separate higher-density stroke, full and streamed MPM gave peak ridge heights of 8.45 and 8.98 mm. The RMS difference over the 28 changed cells was 1.48 mm.</p>
+        <p><a href="../2026-12-05-franka-soil-shaping/figures/density-replay.png">Density replay</a> · <a href="../2026-12-05-franka-soil-shaping/data/dense-mpm-32gpu.json">Native training throughput</a> · <a href="../2026-12-06-franka-composed-soil/data/native-sac-training.json">Native online adaptation record</a> · <a href="data/heightfield-density.json">Analytical height-field sweep</a></p>
+      </details>
+    </section>
+
+    <section id="results">
+      <p class="eyebrow section-label">03 · Policy results</p>
+      <h2>Imitation and transfer on measured goal surfaces</h2>
+      <p>We use the settled outcomes of simulated demonstrations as reachable target surfaces. Time-conditioned joint imitation gives an initial policy, with native demonstrations used for adaptation. On two-pass goals, completion requires progress in each affected region, plus tool clearance and settling. This prevents a successful first pass from masking a missed second region.</p>
+      <div class="table-scroll" tabindex="0">
+        <table aria-label="Held-out native MPM policy comparisons">
+          <thead><tr><th scope="col">Held-out native MPM panel</th><th scope="col">Height-field weights</th><th scope="col">Native training or adaptation</th><th scope="col">Shuffled goal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single strokes</th><td>11/16</td><td><strong>16/16</strong></td><td>0/16</td></tr>
+            <tr><th scope="row">Two-pass elbows and forks</th><td>4/48</td><td><strong>46/48</strong></td><td>0/48</td></tr>
+            <tr><th scope="row">Broader oblique pairs</th><td>0/16</td><td><strong>11/16</strong></td><td>0/16</td></tr>
+            <tr><th scope="row">Broader parallel pairs</th><td>2/16</td><td><strong>10/16</strong></td><td>0/16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption-note">Each row compares actors on the same native test goals. Demonstration counts, policy architectures and success criteria vary across panels. The single-stroke comparison uses 128 native training strokes and 512 height-field training strokes. <a href="../2026-12-05-franka-soil-shaping/data/native-mpm-paired-results.json">Single-stroke data</a> · <a href="../2026-12-06-franka-composed-soil/data/native-policy-scores.json">Two-pass data</a></p>
+      <div class="media-grid">
+        <figure>
+          <video controls playsinline preload="none" poster="../2026-12-06-franka-composed-soil/media/broad-fresh.jpg" aria-label="Two held-out two-pass goals in the height-field simulator">
+            <source src="../2026-12-06-franka-composed-soil/media/broad-fresh.mp4" type="video/mp4">
+            <a href="../2026-12-06-franka-composed-soil/media/broad-fresh.mp4">Download the height-field rollouts</a>
+          </video>
+          <figcaption><strong>Figure 3.</strong> A height-field-trained policy completes held-out oblique and parallel pairs. <a href="../2026-12-06-franka-composed-soil/media/broad-fresh.json">Recording provenance</a></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="../2026-12-06-franka-composed-soil/media/mpm-broad-final-comparison.jpg" aria-label="Matched broad two-pass rollouts in streaming MPM">
+            <source src="../2026-12-06-franka-composed-soil/media/mpm-broad-final-comparison.mp4" type="video/mp4">
+            <a href="../2026-12-06-franka-composed-soil/media/mpm-broad-final-comparison.mp4">Download the MPM rollouts</a>
+          </video>
+          <figcaption><strong>Figure 4.</strong> The adapted actor completes the shown oblique pair. The parallel example misses the first region’s 55% improvement threshold. <a href="../2026-12-06-franka-composed-soil/media/mpm-broad-final-comparison.json">Recording provenance</a></figcaption>
+        </figure>
+      </div>
+      <p>Three composed actors completed 0/64 hand-designed fork and corner targets under the original whole-bed criterion. We have yet to establish whether those maps are physically attainable with this tool. Native demonstration adaptation improved performance on measured targets, while the follow-on SAC run retained 46/48 on the same native elbows and forks. <a href="../2026-12-06-franka-composed-soil/data/procedural-nearest-measurement.json">Procedural support analysis</a></p>
+    </section>
+
+    <section id="rl">
+      <p class="eyebrow section-label">04 · Online learning</p>
+      <h2>The reset curriculum rewarded finishing more often than starting</h2>
+      <p>We trained PPO with a binary cut reward and Beta success-guided sampling (SGS) on an analytical height field. The run used 32 L40S GPUs, 53,248 trays, 32 controls per update and 5,000 updates. Requested-goal success peaked at 58.2% over a 100-update window and averaged 44.7% over the final window. The log pools outcomes across reset phases.</p>
+      <figure class="result-figure">
+        <img loading="lazy" src="figures/ppo-diagnosis.png" alt="Training success peaks around update 1200 and later falls. The final policy solves 81 of 126 mid-contact starts and zero of 126 approach starts. A lift solves 122 of 126 after a reference has already shaped the sand.">
+        <figcaption><strong>Figure 5.</strong> The learning curve and fixed panels measure different reset distributions. A vertical-lift control tests how much of the late success comes from clearing the tool. <a href="data/ppo-training.json">Training windows</a> · <a href="data/ppo-controls.json">Control comparisons</a></figcaption>
+      </figure>
+      <p>The final actor solves 81/126 held-out cases from saved mid-contact starts and 0/126 from approach. It also solves 0/256 fixed training-bank approach starts with sampled actions. In a separate intervention, replacing the reference with PPO at first contact solves 1/126. At a later handoff, the reference has already brought 119/126 cuts within shape tolerance. PPO completes 97/126 and a vertical lift completes 122/126 from that point.</p>
+      <p>Early decisions from approach earn a sparse reward about 35 controls into the successful reference, compared with four controls for successful PPO finishes. The final actor also saturates its actions. Its mean exceeds the physical input bounds in 77% of joint coordinates at held-out approach resets. Screening all resets with lift and hold controls, guaranteeing early-cut practice within SGS, and testing bounded exploration are the next controlled changes.</p>
+    </section>
+
+    <section id="observations">
+      <p class="eyebrow section-label">05 · Perception and transfer</p>
+      <h2>How should the policy observe a moving bed?</h2>
+      <p>A simulator height field gives a direct map of the current surface. A camera sees only the visible part of it. Fusing posed depth frames can supply context behind the arm, but a remembered surface can become stale when the tool moves sand out of view. The live controls use a browser height-field model. The other tab opens a recorded native surfel reconstruction of a simulated stroke.</p>
+
+      <div class="demo-wrap">
+        <div class="demo-nav" aria-label="Observation examples">
+          <a href="demo/?view=heightfield" data-demo="heightfield" aria-current="true">Height field</a>
+          <a href="demo/?view=fusion" data-demo="fusion">nvblox_next surfels</a>
+        </div>
+        <iframe id="observation-demo" title="Interactive soil observation comparison" src="demo/?view=heightfield" loading="lazy"></iframe>
+        <p class="demo-caption">Run or step the WebAssembly height-field model. In the surfel view, scrub the recorded CUDA reconstruction and inspect the fused height, surfels or visible depth. The live fusion proxy is a separate illustration.</p>
+      </div>
+
+      <h3>Where nvblox_next fits</h3>
+      <p>WeaveRL reconstructs batched RGB-D streams as surfels and queries the map for collision avoidance in a geometric controller. Its separate point-cloud baseline feeds scene geometry into a neural policy. For this task we would project the live surfels into tray coordinates and give the actor an estimated height, validity and observation age on the same grid as the height-field baseline. The action space, target, solver and scoring can then stay fixed. <a href="https://arxiv.org/html/2609.18685v2#S3">WeaveRL method</a></p>
+      <p><strong>Native reconstruction smoke test.</strong> We generated synthetic 128 × 144 overhead depth from 26 samples of a recorded Isaac Lab height-field stroke, excluding a moving tool mask. An isolated CUDA runtime fused the stream, retaining estimates for 364 of 400 occluded cell-frames. Median per-frame height MAE was 0.30 mm over the tray and 4.73 mm over the 46 cells where the target changed by more than 2 mm. This single sequence shows why the edited region needs its own error metric. <a href="demo/native-nvblox-replay.json">Recorded surfel fixture</a></p>
+      <p>In the published rigid tabletop benchmark, 1,024 maps require 10.6 GB at 80 × 60 depth, and reconstruction accuracy is measured with a 3 cm threshold. Our cuts are millimeter-scale and deform as the tool passes. A useful first test measures tray-frame height error on the cut and ridge, visibility, stale-surface error after occluded motion, and reconstruction workload. The policy comparison should then use identical depth frames with per-frame registration and temporal fusion, with simulator height as a privileged reference. <a href="https://arxiv.org/html/2609.18685v2#S4.SS1">WeaveRL reconstruction benchmark</a></p>
+      <p>The native replay uses an isolated CUDA environment. nvblox_next’s pinned Torch version differs from the task environment’s version, and we have not trained a policy through the mapper. The earlier PPO run already had the full simulator surface. Its approach failure points to training and control. Reconstruction is a hypothesis for handling occlusion and transfer to hardware, and a gain in policy success remains to be measured.</p>
+    </section>
+
+    <section id="reproduction">
+      <p class="eyebrow section-label">06 · Reproduction</p>
+      <h2>Task, controls and release artifacts</h2>
+      <p>The archive-free analytical task is registered as <code>IsaacContrib-Franka-Soil-Manipulation</code>. It uses Isaac Lab’s direct workflow for coupled robot and soil stepping, Newton for rigid-body simulation and RSL‑RL for PPO. Its default agent uses bounded joint increments, 64-control rollouts and a binary cut-only reward on procedural targets. The eight-environment rollout and two PPO updates passed smoke validation. The new PPO configuration has yet to be evaluated for policy quality. <a href="https://github.com/maxkra15/IsaacLab/tree/feature/franka-soil-manipulation-task">Task branch</a></p>
+      <pre><code>uv run --extra rsl-rl isaaclab train --task IsaacContrib-Franka-Soil-Manipulation --num_envs 8 --viz none</code></pre>
+      <ul class="reference-list">
+        <li><a href="https://github.com/maxkra15/IsaacLab/releases/tag/franka-soil-native-mpm-curves-v1">Native MPM single-stroke dataset and checkpoints</a></li>
+        <li><a href="https://github.com/maxkra15/IsaacLab/releases/tag/franka-soil-composition-v1">Two-pass policy checkpoints and training assets</a></li>
+        <li><a href="../2026-12-06-franka-composed-soil/data/native-transport.json">Matched cut and deposit volumes</a> and <a href="../2026-12-06-franka-composed-soil/media/mpm-rollout-traces.zip">recorded MPM traces</a></li>
+        <li>Steiner et al., <a href="https://arxiv.org/abs/2609.18685">WeaveRL</a>, 2026. Zhang et al., <a href="https://arxiv.org/abs/2610.12465">Success-Guided Sampling</a>, 2026.</li>
+        <li><a href="../2026-11-26-mpm-soil/">Companion report on granular-model validation and calibration</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="../../">All research reports</a><a href="https://github.com/maxkra15/maxkra15.github.io">Report source</a></footer>
+</body>
+</html>

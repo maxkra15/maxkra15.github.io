@@ -1,0 +1,488 @@
+{
+  "run": "https://wandb.ai/nvidia-isaac/franka_sandshape/runs/franka-soil-cut-ppo-sgs-32-1",
+  "state": "finished",
+  "final_history_step_zero_based": 4999,
+  "closes_after_updates": 5000,
+  "final_steps_per_second": 2371423,
+  "rank_count": 32,
+  "global_environments": 53248,
+  "global_control_steps": 8519680000,
+  "peak_window_by_success_rate": {
+    "first_update": 1201,
+    "last_update": 1300,
+    "episodes": 5781036,
+    "success_rate": 0.581583128006814,
+    "initial_mae_mm": 5.887740916151262,
+    "final_mae_mm": 2.9495398107565425,
+    "invalid_rate": 0.0
+  },
+  "peak_ten_update_window": {
+    "_step": 1209,
+    "Soil/success_rate": 0.5996127373773363,
+    "Soil/completed_episodes": 600626,
+    "Soil/initial_mae_mm": 5.9231813884785165,
+    "Soil/final_mae_mm": 2.8920449713705842,
+    "Soil/invalid_rate": 0
+  },
+  "final_window": {
+    "first_update": 4901,
+    "last_update": 5000,
+    "episodes": 4547829,
+    "success_rate": 0.4474205164706061,
+    "initial_mae_mm": 5.579303388713297,
+    "final_mae_mm": 3.3771841106397225,
+    "invalid_rate": 0.0
+  },
+  "windows": [
+    {
+      "first_update": 1,
+      "last_update": 100,
+      "episodes": 3575041,
+      "success_rate": 0.2890677337686477,
+      "initial_mae_mm": 6.019899322671646,
+      "final_mae_mm": 4.175159744309676,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 101,
+      "last_update": 200,
+      "episodes": 4057478,
+      "success_rate": 0.37766045804807813,
+      "initial_mae_mm": 5.915061424415342,
+      "final_mae_mm": 3.6684555423201344,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 201,
+      "last_update": 300,
+      "episodes": 4166657,
+      "success_rate": 0.39733556181850344,
+      "initial_mae_mm": 5.875391842715601,
+      "final_mae_mm": 3.5246704064516434,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 301,
+      "last_update": 400,
+      "episodes": 4106663,
+      "success_rate": 0.3884655254156477,
+      "initial_mae_mm": 5.854526839258845,
+      "final_mae_mm": 3.5225964565682695,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 401,
+      "last_update": 500,
+      "episodes": 3975358,
+      "success_rate": 0.36671690952110475,
+      "initial_mae_mm": 5.8458377042648655,
+      "final_mae_mm": 3.5516633366545913,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 501,
+      "last_update": 600,
+      "episodes": 3934881,
+      "success_rate": 0.35993998293722224,
+      "initial_mae_mm": 5.846299184507761,
+      "final_mae_mm": 3.572789549388337,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 601,
+      "last_update": 700,
+      "episodes": 4028231,
+      "success_rate": 0.3762572206013012,
+      "initial_mae_mm": 5.837695370335959,
+      "final_mae_mm": 3.5072224046964537,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 701,
+      "last_update": 800,
+      "episodes": 4064850,
+      "success_rate": 0.3843861397099524,
+      "initial_mae_mm": 5.842393112562987,
+      "final_mae_mm": 3.4754412411173012,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 801,
+      "last_update": 900,
+      "episodes": 4077470,
+      "success_rate": 0.38597757923418197,
+      "initial_mae_mm": 5.842228790728733,
+      "final_mae_mm": 3.4623294160580635,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 901,
+      "last_update": 1000,
+      "episodes": 3945565,
+      "success_rate": 0.3594884382845043,
+      "initial_mae_mm": 5.870645785781635,
+      "final_mae_mm": 3.512658020438285,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1001,
+      "last_update": 1100,
+      "episodes": 4755856,
+      "success_rate": 0.47823693568518477,
+      "initial_mae_mm": 5.938811694302528,
+      "final_mae_mm": 3.2292495313880294,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1101,
+      "last_update": 1200,
+      "episodes": 5620254,
+      "success_rate": 0.5680166768263498,
+      "initial_mae_mm": 5.957087946223216,
+      "final_mae_mm": 2.9916703890461926,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1201,
+      "last_update": 1300,
+      "episodes": 5781036,
+      "success_rate": 0.581583128006814,
+      "initial_mae_mm": 5.887740916151262,
+      "final_mae_mm": 2.9495398107565425,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1301,
+      "last_update": 1400,
+      "episodes": 5688902,
+      "success_rate": 0.5732195773455053,
+      "initial_mae_mm": 5.801246128172499,
+      "final_mae_mm": 2.949533749399999,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1401,
+      "last_update": 1500,
+      "episodes": 5389459,
+      "success_rate": 0.5453369252832242,
+      "initial_mae_mm": 5.724765407665744,
+      "final_mae_mm": 3.0198884448207766,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1501,
+      "last_update": 1600,
+      "episodes": 5247450,
+      "success_rate": 0.5306306872862057,
+      "initial_mae_mm": 5.664136453112792,
+      "final_mae_mm": 3.0189313339770023,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1601,
+      "last_update": 1700,
+      "episodes": 5161523,
+      "success_rate": 0.5210679096073,
+      "initial_mae_mm": 5.602158577983419,
+      "final_mae_mm": 3.009697674641268,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1701,
+      "last_update": 1800,
+      "episodes": 5096094,
+      "success_rate": 0.51413533580817,
+      "initial_mae_mm": 5.556464141023093,
+      "final_mae_mm": 3.0237343241176347,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1801,
+      "last_update": 1900,
+      "episodes": 5027461,
+      "success_rate": 0.5064564399405584,
+      "initial_mae_mm": 5.536932814588439,
+      "final_mae_mm": 3.076554671225629,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 1901,
+      "last_update": 2000,
+      "episodes": 4913109,
+      "success_rate": 0.4935874616256224,
+      "initial_mae_mm": 5.528206986468449,
+      "final_mae_mm": 3.133430706788099,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2001,
+      "last_update": 2100,
+      "episodes": 4760345,
+      "success_rate": 0.47528508963110866,
+      "initial_mae_mm": 5.525607666919075,
+      "final_mae_mm": 3.195308155505648,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2101,
+      "last_update": 2200,
+      "episodes": 4754972,
+      "success_rate": 0.4745990092055221,
+      "initial_mae_mm": 5.527765608959511,
+      "final_mae_mm": 3.2162464223350713,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2201,
+      "last_update": 2300,
+      "episodes": 4706392,
+      "success_rate": 0.46870128965033087,
+      "initial_mae_mm": 5.538451344464282,
+      "final_mae_mm": 3.2407411628167773,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2301,
+      "last_update": 2400,
+      "episodes": 4666394,
+      "success_rate": 0.4635470129611859,
+      "initial_mae_mm": 5.547748061753155,
+      "final_mae_mm": 3.260538114616136,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2401,
+      "last_update": 2500,
+      "episodes": 4632169,
+      "success_rate": 0.4590292366275928,
+      "initial_mae_mm": 5.554715865450202,
+      "final_mae_mm": 3.2749526092798407,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2501,
+      "last_update": 2600,
+      "episodes": 4609473,
+      "success_rate": 0.4558944156956771,
+      "initial_mae_mm": 5.56204324636258,
+      "final_mae_mm": 3.297116260288459,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2601,
+      "last_update": 2700,
+      "episodes": 4592252,
+      "success_rate": 0.45329481047642856,
+      "initial_mae_mm": 5.56087644205423,
+      "final_mae_mm": 3.308942665160999,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2701,
+      "last_update": 2800,
+      "episodes": 4589234,
+      "success_rate": 0.452999127959045,
+      "initial_mae_mm": 5.568780485422034,
+      "final_mae_mm": 3.320013926179537,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2801,
+      "last_update": 2900,
+      "episodes": 4555169,
+      "success_rate": 0.44842880692242154,
+      "initial_mae_mm": 5.5738923924138835,
+      "final_mae_mm": 3.3337485529079025,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 2901,
+      "last_update": 3000,
+      "episodes": 4555417,
+      "success_rate": 0.44863423041183714,
+      "initial_mae_mm": 5.574413592225247,
+      "final_mae_mm": 3.3363317712308502,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3001,
+      "last_update": 3100,
+      "episodes": 4550639,
+      "success_rate": 0.44799862173202487,
+      "initial_mae_mm": 5.575205828599152,
+      "final_mae_mm": 3.3419337736334955,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3101,
+      "last_update": 3200,
+      "episodes": 4532609,
+      "success_rate": 0.44546485258269575,
+      "initial_mae_mm": 5.580666152703558,
+      "final_mae_mm": 3.349717537478874,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3201,
+      "last_update": 3300,
+      "episodes": 4522693,
+      "success_rate": 0.4439014542884074,
+      "initial_mae_mm": 5.57641996471655,
+      "final_mae_mm": 3.3569732091864806,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3301,
+      "last_update": 3400,
+      "episodes": 4524547,
+      "success_rate": 0.4441960708994735,
+      "initial_mae_mm": 5.579004468394817,
+      "final_mae_mm": 3.360326482216784,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3401,
+      "last_update": 3500,
+      "episodes": 4526380,
+      "success_rate": 0.444402149178814,
+      "initial_mae_mm": 5.583590731904397,
+      "final_mae_mm": 3.366094007542168,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3501,
+      "last_update": 3600,
+      "episodes": 4518845,
+      "success_rate": 0.44349717682283857,
+      "initial_mae_mm": 5.581622426591497,
+      "final_mae_mm": 3.3707642499532504,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3601,
+      "last_update": 3700,
+      "episodes": 4521815,
+      "success_rate": 0.44388370598974086,
+      "initial_mae_mm": 5.5830857837980234,
+      "final_mae_mm": 3.376280611222924,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3701,
+      "last_update": 3800,
+      "episodes": 4524580,
+      "success_rate": 0.4443415742455653,
+      "initial_mae_mm": 5.580755134031723,
+      "final_mae_mm": 3.3730952830085035,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3801,
+      "last_update": 3900,
+      "episodes": 4509191,
+      "success_rate": 0.4421930674482407,
+      "initial_mae_mm": 5.580145937276551,
+      "final_mae_mm": 3.3753307717082532,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 3901,
+      "last_update": 4000,
+      "episodes": 4498791,
+      "success_rate": 0.440660835322201,
+      "initial_mae_mm": 5.580039310760119,
+      "final_mae_mm": 3.377637619845669,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4001,
+      "last_update": 4100,
+      "episodes": 4513723,
+      "success_rate": 0.4425617167912165,
+      "initial_mae_mm": 5.582926670969535,
+      "final_mae_mm": 3.3853583839892987,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4101,
+      "last_update": 4200,
+      "episodes": 4544339,
+      "success_rate": 0.44686785030782256,
+      "initial_mae_mm": 5.58406111754003,
+      "final_mae_mm": 3.382015174669662,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4201,
+      "last_update": 4300,
+      "episodes": 4531787,
+      "success_rate": 0.44529740696109504,
+      "initial_mae_mm": 5.587518588873308,
+      "final_mae_mm": 3.384418032896872,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4301,
+      "last_update": 4400,
+      "episodes": 4535704,
+      "success_rate": 0.4458174519324894,
+      "initial_mae_mm": 5.589463793287092,
+      "final_mae_mm": 3.385812104171407,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4401,
+      "last_update": 4500,
+      "episodes": 4518224,
+      "success_rate": 0.4434715941484973,
+      "initial_mae_mm": 5.587816407934246,
+      "final_mae_mm": 3.3856026482388883,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4501,
+      "last_update": 4600,
+      "episodes": 4503770,
+      "success_rate": 0.44135712969356783,
+      "initial_mae_mm": 5.581282331993263,
+      "final_mae_mm": 3.381935403647947,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4601,
+      "last_update": 4700,
+      "episodes": 4498999,
+      "success_rate": 0.4406160125841326,
+      "initial_mae_mm": 5.58113845928829,
+      "final_mae_mm": 3.381492533817846,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4701,
+      "last_update": 4800,
+      "episodes": 4534581,
+      "success_rate": 0.4454696034760433,
+      "initial_mae_mm": 5.581758133992064,
+      "final_mae_mm": 3.3795245496395765,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4801,
+      "last_update": 4900,
+      "episodes": 4535973,
+      "success_rate": 0.445723993507016,
+      "initial_mae_mm": 5.577618904423703,
+      "final_mae_mm": 3.3762572538203512,
+      "invalid_rate": 0.0
+    },
+    {
+      "first_update": 4901,
+      "last_update": 5000,
+      "episodes": 4547829,
+      "success_rate": 0.4474205164706061,
+      "initial_mae_mm": 5.579303388713297,
+      "final_mae_mm": 3.3771841106397225,
+      "invalid_rate": 0.0
+    }
+  ]
+}

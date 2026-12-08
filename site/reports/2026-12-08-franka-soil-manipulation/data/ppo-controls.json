@@ -1,0 +1,166 @@
+{
+  "controls_per_episode": 64,
+  "frozen_goals": 126,
+  "frozen_goals_final_policy": {
+    "approach": 0,
+    "mid_contact": 81
+  },
+  "reference_prefix_completions": {
+    "reference": 126,
+    "policy": 0,
+    "until_before_contact": 0,
+    "until_first_contact": 1,
+    "until_contact_plus_4": 5,
+    "until_contact_plus_12": 22,
+    "contact_plus_4_then_hold": 0,
+    "until_saved_mid_contact": 97,
+    "saved_mid_contact_then_hold": 0
+  },
+  "lift_after_mid_contact_reference_prefix": 122,
+  "geometry_meets_cut_tolerance_at_mid_contact_reference_handoff": 119,
+  "reference_and_ppo_clearance_change_mm_after_four_controls": [
+    -6.935741901397705,
+    39.287288665771484
+  ],
+  "training_bank_rows_per_stage": 256,
+  "training_bank_completions": {
+    "zero_hold": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "mean_cut_error_mm": 6.00886869430542,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 246,
+        "mean_cut_error_mm": 2.3221559524536133,
+        "median_success_tick": null
+      },
+      "near_completion": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 236,
+        "mean_cut_error_mm": 1.4148578643798828,
+        "median_success_tick": null
+      }
+    },
+    "1200_mean": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 25,
+        "mean_cut_error_mm": 6.100849628448486,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 166,
+        "invalid": 0,
+        "contacts": 208,
+        "mean_cut_error_mm": 2.512190580368042,
+        "median_success_tick": 4.0
+      },
+      "near_completion": {
+        "successes": 54,
+        "invalid": 0,
+        "contacts": 105,
+        "mean_cut_error_mm": 1.8008534908294678,
+        "median_success_tick": 3.0
+      }
+    },
+    "4999_mean": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 39,
+        "mean_cut_error_mm": 6.1126556396484375,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 179,
+        "invalid": 0,
+        "contacts": 215,
+        "mean_cut_error_mm": 2.336884021759033,
+        "median_success_tick": 4.0
+      },
+      "near_completion": {
+        "successes": 80,
+        "invalid": 0,
+        "contacts": 140,
+        "mean_cut_error_mm": 1.7170206308364868,
+        "median_success_tick": 3.0
+      }
+    },
+    "1200_sampled": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 28,
+        "mean_cut_error_mm": 6.0419111251831055,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 158,
+        "invalid": 0,
+        "contacts": 201,
+        "mean_cut_error_mm": 2.5678062438964844,
+        "median_success_tick": 4.0
+      },
+      "near_completion": {
+        "successes": 60,
+        "invalid": 0,
+        "contacts": 116,
+        "mean_cut_error_mm": 1.8059771060943604,
+        "median_success_tick": 3.0
+      }
+    },
+    "4999_sampled": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 45,
+        "mean_cut_error_mm": 6.083655834197998,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 177,
+        "invalid": 0,
+        "contacts": 217,
+        "mean_cut_error_mm": 2.3684279918670654,
+        "median_success_tick": 4.0
+      },
+      "near_completion": {
+        "successes": 76,
+        "invalid": 0,
+        "contacts": 137,
+        "mean_cut_error_mm": 1.729445219039917,
+        "median_success_tick": 3.0
+      }
+    },
+    "vertical_lift": {
+      "approach": {
+        "successes": 0,
+        "invalid": 0,
+        "contacts": 0,
+        "mean_cut_error_mm": 6.00886869430542,
+        "median_success_tick": null
+      },
+      "mid_contact": {
+        "successes": 162,
+        "invalid": 0,
+        "contacts": 251,
+        "mean_cut_error_mm": 2.3147337436676025,
+        "median_success_tick": 8.0
+      },
+      "near_completion": {
+        "successes": 1,
+        "invalid": 0,
+        "contacts": 213,
+        "mean_cut_error_mm": 1.8806918859481812,
+        "median_success_tick": 9.0
+      }
+    }
+  }
+}
