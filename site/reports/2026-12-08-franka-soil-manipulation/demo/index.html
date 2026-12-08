@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="native-replay" content="native-nvblox-replay.json">
+  <link rel="icon" href="data:,">
+  <title>Franka soil manipulation · Interactive observations</title>
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main class="lab">
+  <div class="heading">
+    <div>
+      <h1 id="view-title">Height-field observation</h1>
+      <p id="view-description">The simulated surface is directly visible everywhere in the tray.</p>
+    </div>
+    <div class="view-controls" role="group" aria-label="Observation model">
+      <button id="heightfield-view" type="button" aria-pressed="true">Height field</button>
+      <button id="fusion-view" type="button" aria-pressed="false">Depth fusion</button>
+    </div>
+  </div>
+
+  <div id="live-demo">
+    <div class="panels">
+      <figure class="panel">
+        <figcaption><strong>Soil bed</strong><span>70 × 56 cm · relief exaggerated</span></figcaption>
+        <canvas id="terrain" width="760" height="480" aria-label="Perspective view of the soil tray, cut and kinematic cutter">
+          Perspective view of the browser soil simulation.
+        </canvas>
+      </figure>
+
+      <figure class="panel">
+        <figcaption><strong id="map-title">Height-field observation</strong><span id="map-hint">Drag to cut</span></figcaption>
+        <canvas id="map" width="600" height="480" aria-label="Overhead surface observation. Drag to pan the cutter, or use the preset controls below">
+          Overhead view of the browser soil simulation.
+        </canvas>
+      </figure>
+    </div>
+
+    <div class="controls" aria-label="Simulation controls">
+      <button class="primary" id="play" type="button">Play</button>
+      <button id="step" type="button">Step</button>
+      <button id="reset" type="button">Reset</button>
+      <label class="select-label">Stroke
+        <select id="preset">
+          <option value="curve">Curved cut</option>
+          <option value="straight">Straight cut</option>
+          <option value="two">Two passes</option>
+        </select>
+      </label>
+      <label class="slider-label">Depth <output id="depth-value" for="depth">18 mm</output>
+        <input id="depth" type="range" min="5" max="30" value="18">
+      </label>
+    </div>
+    <div class="controls fusion-only" id="fusion-controls" hidden>
+      <label><input id="occlusion" type="checkbox" checked> Robot occlusion</label>
+      <label class="select-label">View
+        <select id="overlay">
+          <option value="fused">Fused surface</option>
+          <option value="depth">Latest depth</option>
+          <option value="difference">Fusion error</option>
+        </select>
+      </label>
+      <label class="slider-label">Memory <output id="memory-value" for="memory">12 updates</output>
+        <input id="memory" type="range" min="1" max="40" value="12">
+      </label>
+      <button id="clear" type="button">Clear fusion</button>
+    </div>
+    <div class="foot">
+      <div class="legend" aria-label="Elevation color scale in millimeters">
+        <span id="legend-left">−25 mm</span><i aria-hidden="true"></i><span id="legend-right">+25 mm</span>
+      </div>
+      <div class="metric" id="metric"></div>
+    </div>
+    <p class="method" id="method">The tray advances locally in WebAssembly using swept-tool displacement and slope relaxation. The cutter follows a preset or pointer path.</p>
+  </div>
+  <div id="native-demo" hidden>
+    <div class="panels">
+      <figure class="panel">
+        <figcaption><strong>Isaac Lab height field</strong><span>Recorded reference</span></figcaption><canvas id="native-truth" width="560" height="448"></canvas>
+      </figure>
+      <figure class="panel">
+        <figcaption><strong>Native nvblox_next</strong><span>Recorded CUDA frames</span></figcaption><canvas id="native-mapped" width="560" height="448"></canvas>
+      </figure>
+    </div>
+    <div class="controls native-controls">
+      <button id="native-play" class="primary" type="button">Play</button>
+      <label>Frame <input id="native-frame" type="range" min="0" max="0" value="0"></label>
+      <output id="native-value" for="native-frame"></output>
+      <label class="select-label">View
+        <select id="native-layer">
+          <option value="heights">Fused heights</option>
+          <option value="surfels">Surfels</option>
+          <option value="visible">Visible cells</option>
+        </select>
+      </label>
+    </div>
+    <div class="foot">
+      <div class="legend" aria-label="Elevation color scale in millimeters"><span>−15 mm</span><i aria-hidden="true"></i><span>+15 mm</span></div>
+      <div class="metric" id="native-metric"></div>
+    </div>
+    <p class="method" id="native-caption">The input is synthetic overhead depth rendered from a recorded Isaac Lab height-field stroke. The reconstruction ran offline in native nvblox_next on CUDA. Hatched cells lack a recovered surface. The surfel view shows a subset of the native map.</p>
+  </div>
+  <p id="fault" role="alert" hidden></p>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
