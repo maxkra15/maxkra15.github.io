@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Learning Digging in 3D MPM Environments">
-  <meta property="og:description" content="Learned digging and release across four simulated soils. Independent delivery results, left and right pickups, full dig-and-dump cycles and diagnostics for commanded-cut acquisition.">
+  <meta property="og:description" content="Learned digging and release across four simulated soils. Independent delivery results, full left- and right-pad dig-and-dump cycles, and diagnostics for commanded-cut acquisition.">
   <meta property="og:url" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:image" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/media/native-hard-cohesive-cycle-poster.jpg">
   <meta property="og:image:alt" content="Two views of the excavator releasing a hard-cohesive MPM load over its assigned pad.">
@@ -44,8 +44,7 @@
           <a href="#evaluation">Evaluation</a>
           <a href="#results">Results</a>
           <a href="#cross-soil-qualification">Cross-soil results</a>
-          <a href="#soil-film-gallery">Eight left and right pickups</a>
-          <a href="#soil-full-cycles">Full cycles by soil</a>
+          <a href="#soil-film-gallery">Eight full dig-and-dump cycles</a>
           <a href="#cut-origin-audit">Commanded-cut diagnostic</a>
           <a href="#mixed-soil-resume">Training results</a>
           <a href="#discussion">Discussion</a>
@@ -183,43 +182,26 @@
             <img src="media/native-mpm-hard-cohesive-timeline.png" width="2310" height="1100" loading="lazy" alt="Phase and material-volume traces for the filmed episode. Pickup lasts eight seconds, a long loaded carry follows, and tracked soil settles onto the assigned pad during release.">
             <figcaption><strong>Figure 4.</strong> Gross bucket volume peaked at 393.0 L. Of the original tracked cohort, 118.3 L settled on the assigned pad. At 8.0 s the pickup controller handed off to carry. Release began at 34.2 s. Across 131 carry checks the bucket never entered the 0.35 m preferred center radius, and distance was the sole unmet condition at 89 checks. The existing late release window admitted the eventual dump. <a href="media/native-mpm-hard-cohesive-timeline.png">Full-size filmed run timeline</a></figcaption>
           </figure>
-          <section class="soil-film-gallery" id="soil-film-gallery" aria-labelledby="soil-film-heading">
-            <h4 id="soil-film-heading">Left and right cut commands across four soils</h4>
-            <p>Eight new runs reuse the frozen checkpoint and selected commands from the 640-attempt panel. Each clip starts with an empty bucket and plays at 1×. The paired cuts per soil differ in reach and lateral offset. Cut side is relative to the machine’s forward direction and independent of the assigned delivery pad.</p>
-            <p>The hard-cohesive pair illustrates a targeting error. When the bucket first reached 50 L of gross occupancy in the recorded pickup, the cutting tip was within 1 cm of the machine centerline in both clips, with commands about 0.61 m left and 0.78 m right. Both runs still met the delivery criterion.</p>
-            <p>Both comparisons use the same worksite camera and clock. Each panel is a separate run. A panel holds its final frame if the pickup excerpt ends early.</p>
-            <div class="soil-film-grid soil-comparison-grid">
-              <figure>
-                <video controls playsinline preload="none" poster="media/native-four-soil-synchronized.jpg" width="1552" height="1216" aria-label="Synchronized comparison of left cut commands across all four soils.">
-                  <source src="media/native-four-soil-synchronized.mp4" type="video/mp4">
-                  <a href="media/native-four-soil-synchronized.mp4">Open MP4</a>
-                </video>
-                <figcaption><strong>Four soils · left cut commands</strong> <a href="media/native-four-soil-synchronized.mp4">MP4</a></figcaption>
-              </figure>
-              <figure>
-                <video controls playsinline preload="none" poster="media/native-four-soil-right-synchronized.jpg" width="1552" height="1216" aria-label="Synchronized comparison of right cut commands across all four soils.">
-                  <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-four-soil-right-synchronized.mp4" type="video/mp4">
-                  <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-four-soil-right-synchronized.mp4">Open MP4</a>
-                </video>
-                <figcaption><strong>Four soils · right cut commands</strong> <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-four-soil-right-synchronized.mp4">MP4</a></figcaption>
-              </figure>
-            </div>
+          <section class="soil-film-gallery" id="soil-film-gallery" aria-labelledby="soil-full-cycles">
+            <h4 id="soil-full-cycles">Full dig-and-dump cycles across four soils</h4>
+            <p>These eight runs reuse the frozen checkpoint and selected commands from the 640-attempt panel. Every video plays at 1× from an empty bucket through learned pickup, feedback carry and learned release. Each run ends once at least 100 L of the tracked load has settled on the assigned pad. Four runs still have tracked soil in the bucket at that point, up to 95 L. Late settling after this point is outside the reported endpoint.</p>
+            <p id="cut-and-delivery-directions"><strong>Cut and delivery directions.</strong> Sides are relative to the machine facing forward. The nominal and cohesive left-pad runs request a cut on the machine’s right. The near camera can also show a machine-left swing moving right on screen. Check the assigned pad and the cut marker to distinguish the two commands.</p>
             <div class="soil-film-row">
               <h5>Loose soil</h5>
               <div class="soil-film-grid">
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-loose-left-pickup.jpg" width="1552" height="704" aria-label="Loose soil. Pickup from an empty bucket with a left cut command and the left pad assigned.">
-                    <source src="media/native-loose-left-pickup.mp4" type="video/mp4">
-                    <a href="media/native-loose-left-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-loose-full-cycle.jpg" width="1552" height="704" aria-label="Loose soil. Full excavation and delivery to the left pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4">Open the loose soil left-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Left cut command · left pad</strong> Target 6.81 m forward and 0.71 m left. In the full trial, 107.9 L settled on the pad at first success and 39.0 L settled off-pad. <a href="media/native-loose-left-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Left delivery · left cut command</strong> Cut 6.81 m forward, 0.71 m left. At 36.9 s, 107.9 L had settled on the assigned pad and 39.0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-loose-right-pickup.jpg" width="1552" height="704" aria-label="Loose soil. Pickup from an empty bucket with a right cut command and the right pad assigned.">
-                    <source src="media/native-loose-right-pickup.mp4" type="video/mp4">
-                    <a href="media/native-loose-right-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-loose-right-delivery-full-cycle.jpg" width="1552" height="704" aria-label="Loose soil. Full excavation and delivery to the right pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-right-delivery-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-right-delivery-full-cycle.mp4">Open the loose soil right-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Right cut command · right pad</strong> Target 5.26 m forward and 0.71 m right. In the full trial, 106.6 L settled on the pad at first success. <a href="media/native-loose-right-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Right delivery · right cut command</strong> Cut 5.26 m forward, 0.71 m right. At 33.1 s, 106.6 L had settled on the assigned pad and 0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-right-delivery-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
               </div>
             </div>
@@ -227,18 +209,18 @@
               <h5>Nominal soil</h5>
               <div class="soil-film-grid">
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-nominal-left-pickup.jpg" width="1552" height="704" aria-label="Nominal soil. Pickup from an empty bucket with a left cut command and the right pad assigned.">
-                    <source src="media/native-nominal-left-pickup.mp4" type="video/mp4">
-                    <a href="media/native-nominal-left-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-nominal-left-delivery-full-cycle.jpg" width="1552" height="704" aria-label="Nominal soil. Full excavation and delivery to the left pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-left-delivery-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-left-delivery-full-cycle.mp4">Open the nominal soil left-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Left cut command · right pad</strong> Target 6.81 m forward and 0.74 m left. In the full trial, 100.8 L settled on the pad at first success and 0.8 L settled off-pad. <a href="media/native-nominal-left-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Left delivery · right cut command</strong> Cut 5.19 m forward, 0.87 m right. At 34.3 s, 117.8 L had settled on the assigned pad and 1.7 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-left-delivery-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-nominal-right-pickup.jpg" width="1552" height="704" aria-label="Nominal soil. Pickup from an empty bucket with a right cut command and the left pad assigned.">
-                    <source src="media/native-nominal-right-pickup.mp4" type="video/mp4">
-                    <a href="media/native-nominal-right-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-nominal-full-cycle.jpg" width="1552" height="704" aria-label="Nominal soil. Full excavation and delivery to the right pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4">Open the nominal soil right-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Right cut command · left pad</strong> Target 5.19 m forward and 0.87 m right. In the full trial, 117.8 L settled on the pad at first success and 1.7 L settled off-pad. <a href="media/native-nominal-right-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Right delivery · left cut command</strong> Cut 6.81 m forward, 0.74 m left. At 34.8 s, 100.8 L had settled on the assigned pad and 0.8 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
               </div>
             </div>
@@ -246,18 +228,18 @@
               <h5>Cohesive soil</h5>
               <div class="soil-film-grid">
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-cohesive-left-pickup.jpg" width="1552" height="704" aria-label="Cohesive soil. Pickup from an empty bucket with a left cut command and the right pad assigned.">
-                    <source src="media/native-cohesive-left-pickup.mp4" type="video/mp4">
-                    <a href="media/native-cohesive-left-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Cohesive soil. Full excavation and delivery to the left pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4">Open the cohesive soil left-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Left cut command · right pad</strong> Target 6.87 m forward and 0.82 m left. In the full trial, 111.2 L settled on the pad at first success. <a href="media/native-cohesive-left-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Left delivery · right cut command</strong> Cut 5.28 m forward, 0.74 m right. At 35.3 s, 106.2 L had settled on the assigned pad and 0.4 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-cohesive-right-pickup.jpg" width="1552" height="704" aria-label="Cohesive soil. Pickup from an empty bucket with a right cut command and the left pad assigned.">
-                    <source src="media/native-cohesive-right-pickup.mp4" type="video/mp4">
-                    <a href="media/native-cohesive-right-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-cohesive-right-delivery-full-cycle.jpg" width="1552" height="704" aria-label="Cohesive soil. Full excavation and delivery to the right pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-right-delivery-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-right-delivery-full-cycle.mp4">Open the cohesive soil right-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Right cut command · left pad</strong> Target 5.28 m forward and 0.74 m right. In the full trial, 106.2 L settled on the pad at first success and 0.4 L settled off-pad. <a href="media/native-cohesive-right-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Right delivery · left cut command</strong> Cut 6.87 m forward, 0.82 m left. At 35.1 s, 111.2 L had settled on the assigned pad and 0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-right-delivery-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
               </div>
             </div>
@@ -265,71 +247,26 @@
               <h5>Hard-cohesive soil</h5>
               <div class="soil-film-grid">
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-left-pickup.jpg" width="1552" height="704" aria-label="Hard-cohesive soil. Pickup from an empty bucket with a left cut command and the left pad assigned.">
-                    <source src="media/native-hard-cohesive-left-pickup.mp4" type="video/mp4">
-                    <a href="media/native-hard-cohesive-left-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-left-delivery-full-cycle.jpg" width="1552" height="704" aria-label="Hard-cohesive soil. Full excavation and delivery to the left pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-left-delivery-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-left-delivery-full-cycle.mp4">Open the hard-cohesive soil left-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Left cut command · left pad</strong> Target 6.81 m forward and 0.61 m left. In the full trial, 110.4 L settled on the pad at first success. <a href="media/native-hard-cohesive-left-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Left delivery · left cut command</strong> Cut 6.81 m forward, 0.61 m left. At 38.4 s, 110.4 L had settled on the assigned pad and 0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-left-delivery-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
                 <figure>
-                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-right-pickup.jpg" width="1552" height="704" aria-label="Hard-cohesive soil. Pickup from an empty bucket with a right cut command and the right pad assigned.">
-                    <source src="media/native-hard-cohesive-right-pickup.mp4" type="video/mp4">
-                    <a href="media/native-hard-cohesive-right-pickup.mp4">Open this pickup MP4</a>
+                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Hard-cohesive soil. Full excavation and delivery to the right pad.">
+                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4" type="video/mp4">
+                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4">Open the hard-cohesive soil right-delivery MP4</a>
                   </video>
-                  <figcaption><strong>Right cut command · right pad</strong> Target 5.25 m forward and 0.78 m right. In the full trial, 113.3 L settled on the pad at first success. <a href="media/native-hard-cohesive-right-pickup.mp4">MP4</a></figcaption>
+                  <figcaption><strong>Right delivery · right cut command</strong> Cut 5.25 m forward, 0.78 m right. At 41.1 s, 113.3 L had settled on the assigned pad and 0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4">MP4</a></figcaption>
                 </figure>
               </div>
             </div>
-            <section class="soil-film-gallery" id="soil-full-cycles" aria-labelledby="soil-full-cycle-heading">
-              <h4 id="soil-full-cycle-heading">Full dig-and-dump cycles</h4>
-              <p>Four gallery runs continue at 1× through learned pickup, feedback carry and learned release. The second view shows the assigned delivery pad. Each film ends at the first control that satisfies the 100 L criterion.</p>
-              <div class="soil-film-grid">
-                <figure>
-                  <video controls playsinline preload="none" poster="media/native-loose-full-cycle.jpg" width="1552" height="704" aria-label="Loose soil dig-and-dump cycle from an empty bucket through first delivery success.">
-                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4" type="video/mp4">
-                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4">Open MP4</a>
-                  </video>
-                  <figcaption><strong>Loose soil</strong> Left cut · left pad. At 36.9 s, 107.9 L had settled on the assigned pad and 39.0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-loose-full-cycle.mp4">MP4</a></figcaption>
-                </figure>
-                <figure>
-                  <video controls playsinline preload="none" poster="media/native-nominal-full-cycle.jpg" width="1552" height="704" aria-label="Nominal soil dig-and-dump cycle from an empty bucket through first delivery success.">
-                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4" type="video/mp4">
-                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4">Open MP4</a>
-                  </video>
-                  <figcaption><strong>Nominal soil</strong> Left cut · right pad. At 34.8 s, 100.8 L had settled on the assigned pad and 0.8 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-nominal-full-cycle.mp4">MP4</a></figcaption>
-                </figure>
-                <figure>
-                  <video controls playsinline preload="none" poster="media/native-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Cohesive soil dig-and-dump cycle from an empty bucket through first delivery success.">
-                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4" type="video/mp4">
-                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4">Open MP4</a>
-                  </video>
-                  <figcaption><strong>Cohesive soil</strong> Right cut · left pad. At 35.3 s, 106.2 L had settled on the assigned pad and 0.4 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-cohesive-full-cycle.mp4">MP4</a></figcaption>
-                </figure>
-                <figure>
-                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Hard-cohesive soil dig-and-dump cycle from an empty bucket through first delivery success.">
-                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4" type="video/mp4">
-                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4">Open MP4</a>
-                  </video>
-                  <figcaption><strong>Hard-cohesive soil</strong> Right cut · right pad. At 41.1 s, 113.3 L had settled on the assigned pad and 0 L off-pad. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-full-cycle.mp4">MP4</a></figcaption>
-                </figure>
-              </div>
-              <details class="earlier-evidence" id="soil-pickup-cutaway">
-                <summary>Earlier hard-cohesive pickup with grain tracing</summary>
-                <p>This selected pickup-only run uses an earlier learned policy and ends at lift certification.</p>
-                <figure class="evidence">
-                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-pickup-cutaway.jpg" width="1280" height="720" aria-label="Earlier pickup-only test. Teal grains mark material from inside the commanded cut.">
-                    <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-pickup-cutaway.mp4" type="video/mp4">
-                    <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-pickup-cutaway.mp4">Open MP4</a>
-                  </video>
-                  <figcaption>Teal marks grains that started above grade inside the commanded cut. At lift certification the bucket held 222 L of those grains with 22.8 cm of whole-bucket clearance. Another 354 L from the cut had moved onto the ground outside it. Native replay at 1× with a 1.2 s hold on the final frame. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-soil-video-gallery-2026-12-10/native-hard-cohesive-pickup-cutaway.mp4">MP4</a></figcaption>
-                </figure>
-              </details>
-            </section>
-            <p>See the <a href="#matched-soil-models">matched soil-model comparison</a> for a single stroke in native MPM and analytical soil.</p>
           </section>
           <h3 id="cut-origin-audit">5.3 Does delivery follow the commanded cut?</h3>
           <p>A retrospective geometry diagnostic reconstructs the bucket mouth from the recorded joint encoders every six native controls. At the lowest sampled pickup position before the tracked cohort was established, the mouth was within 0.35 m of the machine centerline in 484/640 trials, including 145/160 hard-cohesive trials. The mouth was on the commanded side outside this band in 139/640. The 0.35 m band is a diagnostic choice. Mouth position describes where the tool moved and cannot establish where the grains came from.</p>
           <p>On four separate development beds we moved the cut between two disjoint lateral footprints while keeping the initial physics and delivery pad fixed. The policy checkpoint is the one evaluated in the 640-attempt panel. All eight runs passed the 100 L delivery criterion. For each pair we tracked the grains that started above grade within each footprint, so the capture from the issued cut can be compared against pickup from the other footprint.</p>
+          <p>The hard-cohesive left-cut, left-pad film shows the pickup error directly. The cutting tip moved about 1.91 m to the machine’s right by the carry handoff, then reached 4.20 m left at release and delivered 110.4 L to the assigned pad. The useful-pickup continuation rewarded gross bucket fill and clearance, so soil from outside the requested cut could satisfy it. The pickup network also sees the pad command in addition to the target height field. In three matched development trials, changing just the pad input to the pickup network changed early pickup actions while the real receiving pad and initial physics stayed fixed. The effect on commanded-soil capture varied among the three cuts.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Captured and delivered material from the commanded cut">
             <table>
               <caption>Table 5. Litres in the original cohort captured from the issued cut, and litres settled by the first delivery terminal. A and B are different cuts on the same bed.</caption>
