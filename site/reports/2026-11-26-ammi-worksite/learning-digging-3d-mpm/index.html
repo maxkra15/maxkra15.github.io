@@ -33,7 +33,7 @@
         <section class="abstract" aria-labelledby="abstract">
           <h2 id="abstract">Abstract</h2>
           <p>
-            We study excavation from an empty bucket and delivery to a commanded pad in three-dimensional material point method (MPM) soil. Recurrent policies control pickup and release, with feedback control for loaded carry. On a registered evaluation of 64 independent sites, paired across two pads, an earlier frozen controller completed 121 of 128 episodes. It succeeded in all four tested material families, with the lowest result on hard-cohesive soil at the right pad (11/16). A revised controller completed 122/128 episodes on a second independent registration, including 30/32 in hard-cohesive soil. Its filmed hard-cohesive development episode settled 118.3 L of tracked material. Analytical pretraining improved 150 L native pickup from 7/96 to 24/96 in a separate matched study. The 99% episode reliability target remains open. The experiments use synthetic soils and simulated sensing.
+            We study excavation from an empty bucket and delivery to a commanded pad in three-dimensional material point method (MPM) soil. Recurrent policies control pickup and release, with feedback control for loaded carry. An earlier frozen controller completed 121/128 episodes on 64 independent sites, paired across two pads. A revised controller completed 122/128 on a second registration, including 30/32 in hard-cohesive soil. Its filmed hard-cohesive development episode settled 118.3 L of tracked material. A paired particle-origin audit found that useful delivery can coexist with poor removal from the commanded cut. Analytical pretraining improved 150 L native pickup from 7/96 to 24/96 in a separate matched study. The 99% episode reliability target remains open. The experiments use synthetic soils and simulated sensing.
           </p>
         </section>
         <nav class="contents" aria-label="Paper sections">
@@ -167,7 +167,6 @@
             <img src="media/native-mpm-hard-cohesive-timeline.png" width="2310" height="1100" loading="lazy" alt="Phase and material-volume traces for the filmed episode. Pickup lasts eight seconds, a long loaded carry follows, and tracked soil settles onto the assigned pad during release.">
             <figcaption><strong>Figure 4.</strong> Gross bucket volume peaked at 393.0 L. Of the original tracked cohort, 118.3 L settled on the assigned pad. At 8.0 s the pickup controller handed off to carry. Release began at 34.2 s. Across 131 carry checks the bucket never entered the 0.35 m preferred center radius, and distance was the sole unmet condition at 89 checks. The existing late release window admitted the eventual dump. <a href="media/native-mpm-hard-cohesive-timeline.png">Full-size filmed run timeline</a></figcaption>
           </figure>
-          <p>In a matched development probe, we restored two learned release policies at the same native first-dump state with 1,095 L tracked in the bucket. Both reached 100 L on the assigned pad in about 5 s. The measured times were 5.10 and 4.97 s. At their respective first-success terminals, 4.15 and 0.41 L had settled off the pad. This one starting state evaluates release speed and placement while holding the incoming load fixed.</p>
           <p id="independent-partial-cycles"><span id="revised-panel-snapshot">On a second 64-site registration, the revised controller completed <strong>122/128 episodes (95.3%)</strong>, including 30/32 on hard-cohesive soil. Both pads passed at 58/64 sites. All 128 attempts reached a physical terminal with zero simulation or original-cohort tracking invalids. The two panels use different site registrations.</span></p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Final results for the revised controller">
             <table>
@@ -182,19 +181,41 @@
             </table>
           </div>
           <p>All six misses were on the right pad. Four arrived at release holding 117–870 L of tracked soil and settled 0–80 L by the deadline. Another hard-cohesive trial retained 102 L but missed the camera handoff. One loose-soil trial failed to secure a tracked load.</p>
-          <h3 id="mixed-soil-resume">5.3 Native MPM pickup training</h3>
-          <p>Four completed mixed-soil runs recorded 29,088 stochastic training episodes over 48 PPO updates per learner, with zero invalids. At 150 L the pooled training completion rate moved from 2,225/2,320 in the first eight collections to 2,702/2,795 in the last eight. At 300 L the corresponding counts were 1,665/1,852 and 2,426/2,538. Each criterion has two independent training seeds. These statistics measure pickups under the changing training policies.</p>
-          <figure class="evidence">
-            <img src="media/native-mpm-mixed-pickup-learning.png" width="2100" height="945" loading="lazy" alt="Two mixed-soil seed traces per criterion. Each point reports native pickup certifications out of completed stochastic episodes in eight consecutive collections. Separate panels show the 150 litre and 300 litre objectives.">
-            <figcaption><strong>Figure 5.</strong> Mixed-soil native PPO training. The two volume criteria define different tasks. Each plotted window shows certified and completed episodes from training. <a href="media/native-mpm-mixed-pickup-learning.png">Full-size mixed-soil training chart</a></figcaption>
+          <h3 id="cut-origin-audit">5.3 Does delivery follow the commanded cut?</h3>
+          <p>We held the simulator start and delivery pad fixed and moved the excavation command between two disjoint cuts for each soil family. All four pairs matched their initial physical state, particle IDs and particle rest volumes. We followed the particles that started inside each issued cut and above its target grade. Six of eight runs passed the original 100 L delivery criterion. Among those six, the volume sourced from the commanded cut ranged from 0 to 36.9 L at first success. Every run had valid native and material-tracking records.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Delivered material and commanded cut origin">
+            <table>
+              <caption>Table 5. Delivered tracked volume at each run's original terminal. Bold values reached the 100 L criterion. All volumes are in litres.</caption>
+              <thead><tr><th scope="col">Soil</th><th scope="col">Total A / B</th><th scope="col">From issued cut above grade A / B</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Loose</th><td><strong>100.8</strong> / 0</td><td>2.1 / 0</td></tr>
+                <tr><th scope="row">Nominal</th><td><strong>105.0</strong> / <strong>111.2</strong></td><td>36.9 / 14.9</td></tr>
+                <tr><th scope="row">Cohesive</th><td><strong>107.5</strong> / 0</td><td>3.3 / 0</td></tr>
+                <tr><th scope="row">Hard cohesive</th><td><strong>126.1</strong> / <strong>231.1</strong></td><td>0 / 14.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The nominal pair showed a clear change in particle origin at capture when the command moved. The hard-cohesive pair delivered useful loads from both starts, with most delivered volume originating outside the commanded cut. These four development pairs motivate a separate measure of target-shape compliance alongside delivery reliability.</p>
+          <h3 id="mixed-soil-resume">5.4 Native MPM pickup training</h3>
+          <p>A 32-GPU continuation ran four independent PPO learners with 64 native environments per learner. Each began at the same pickup checkpoint with fresh optimizer state, trained to secure at least 150 L in a 16 s episode and completed 32 updates. In the completed training episodes, 36,676/37,541 reached the pickup criterion, including 10,032/10,393 in hard-cohesive soil. The training records show zero invalid episodes. The pooled mixed-soil rate stayed near 98%, while the hard-cohesive rate went from 98.3% in the first four collections to 96.3% in the last four. The four final checkpoints are undergoing a separate fixed-target development comparison of complete dig-and-dump cycles.</p>
+          <figure class="evidence" id="native-mpm-latest-learning">
+            <img src="media/native-mpm-pickup-32-update-learning.png" width="1850" height="1162" loading="lazy" alt="Eight four-collection windows from four native MPM PPO learners. The pooled pickup rate stays near 98 percent across soils and ends at 96.3 percent on hard-cohesive soil. Each window lists counts of certified and completed episodes for both series.">
+            <figcaption><strong>Figure 5.</strong> Native MPM training from fresh empty starts. The 150 L criterion also requires 10 cm of whole-bucket steel clearance for three consecutive native controls. Each point pools certified pickups and completed episodes over four collections. Shading spans the four learner rates. Hard-cohesive episodes also contribute to the all-soils series. <a href="media/native-mpm-pickup-32-update-learning.png">Full-size continuation chart</a></figcaption>
           </figure>
-          <p>Two hard-cohesive-only learners used 300 L and 375 L pickup criteria. The 300 L learner went from 236/365 to 571/619 completed pickups between the first and last eight collections. The 375 L learner went from 163/322 to 465/525. Each curve is one run at its stated threshold. These curves track the pickup criterion during training.</p>
-          <figure class="evidence">
-            <img src="media/native-mpm-hard-pickup-learning.png" width="2100" height="945" loading="lazy" alt="Over 64 PPO collections, one hard-cohesive learner trains at a 300 litre pickup criterion, and the other at 375 litres. Rates rise between the first and last blocks of eight collections for both learners.">
-            <figcaption><strong>Figure 6.</strong> Native hard-cohesive pickup training with two different volume criteria. Each panel uses one learner and shows the actual episode denominators. <a href="media/native-mpm-hard-pickup-learning.png">Full-size hard-cohesive training chart</a></figcaption>
-          </figure>
-          <p>A 32-GPU continuation ran four independent PPO learners with 64 native environments per learner. Each began at the same pickup checkpoint with fresh optimizer state and trained to secure at least 150 L in a 16 s episode. Each completed 32 updates. In the completed training episodes, 36,676/37,541 reached the pickup criterion, including 10,032/10,393 in hard-cohesive soil. The training records show zero invalid episodes. The four final checkpoints are undergoing a separate fixed-target development comparison of complete dig-and-dump cycles.</p>
-          <h3 id="analytical-transfer">5.4 Analytical pretraining and native transfer</h3>
+          <details class="earlier-evidence">
+            <summary>Earlier pickup training with mixed and hard-cohesive soils</summary>
+            <p>Four completed mixed-soil runs recorded 29,088 stochastic training episodes over 48 PPO updates per learner, with zero invalids. At 150 L the pooled training completion rate moved from 2,225/2,320 in the first eight collections to 2,702/2,795 in the last eight. At 300 L the corresponding counts were 1,665/1,852 and 2,426/2,538. Each criterion has two independent training seeds. These statistics measure pickups under the changing training policies.</p>
+            <figure class="evidence">
+              <img src="media/native-mpm-mixed-pickup-learning.png" width="2100" height="945" loading="lazy" alt="Two mixed-soil seed traces per criterion. Each point reports native pickup certifications out of completed stochastic episodes in eight consecutive collections. Separate panels show the 150 litre and 300 litre objectives.">
+              <figcaption><strong>Figure 6.</strong> Mixed-soil native PPO training. The two volume criteria define different tasks. Each plotted window shows certified and completed episodes from training. <a href="media/native-mpm-mixed-pickup-learning.png">Full-size mixed-soil training chart</a></figcaption>
+            </figure>
+            <p>Two hard-cohesive-only learners used 300 L and 375 L pickup criteria. The 300 L learner went from 236/365 to 571/619 completed pickups between the first and last eight collections. The 375 L learner went from 163/322 to 465/525. Each curve is one run at its stated threshold. These curves track the pickup criterion during training.</p>
+            <figure class="evidence">
+              <img src="media/native-mpm-hard-pickup-learning.png" width="2100" height="945" loading="lazy" alt="Over 64 PPO collections, one hard-cohesive learner trains at a 300 litre pickup criterion, and the other at 375 litres. Rates rise between the first and last blocks of eight collections for both learners.">
+              <figcaption><strong>Figure 7.</strong> Native hard-cohesive pickup training with two different volume criteria. Each panel uses one learner and shows the actual episode denominators. <a href="media/native-mpm-hard-pickup-learning.png">Full-size hard-cohesive training chart</a></figcaption>
+            </figure>
+          </details>
+          <h3 id="analytical-transfer">5.5 Analytical pretraining and native transfer</h3>
           <p>At the 150 L pickup threshold, an analytical course improved from 38/256 to 123/256 on matched analytical starts. The initializer and trained checkpoint scored 7/96 and 24/96 on matched native MPM starts, respectively. The trained actor succeeded in nominal, loose, frictional, stiff and cohesive soils. Hard-cohesive success remained 0/16 at that stage. The later hard-cohesive delivery results above use a different policy and endpoint.</p>
           <p>A separate analytical PPO run reached 11,383 aggregate policy decisions/s over 2,048 worlds on four L40S GPUs. A bonded-tooth correction reduced the hard-soil force-vector error from 58.1 to 35.8 kN on six paired trajectories. Both analytical contact models then produced 3/48 native pickups at 300 L and 0/48 at 585 L on paired sites. Better force agreement alone did not improve these pickup counts.</p>
           <figure class="evidence" id="matched-soil-models">
@@ -202,11 +223,11 @@
               <source src="media/mpm-vs-analytical-matched-scoop.mp4" type="video/mp4">
               <a href="media/mpm-vs-analytical-matched-scoop.mp4">Open the matched soil-model comparison</a>
             </video>
-            <figcaption><strong>Figure 7.</strong> A prescribed 4.75 s dry-frictional stroke with identical motion and camera. Native MPM uses 414,720 material points. The occupied-cell comparison uses 4 × 4 × 2 cm cells and shows its estimated bucket fill as stripes. <a href="media/mpm-vs-analytical-matched-scoop.mp4">Open MP4</a></figcaption>
+            <figcaption><strong>Figure 8.</strong> A prescribed 4.75 s dry-frictional stroke with identical motion and camera. Native MPM uses 414,720 material points. The occupied-cell comparison uses 4 × 4 × 2 cm cells and shows its estimated bucket fill as stripes. <a href="media/mpm-vs-analytical-matched-scoop.mp4">Open MP4</a></figcaption>
           </figure>
           <figure class="evidence">
             <img src="media/mpm-vs-analytical-forces.png" width="1885" height="1450" loading="lazy" alt="MPM and occupied-cell force and bucket pitch moment during the same prescribed stroke.">
-            <figcaption><strong>Figure 8.</strong> Bucket-origin reactions sampled at 120 Hz. Entry peaks were 47.1 kN in MPM and 4.2 kN in the analytical model. Curl peaks were 86.1 and 135.2 kN, respectively. Force-vector RMSE was 22.4 kN over the stroke.</figcaption>
+            <figcaption><strong>Figure 9.</strong> Bucket-origin reactions sampled at 120 Hz. Entry peaks were 47.1 kN in MPM and 4.2 kN in the analytical model. Curl peaks were 86.1 and 135.2 kN, respectively. Force-vector RMSE was 22.4 kN over the stroke.</figcaption>
           </figure>
           <details class="earlier-evidence">
             <summary>Earlier rated-load studies</summary>
@@ -225,7 +246,7 @@
         </section>
         <section class="body-section" id="conclusion">
           <h2><span>7</span> Conclusion</h2>
-          <p>Recurrent pickup and release policies, connected by feedback carry, can dig from empty and deliver useful partial loads in four simulated MPM soils. The strongest completed independent result reported here is 122/128 episodes. Hard-cohesive placement, sensor-based pickup handoff and time spent on carry still limit reliability. Analytical pretraining provides fast initial exploration. The native solver remains the measure of transfer and delivery performance.</p>
+          <p>Recurrent pickup and release policies, connected by feedback carry, can dig from empty and deliver useful partial loads in four simulated MPM soils. The strongest completed independent result reported here is 122/128 episodes. Precise removal of the commanded cut remains open. Hard-cohesive placement, sensor-based pickup handoff and time spent on carry still limit delivery reliability. Analytical pretraining provides fast initial exploration. The native solver remains the measure of transfer and delivery performance.</p>
         </section>
         <section class="body-section references" id="references">
           <h2>References</h2>
