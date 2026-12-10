@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Learning Digging in 3D MPM Environments">
-  <meta property="og:description" content="Learned digging and release across four simulated soils. Independent delivery results, a hard-cohesive video and diagnostics for PPO and commanded-cut acquisition.">
+  <meta property="og:description" content="Learned digging and release across four simulated soils. Independent delivery results, left and right pickups, full dig-and-dump cycles and diagnostics for commanded-cut acquisition.">
   <meta property="og:url" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/">
   <meta property="og:image" content="https://maxkra15.github.io/reports/2026-11-26-ammi-worksite/learning-digging-3d-mpm/media/native-hard-cohesive-cycle-poster.jpg">
   <meta property="og:image:alt" content="Two views of the excavator releasing a hard-cohesive MPM load over its assigned pad.">
@@ -45,7 +45,7 @@
           <a href="#results">Results</a>
           <a href="#cross-soil-qualification">Cross-soil results</a>
           <a href="#soil-film-gallery">Eight left and right pickups</a>
-          <a href="#native-dig-and-dump-video">Full hard-soil cycle</a>
+          <a href="#soil-full-cycles">Full cycles by soil</a>
           <a href="#cut-origin-audit">Commanded-cut diagnostic</a>
           <a href="#mixed-soil-resume">Training results</a>
           <a href="#discussion">Discussion</a>
@@ -170,7 +170,7 @@
             </table>
           </div>
           <p>The hard-cohesive bucket reached 650 L gross in 2/160 attempts. At the first ready carry action, the tracked cohort had a median of 121.4 L across 154/160 observed carry starts. Gross peak can occur while the bucket is in the soil. Tracked carry volume covers only the original cohort. The separate rated-scoop certificate also requires whole-steel clearance, an upright opening and commanded-source purity throughout its dwell.</p>
-          <h3 id="loose-transfer">5.2 A learned hard-cohesive excavation at real time</h3>
+          <h3 id="loose-transfer">5.2 Recorded excavation and delivery</h3>
           <p>This selected development recording uses the previous checkpoint and shows the same hard-cohesive material family as the new evaluation. A learned pickup starts with an empty bucket, feedback control carries the load, and a learned release controls placement. The hard-cohesive family has the highest base stiffness and compressive yield of the four delivery soils (2.0 MPa and 200 kPa before randomization). For this evaluation profile, an additional sampled factor in [0.08, 0.18] scales the deviatoric intercept and tensile ratio for both cohesive families. The bucket settles 118.3 L of tracked soil on the assigned pad at 40.5 s, with zero tracked volume settled outside it at the first terminal.</p>
           <figure class="evidence" id="native-dig-and-dump-video">
             <video controls playsinline preload="none" poster="media/native-hard-cohesive-cycle-poster.jpg" width="1552" height="704" aria-label="A learned pickup, feedback carry and learned dump in hard-cohesive MPM soil at real-time playback.">
@@ -187,13 +187,23 @@
             <h4 id="soil-film-heading">Left and right cut commands across four soils</h4>
             <p>Eight new runs reuse the frozen checkpoint and selected commands from the 640-attempt panel. Each clip starts with an empty bucket and plays at 1×. The paired cuts per soil differ in reach and lateral offset. Cut side is relative to the machine’s forward direction and independent of the assigned delivery pad.</p>
             <p>The hard-cohesive pair illustrates a targeting error. When the bucket first reached 50 L of gross occupancy in the recorded pickup, the cutting tip was within 1 cm of the machine centerline in both clips, with commands about 0.61 m left and 0.78 m right. Both runs still met the delivery criterion.</p>
-            <figure class="evidence">
-              <video controls playsinline preload="none" poster="media/native-four-soil-synchronized.jpg" width="1552" height="1216" aria-label="Synchronized pickup excerpts for loose, nominal, cohesive and hard-cohesive soils.">
-                <source src="media/native-four-soil-synchronized.mp4" type="video/mp4">
-                <a href="media/native-four-soil-synchronized.mp4">Open the four-soil comparison MP4</a>
-              </video>
-              <figcaption><strong>Four-soil comparison.</strong> Four separate left-cut commands shown with the same worksite camera and clock. Clips that end early hold their final frame. <a href="media/native-four-soil-synchronized.mp4">MP4</a></figcaption>
-            </figure>
+            <p>Both comparisons use the same worksite camera and clock. Each panel is a separate run. A panel holds its final frame if the pickup excerpt ends early.</p>
+            <div class="soil-film-grid soil-comparison-grid">
+              <figure>
+                <video controls playsinline preload="none" poster="media/native-four-soil-synchronized.jpg" width="1552" height="1216" aria-label="Synchronized comparison of left cut commands across all four soils.">
+                  <source src="media/native-four-soil-synchronized.mp4" type="video/mp4">
+                  <a href="media/native-four-soil-synchronized.mp4">Open MP4</a>
+                </video>
+                <figcaption><strong>Four soils · left cut commands</strong> <a href="media/native-four-soil-synchronized.mp4">MP4</a></figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" poster="media/native-four-soil-right-synchronized.jpg" width="1552" height="1216" aria-label="Synchronized comparison of right cut commands across all four soils.">
+                  <source src="media/native-four-soil-right-synchronized.mp4" type="video/mp4">
+                  <a href="media/native-four-soil-right-synchronized.mp4">Open MP4</a>
+                </video>
+                <figcaption><strong>Four soils · right cut commands</strong> <a href="media/native-four-soil-right-synchronized.mp4">MP4</a></figcaption>
+              </figure>
+            </div>
             <div class="soil-film-row">
               <h5>Loose soil</h5>
               <div class="soil-film-grid">
@@ -270,7 +280,52 @@
                 </figure>
               </div>
             </div>
-            <p>See the <a href="#native-dig-and-dump-video">full hard-cohesive delivery</a> for carry and release, or the <a href="#matched-soil-models">matched soil-model comparison</a> for a single stroke in native MPM and analytical soil.</p>
+            <section class="soil-film-gallery" id="soil-full-cycles" aria-labelledby="soil-full-cycle-heading">
+              <h4 id="soil-full-cycle-heading">Full dig-and-dump cycles</h4>
+              <p>Four gallery runs continue at 1× through learned pickup, feedback carry and learned release. The second view shows the assigned delivery pad. Each film ends at the first control that satisfies the 100 L criterion.</p>
+              <div class="soil-film-grid">
+                <figure>
+                  <video controls playsinline preload="none" poster="media/native-loose-full-cycle.jpg" width="1552" height="704" aria-label="Loose soil dig-and-dump cycle from an empty bucket through first delivery success.">
+                    <source src="media/native-loose-full-cycle.mp4" type="video/mp4">
+                    <a href="media/native-loose-full-cycle.mp4">Open MP4</a>
+                  </video>
+                  <figcaption><strong>Loose soil</strong> Left cut · left pad. At 36.9 s, 107.9 L had settled on the assigned pad and 39.0 L off-pad. <a href="media/native-loose-full-cycle.mp4">MP4</a></figcaption>
+                </figure>
+                <figure>
+                  <video controls playsinline preload="none" poster="media/native-nominal-full-cycle.jpg" width="1552" height="704" aria-label="Nominal soil dig-and-dump cycle from an empty bucket through first delivery success.">
+                    <source src="media/native-nominal-full-cycle.mp4" type="video/mp4">
+                    <a href="media/native-nominal-full-cycle.mp4">Open MP4</a>
+                  </video>
+                  <figcaption><strong>Nominal soil</strong> Left cut · right pad. At 34.8 s, 100.8 L had settled on the assigned pad and 0.8 L off-pad. <a href="media/native-nominal-full-cycle.mp4">MP4</a></figcaption>
+                </figure>
+                <figure>
+                  <video controls playsinline preload="none" poster="media/native-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Cohesive soil dig-and-dump cycle from an empty bucket through first delivery success.">
+                    <source src="media/native-cohesive-full-cycle.mp4" type="video/mp4">
+                    <a href="media/native-cohesive-full-cycle.mp4">Open MP4</a>
+                  </video>
+                  <figcaption><strong>Cohesive soil</strong> Right cut · left pad. At 35.3 s, 106.2 L had settled on the assigned pad and 0.4 L off-pad. <a href="media/native-cohesive-full-cycle.mp4">MP4</a></figcaption>
+                </figure>
+                <figure>
+                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-full-cycle.jpg" width="1552" height="704" aria-label="Hard-cohesive soil dig-and-dump cycle from an empty bucket through first delivery success.">
+                    <source src="media/native-hard-cohesive-full-cycle.mp4" type="video/mp4">
+                    <a href="media/native-hard-cohesive-full-cycle.mp4">Open MP4</a>
+                  </video>
+                  <figcaption><strong>Hard-cohesive soil</strong> Right cut · right pad. At 41.1 s, 113.3 L had settled on the assigned pad and 0 L off-pad. <a href="media/native-hard-cohesive-full-cycle.mp4">MP4</a></figcaption>
+                </figure>
+              </div>
+              <details class="earlier-evidence" id="soil-pickup-cutaway">
+                <summary>Earlier hard-cohesive pickup with grain tracing</summary>
+                <p>This selected pickup-only run uses an earlier learned policy and ends at lift certification.</p>
+                <figure class="evidence">
+                  <video controls playsinline preload="none" poster="media/native-hard-cohesive-pickup-cutaway.jpg" width="1280" height="720" aria-label="Earlier pickup-only test. Teal grains mark material from inside the commanded cut.">
+                    <source src="media/native-hard-cohesive-pickup-cutaway.mp4" type="video/mp4">
+                    <a href="media/native-hard-cohesive-pickup-cutaway.mp4">Open MP4</a>
+                  </video>
+                  <figcaption>Teal marks grains that started above grade inside the commanded cut. At lift certification the bucket held 222 L of those grains with 22.8 cm of whole-bucket clearance. Another 354 L from the cut had moved onto the ground outside it. Native replay at 1× with a 1.2 s hold on the final frame. <a href="media/native-hard-cohesive-pickup-cutaway.mp4">MP4</a></figcaption>
+                </figure>
+              </details>
+            </section>
+            <p>See the <a href="#matched-soil-models">matched soil-model comparison</a> for a single stroke in native MPM and analytical soil.</p>
           </section>
           <h3 id="cut-origin-audit">5.3 Does delivery follow the commanded cut?</h3>
           <p>A retrospective geometry diagnostic reconstructs the bucket mouth from the recorded joint encoders every six native controls. At the lowest sampled pickup position before the tracked cohort was established, the mouth was within 0.35 m of the machine centerline in 484/640 trials, including 145/160 hard-cohesive trials. The mouth was on the commanded side outside this band in 139/640. The 0.35 m band is a diagnostic choice. Mouth position describes where the tool moved and cannot establish where the grains came from.</p>
