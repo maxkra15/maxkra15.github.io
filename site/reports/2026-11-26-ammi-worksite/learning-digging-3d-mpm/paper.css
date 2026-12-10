@@ -98,3 +98,6 @@ footer { border-top: 1px solid var(--line); padding-bottom: 2rem; }
 .description-table th, .description-table td { text-align: left; vertical-align: top; }
 .description-table tbody th { width: 24%; }
 .description-table td { white-space: normal; }
+
+.earlier-evidence { margin-block: 1.25rem .2rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .3rem; }
+.earlier-evidence summary { color: var(--accent); cursor: pointer; font: 650 .95rem/1.45 var(--sans); }
