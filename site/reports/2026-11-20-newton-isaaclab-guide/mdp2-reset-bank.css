@@ -1,0 +1,47 @@
+.mdp2-bank {
+  background: var(--surface);
+  padding: clamp(12px, 3vw, 22px);
+}
+.mdp2-bank-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 12px;
+}
+.mdp2-bank-worlds { display: grid; gap: 8px; }
+.mdp2-bank-card {
+  display: grid;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: .85rem;
+}
+.mdp2-bank-card h4 { margin: 0; font-size: .92rem; }
+.mdp2-bank-active { border-color: var(--node); background: var(--accent-fill); }
+.mdp2-bank-slots { overflow-x: auto; }
+.mdp2-bank table { min-width: 0; font-size: .83rem; }
+.mdp2-bank table caption { text-align: start; font-weight: 600; padding: 0 3px 5px; }
+.mdp2-bank th, .mdp2-bank td { padding: 6px; }
+.mdp2-bank th { text-transform: none; letter-spacing: 0; }
+.mdp2-bank td { font-variant-numeric: tabular-nums; }
+.mdp2-bank tbody th:first-child { min-width: 2.5rem; }
+.mdp2-bank tbody tr:last-child th { border-bottom: 0; }
+.mdp2-bank tbody tr[data-previous="true"] th { border-inline-start: 3px solid var(--node); }
+.mdp2-bank tbody tr[data-next="true"] { background: var(--accent-fill); }
+.mdp2-bank-controls { display: flex; flex-wrap: wrap; gap: 9px 16px; }
+.mdp2-bank-controls label { display: grid; gap: 4px; font-size: .83rem; min-width: 0; }
+.mdp2-bank-controls select {
+  font: inherit;
+  max-width: 100%;
+  padding: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.mdp2-bank-status { font-size: .88rem; min-height: 2.5em; }
+.mdp2-toc { display: flex; flex-wrap: wrap; gap: 7px 20px; list-style: none; padding: 0; margin: 0; }
+.mdp2-toc a { font-weight: 600; }
+@media (max-width: 670px) {
+  .mdp2-bank-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="lab-interactions.css">
 <link rel="stylesheet" href="mdp2-step.css">
+<link rel="stylesheet" href="mdp2-reset-bank.css">
 <link rel="stylesheet" href="newton-step.css">
 <link rel="stylesheet" href="newton-lessons.css">
 <link rel="stylesheet" href="mpm-lesson.css">
@@ -1479,15 +1480,22 @@ time-out: r_t += &#x3B3; V(s_t) &#xB7; time_out   (bootstrap)</div>
 <div class="chapter" id="ch-experiments" data-ch="experiments">
   <header class="chead lesson-hero" id="experiments">
     <h1>Experiments</h1>
-    <p class="lede">Explore emerging tools for robot learning through small examples. Start with how MDP2 turns a task description into work the GPU can replay.</p>
+    <p class="lede">Follow an MDP2 control step, choose a stored start for the next episode, and see how Isaac Lab commits that state on Newton and OvPhysX.</p>
   </header>
 
   <section class="lesson-step" id="mdp2" aria-labelledby="mdp2-title">
     <div class="intro">
-      <h2 id="mdp2-title">MDP2 · A compiled learning task</h2>
+      <h2 id="mdp2-title">MDP2 · From a policy action to the next episode</h2>
       <p>Imagine teaching a cart to balance a pole. The policy chooses how hard to push. Newton computes how the cart and pole move. The task rules define what the policy sees, how it scores, and when to start a new episode. Isaac Lab describes those rules as a Markov decision process, or MDP.</p>
       <p><strong>MDP2 compiles the task rules ahead of time.</strong> On the Warp path, compatible rules run together in a few GPU kernels. Once the environment captures an eligible control step, it replays the recorded work with fresh actions and state.</p>
-      <p class="cap">Experimental in Isaac Lab. The current environment runs on Newton and the API can change.</p>
+      <p><code>MDP2RLEnv</code> runs on Newton and supports OvPhysX for compatible tasks. This lesson uses Newton for Cartpole, then compares both backends for reset. MDP2 is experimental and its API can change.</p>
+      <p class="cap">Checked against <a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/docs/source/experimental-features/mdp2.rst">Isaac Lab main on December 11, 2026</a>.</p>
+      <ul class="mdp2-toc" aria-label="MDP2 lesson sections">
+        <li><a href="#mdp2-step">One control step</a></li>
+        <li><a href="#mdp2-reset-states">Stored starts</a></li>
+        <li><a href="#mdp2-part-4">Part 4 and backend commits</a></li>
+        <li><a href="#mdp2-run">Run it</a></li>
+      </ul>
     </div>
 
     <div class="intro" id="mdp2-step">
@@ -1495,13 +1503,18 @@ time-out: r_t += &#x3B3; V(s_t) &#xB7; time_out   (bootstrap)</div>
       <div class="mdp2-lab panel" id="mdp2-lab" aria-label="Cartpole control-step exercise" hidden>
         <div class="mdp2-instructions">
           <p>Choose a push for each cart, then step all three worlds together. World B starts near the travel limit. World C is one step from timeout.</p>
-          <p class="cap">Schematic motion and a short episode timer illustrate the task logic. Dashed lines mark the travel limits.</p>
+          <p class="cap">This model uses schematic motion, a simplified reward, and a short episode timer. The dashed lines mark travel limits.</p>
         </div>
         <ol class="mdp2-phases" aria-label="Control step stages">
           <li data-mdp2-phase="physics">Physics</li>
           <li data-mdp2-phase="evaluate">Evaluate</li>
           <li data-mdp2-phase="reset">Reset</li>
+          <li data-mdp2-phase="observe">Observe</li>
         </ol>
+        <label class="mdp2-final-toggle">
+          <input type="checkbox" data-mdp2-include-final>
+          <span>Capture final observations before reset</span>
+        </label>
         <div class="mdp2-worlds" data-mdp2-worlds></div>
         <template data-mdp2-world-template>
           <div class="mdp2-world">
@@ -1517,6 +1530,20 @@ time-out: r_t += &#x3B3; V(s_t) &#xB7; time_out   (bootstrap)</div>
               <input type="range" min="-100" max="100" step="5">
             </label>
             <div class="mdp2-outcome" data-mdp2-outcome>Ready</div>
+            <dl class="mdp2-world-results" hidden>
+              <div data-mdp2-reward hidden>
+                <dt>Reward for this step</dt>
+                <dd></dd>
+              </div>
+              <div data-mdp2-final hidden>
+                <dt>Final observation</dt>
+                <dd></dd>
+              </div>
+              <div data-mdp2-next hidden>
+                <dt>Returned observation</dt>
+                <dd></dd>
+              </div>
+            </dl>
           </div>
         </template>
         <div class="mdp2-result">
@@ -1533,36 +1560,48 @@ time-out: r_t += &#x3B3; V(s_t) &#xB7; time_out   (bootstrap)</div>
       <ol class="steps">
         <li>
           <h4>Apply the action and advance Newton</h4>
-          <p>Each world gets its own push command on the cart's sliding joint. Newton advances the cart and pole using that input.</p>
+          <p>Each world gets its own push command on the cart’s sliding joint. Newton advances the cart and pole using that input.</p>
         </li>
         <li>
           <h4>Evaluate the outcome</h4>
-          <p>The task scores the result, checks the cart's travel bounds and the episode timer, and computes observations from joint positions and velocities.</p>
+          <p>The task computes rewards, checks the travel bounds and episode timer, and reads observations for worlds that continue. A cart outside its bounds terminates. If it only reaches the time limit, the episode truncates. Either outcome sets that world’s reset bit.</p>
         </li>
         <li>
           <h4>Reset the worlds whose episodes ended</h4>
-          <p>A mask marks the worlds that need a new episode. Reset events change those worlds' initial joint state. Their returned observations describe the new state.</p>
+          <p>Reset events write a new starting state to the worlds marked by the mask. The reward and outcome still describe the step that ended.</p>
+        </li>
+        <li>
+          <h4>Observe the resulting state</h4>
+          <p>The environment reads new observations for the reset worlds. The returned batch combines these with readings for the worlds that continued. With final observations enabled, it also saves the pre-reset readings of the worlds that ended.</p>
         </li>
       </ol>
       <details>
         <summary>Try a step with three parallel worlds</summary>
         <div class="panel">
-          <p>After one push, carts A and C are within the travel bounds. Cart B has passed the limit. All three episode timers are still running. Which worlds need a new starting state?</p>
+          <p>After one push, A keeps going, B crosses the travel limit and C reaches the time limit. Which worlds get a new starting state?</p>
           <details>
             <summary>Reveal the reset mask</summary>
             <div class="facts">
               <dl>
-                <dt>World A</dt><dd>Continue · reset bit 0</dd>
-                <dt>World B</dt><dd>Reset · reset bit 1</dd>
-                <dt>World C</dt><dd>Continue · reset bit 0</dd>
+                <dt>World A</dt><dd>Continues · reset bit 0</dd>
+                <dt>World B</dt><dd>Terminates · reset bit 1</dd>
+                <dt>World C</dt><dd>Truncates · reset bit 1</dd>
               </dl>
-              <p>B's score and termination describe the step that just ended. Its next policy input comes from the new episode. If B hit only the time limit, its episode would still reset and it would report a truncation.</p>
+              <p>The next policy inputs for B and C come from their new episodes. Their optional final observations come from their old ones.</p>
             </div>
           </details>
         </div>
       </details>
       </div>
-      <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/5c40dd797baac01eb0dd3d0022eea6873db852d3/source/isaaclab_tasks/isaaclab_tasks/mdp2/cartpole/cartpole_env_cfg.py#L76-L125">Cartpole task configuration</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/5c40dd797baac01eb0dd3d0022eea6873db852d3/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L208-L245">Evaluation and masked reset source</a></p>
+      <details class="lesson-detail panel" id="mdp2-transition">
+        <summary>Read the masks and buffers returned by step()</summary>
+        <p>Suppose A continues, B leaves the track, and C only hits its time limit. Rows A/B/C yield <code>terminated = [0, 1, 0]</code>, <code>truncated = [0, 0, 1]</code>, and a reset mask of <code>[0, 1, 1]</code>. If a world terminates and times out on the same step, termination wins in the returned flags.</p>
+        <p>The rewards and flags belong to the action that just ran. The returned observation contains the physics successor for A and the new starts of B and C. Enable <code>MDP2RLEnvCfg.compute_final_obs</code> to keep the pre-reset observations in <code>extras["final_obs"]</code>. Only the ended rows there belong to the current step. Copy them if you need to keep them across steps. For observation-dependent timeout bootstrapping, use the final row from that episode.</p>
+        <p>The exercise reads normalized cart position and pole angle. The real Cartpole task terminates outside its ±3 m travel bounds and truncates after 5 s. Its reset events resample the cart’s and pole’s joint positions and velocities. Stored starts are an additional reset strategy used by tasks such as Lift.</p>
+        <p>For manager-based, direct, and multi-agent environments, a separate December update reports a visualizer-requested reset of an active episode as a truncation while preserving the task’s own end flags for reset metrics. <a href="https://github.com/isaac-sim/IsaacLab/pull/9524">Requested-reset change</a></p>
+        <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L535-L545">Gym return contract</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L359-L404">Step and reset implementation</a></p>
+      </details>
+      <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_tasks_experimental/isaaclab_tasks_experimental/mdp2/cartpole/cartpole_env_cfg.py#L71-L121">Cartpole task configuration</a></p>
     </div>
 
     <details class="lesson-detail panel" id="mdp2-terms">
@@ -1596,19 +1635,182 @@ cart_speed_penalty = mdp2.Reward(
           <p>Capture records a sequence of GPU operations, including the physics step when it is capturable. Replay submits that sequence again with much less CPU launch work. Host work marked <code>capturable=False</code> runs between captured segments.</p>
         </div>
       </div>
-      <p>If Python chooses a branch during capture, replay submits the GPU work from that branch. If a value must change each step, put it in device state and update its buffer in place. Use <code>verify_capture</code> to compare captured and uncaptured steps on reproducible physics with the same seed and actions.</p>
-      <p class="cap"><a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#backends-and-capture">Backends and capture in the Isaac Lab guide</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/5c40dd797baac01eb0dd3d0022eea6873db852d3/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L257-L278">Capture implementation</a></p>
+      <p>Capture fixes Python branches, term parameters, and buffer addresses. Put values that change during training into device state and update existing buffers in place. Use <code>verify_capture</code> to compare captured and uncaptured steps on reproducible physics with the same seed and actions. A Torch hook can still be captured if it follows these constraints and uses the term’s random stream.</p>
+      <p class="cap"><a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#backends-and-capture">Backends and capture in the Isaac Lab guide</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L413-L424">Capture implementation</a></p>
     </details>
 
-    <details class="lesson-detail panel" id="mdp2-run">
-      <summary>Run the Cartpole task and check compatibility</summary>
-      <p>From an Isaac Lab checkout and environment with MDP2 available, train the Cartpole policy with RSL-RL and Newton's MJWarp solver.</p>
-      <pre class="code"><code>uv run python scripts/reinforcement_learning/train.py --rl_library rsl_rl \
-  --task Isaac-Cartpole-MDP2 physics=newton_mjwarp</code></pre>
-      <p>The <code>MDP2RLEnv</code> Gym interface works with the same RL wrappers as a manager-based environment. Check the limitations before porting the task itself. In particular, the current environment expects compatible articulation layouts across worlds and supports a subset of the usual actuator models. Confirm capture behavior if the task depends on host callbacks or mutable parameters.</p>
-      <p class="cap"><a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#quick-start">Official quick start</a> · <a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#limitations">Current limitations</a></p>
+
+  </section>
+
+<section class="lesson-step" id="mdp2-reset-states" aria-labelledby="mdp2-reset-states-title">
+  <div class="intro">
+    <h2 id="mdp2-reset-states-title">Choose where the next episode starts</h2>
+    <p>The reset mask says <strong>which worlds get a new episode</strong>. A reset-state bank gives those worlds a choice of starting configurations. For a lifting task, a slot might hold the robot's joint state and the object's pose and velocity, all taken from a valid setup.</p>
+    <ol class="steps">
+      <li>
+        <h3>Decide which worlds reset</h3>
+        <p>The environment evaluates the task and marks the worlds that ended. Active worlds keep their state.</p>
+      </li>
+      <li>
+        <h3>Pick a start for each marked world</h3>
+        <p><code>ResetStateBuffer</code> stores the starts. <code>ResetStateSampler</code> can choose among them uniformly or use past episode outcomes to change the odds.</p>
+      </li>
+      <li>
+        <h3>Restore the selected fields</h3>
+        <p><code>mdp.reset_to_states</code> copies the selected rows into the event's declared <code>outputs</code>. MDP2 commits the scene writes so the simulator and the next observation see the new state.</p>
+      </li>
+    </ol>
+    <p><code>Isaac-Lift-KukaAllegro-MDP2</code> generates 1,024 starts per object group and checks clearance between the hand, object, and table. Preparing valid starts once keeps those checks out of the training reset loop.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_tasks_experimental/isaaclab_tasks_experimental/mdp2/lift/lift_env_cfg.py#L294-L318">Lift reset configuration</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_tasks_experimental/isaaclab_tasks_experimental/mdp2/lift/reset.py#L6-L11">Clearance checks</a></p>
+  </div>
+
+<div class="panel mdp2-bank" data-reset-bank hidden aria-labelledby="mdp2-bank-title">
+  <div class="intro">
+    <h3 id="mdp2-bank-title">Try a reset from stored starts</h3>
+    <p>World A keeps running. End World B’s episode, compare which slot gets credit with which slot is used next, then restore its joint and goal. This example tracks outcome counts and draws uniformly from three invented starts.</p>
+  </div>
+  <div class="mdp2-bank-layout">
+    <div class="mdp2-bank-worlds">
+      <div class="mdp2-bank-card">
+        <h4>World A · continues</h4>
+        <p>Joint <strong>0.52 rad</strong> · goal <strong>0.40 m</strong></p>
+      </div>
+      <div class="mdp2-bank-card mdp2-bank-active">
+        <h4>World B · resets</h4>
+        <p>Episode started from <strong data-bank-from>slot 1</strong></p>
+        <p>Joint <strong data-bank-joint></strong> · goal <strong data-bank-goal></strong></p>
+      </div>
+    </div>
+    <div class="mdp2-bank-slots">
+      <table>
+        <caption>Stored starts and credited episodes</caption>
+        <thead><tr><th scope="col">Slot</th><th scope="col">Joint (rad)</th><th scope="col">Goal (m)</th><th scope="col">Successes / ended</th></tr></thead>
+        <tbody data-bank-rows></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mdp2-bank-controls">
+    <label>World B outcome
+      <select data-bank-outcome><option value="success">Success</option><option value="timeout">Timeout without success</option></select>
+    </label>
+    <label>Next start
+      <select data-bank-choice>
+        <option value="draw">Sample uniformly</option>
+        <option value="0">Pin slot 0</option>
+        <option value="1">Pin slot 1</option>
+        <option value="2" selected>Pin slot 2</option>
+        <option value="default">Keep a default start</option>
+      </select>
+    </label>
+  </div>
+  <p class="mdp2-bank-status" data-bank-status role="status">Reset mask [0, 1]. World B’s episode started from slot 1.</p>
+  <div class="btns">
+    <button type="button" class="btn primary" data-bank-advance>Credit and choose next start</button>
+    <button type="button" class="btn" data-bank-restart>Restart example</button>
+  </div>
+</div>
+
+  <details class="lesson-detail panel" id="mdp2-reset-config">
+    <summary>Configure a bank and order its writes</summary>
+    <p>Add a <code>reset_to_states</code> event after the task's ordinary reset events. The bank replaces the fields named in <code>outputs</code>. If it also stores a goal command, MDP2 restores the goal after command resampling so it matches the saved start.</p>
+    <pre class="code"><code>from isaaclab_experimental import mdp2
+from isaaclab_experimental.mdp2 import mdp
+
+robot = mdp2.Entity("robot")
+reset = mdp2.Event(
+    mdp.reset_to_states,
+    outputs={"joint_pos": robot.joint_pos, "joint_vel": robot.joint_vel},
+    params={"source": mdp.FromTask(generator, num_states=16)},
+)
+# Add "reset": reset after other reset events in the task's events.</code></pre>
+    <p>Here <code>generator</code> is a task configuration whose reset events generate candidates and whose termination terms reject invalid ones. <code>FromTensors</code> can supply demonstration states and <code>FromFile</code> loads a bank written by <code>save()</code>. The source must supply every declared output, with matching layouts and units.</p>
+    <p>By default each world has its own bank. Set <code>shared=True</code> for compatible worlds, or <code>groups=mdp.prototype_groups</code> to group by cloned assets. Bind <code>env_origins</code> for shared or grouped world-frame poses. This lets a stored pose be restored relative to the receiving world's origin. Grouped and per-world files require the matching world layout.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab_experimental/isaaclab_experimental/mdp2/mdp/reset_states.py#L829-L862">Event parameters, bindings, and ordering</a></p>
+  </details>
+
+  <details class="lesson-detail panel" id="mdp2-reset-sampling">
+    <summary>Inspect, pin, record, and adapt starts</summary>
+    <pre class="code"><code>import torch
+
+starts = mdp.get_reset_states(env.state, "events.reset")
+starts.pin(torch.full((env.num_envs,), 3))  # If slot 3 exists
+obs, info = env.reset()  # Starts these episodes at slot 3
+starts.unpin()  # Resume sampling on later resets
+starts.save("reset_states.pt")</code></pre>
+    <p>Inspect <code>started_from</code>, <code>success_rate</code>, and <code>probabilities</code> to see what was sampled and how likely each slot is to be drawn. An adaptive <code>ResetStateSamplerCfg</code> uses <code>succeeded</code>, <code>terminated</code>, and <code>time_out</code> to credit completed episodes back to their starting slots. Manual mid-episode resets earn no credit. A Beta score can favor starts near a target success rate while a uniform weight keeps all starts in play.</p>
+    <p>To favor starts around 50% success, pass <code>ResetStateSamplerCfg(scores=[BetaSamplingScoreCfg(target=0.5)])</code> as the event’s <code>sampler</code> parameter. Import both config classes from <code>isaaclab.envs.reset</code>. Bind a task-specific success signal and the end flags in the event’s inputs. Part 4 also adds <code>BalancedStrataScore</code> for balancing draws across categories such as start strategy and object type. <a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/source/isaaclab/isaaclab/envs/reset/sampling_scores_cfg.py">Sampling score configuration</a></p>
+    <p>Set <code>default_reset_probability</code> to let some worlds keep the ordinary reset. For a per-world bank, <code>record=mdp.RecordVisited(num_states=16, probability=0.01)</code> adds slots for states reached during training. Bind the end flags and optionally <code>record_if</code> to select useful states. Include velocities and goal commands when they are needed to resume a recorded state. When recording replaces a slot, it clears the previous state’s outcome history and drops credit for episodes still associated with that replaced state.</p>
+    <p>When moving a manager-based Lift task to MDP2, replace its <code>conditional_reset</code> with the MDP2 event and bind the corresponding fields and success signal. In existing manager-based Lift configurations, <code>reset_sampler</code> replaces the old <code>success_monitor</code> event parameter.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/92a87b9eb24eac6ba9980b671823a3dd37006673/docs/source/how-to/reset_state_buffers.rst#L275-L346">Recording, inspection, and migration</a> · <a href="https://github.com/isaac-sim/IsaacLab/pull/9112">MDP2 Resets merge</a></p>
+  </details>
+</section>
+
+<section class="lesson-step" id="mdp2-part-4" aria-labelledby="mdp2-part-4-title">
+  <div class="intro">
+    <h2 id="mdp2-part-4-title">MDP2 Part 4 · Commit the next episode’s state</h2>
+    <p>When one world finishes an episode, its reset events choose a new starting state. MDP2 then <strong>commits</strong> that state to the physics engine so the next observation sees the new episode. Part 4 makes this commit use Isaac Lab’s asset writers on both Newton and OvPhysX. Each backend handles its own simulation storage.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/pull/9530">Merged Part 4 PR</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/docs/source/experimental-features/mdp2.rst">Guide at the Part 4 merge</a></p>
+  </div>
+
+  <ol class="steps" aria-label="Committing a reset">
+    <li><h3>Write the reset worlds</h3><p>The reset mask selects the worlds that need new values. Asset writers apply each changed field, such as joint position, joint velocity or a cube’s root pose. The state writers use <code>skip_forward=True</code> so those writes can be batched.</p></li>
+    <li><h3>Invalidate and update once</h3><p>After the writes, <code>InteractiveSceneData.commit</code> calls <code>invalidate_state_mask</code> once per affected asset. In Newton, this schedules forward kinematics for the selected articulations. The commit calls <code>sim.forward()</code>, then refreshes the bound scene fields for the next readers.</p></li>
+    <li><h3>Read the new episode</h3><p>When the task needs cameras, it renders after the reset. The returned policy observation can now see the new joint state and camera image. The reward and done flags describe the episode transition that just ended.</p></li>
+  </ol>
+
+  <details class="lesson-detail panel">
+    <summary>Why the order matters when a robot starts mid-grasp</summary>
+    <pre class="code"><code># Simplified order inside InteractiveSceneData.commit
+for write in changed_field_writers:
+    write(reset_mask)  # state writers use skip_forward=True
+for asset in written_assets:
+    asset.invalidate_state_mask(env_mask=reset_mask)
+sim.forward()
+scene_data.refresh()</code></pre>
+    <p>A reset that places a cube between the jaws must know where the hand is after the joint reset. Writing joint coordinates leaves the derived link poses due for an update. After the commit runs forward kinematics, a later reset operation can use the new hand pose. The Franka and SO-101 cube tasks use a reset bank to compute these start states ahead of time and sample them during rollout. That avoids a mid-reset commit that would split a captured step on OvPhysX.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_scene_data.py#L366-L375">Commit implementation</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_newton/isaaclab_newton/assets/articulation/articulation.py#L1576-L1586">Newton forward-kinematics scheduling</a></p>
+  </details>
+
+  <details class="lesson-detail panel">
+    <summary>Where capture ends and how logs get out</summary>
+    <p>MDP2 groups adjacent capturable operations into a CUDA graph. On Newton, eligible steps can include masked state writes and reset randomization of friction, mass, inertia and center of mass. OvPhysX scene reads and writes synchronize with the host, so its asset commits and scene-bound hooks run between captured segments. Renderer and actuator capabilities also affect what can join a graph.</p>
+    <p>Part 4 reduces and accumulates scalar metrics on the device during the step. The RSL-RL runner uses <code>read_logs()</code> once per training iteration to read means since its last call. A task can use <code>Quantity(record="Metrics/success_rate")</code> to give a metric a shared name across MDP1 and MDP2.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_scene_data.py#L341-L364">Graph segmentation</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env.py#L767-L797">Logging implementation</a></p>
+  </details>
+
+  <details class="lesson-detail panel">
+    <summary>Try the new SO-101 cube-lift task</summary>
+    <p>Part 4 extends OvPhysX support to the Lift and Velocity tasks. <code>Isaac-Lift-SO101-MDP2</code> adds a small arm lifting a 3 cm cube, with Newton MJWarp and OvPhysX presets.</p>
+    <pre class="code"><code>uv run isaaclab train --rl_library rsl_rl \
+  --task Isaac-Lift-SO101-MDP2 physics=ovphysx</code></pre>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_tasks_experimental/isaaclab_tasks_experimental/mdp2/lift/config/so101/__init__.py#L12-L20">SO-101 task registration</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_tasks_experimental/isaaclab_tasks_experimental/mdp2/lift/config/so101/so101_env_cfg.py#L44-L101">Cube and solver settings</a></p>
+  </details>
+
+  <section id="mdp2-part-3" class="intro" aria-labelledby="mdp2-part-3-title">
+    <h3 id="mdp2-part-3-title">Part 3 set the step order</h3>
+    <p>The default schedule is physics → evaluate → reset → render → observe. Part 3 added camera Cartpole with stacked frames, observation histories and checkpointable curriculum state. Optional <code>episode_streams</code> keys each episode’s per-use random streams by episode number instead of world index. With that option enabled, <code>env.reset(options={"episode_number": k})</code> can replay episode <var>k</var>’s draws across world counts. Startup randomization still uses per-world streams.</p>
+    <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/pull/9465">Merged Part 3 PR</a> · <a href="https://github.com/isaac-sim/IsaacLab/blob/083bc2c8d60100e6db1a21da04693f47c48410f6/source/isaaclab_experimental/isaaclab_experimental/envs/mdp2_env_cfg.py#L74-L82">Default schedules</a></p>
+  </section>
+
+  <section id="mdp2-external" class="intro" aria-labelledby="mdp2-external-title">
+    <h3 id="mdp2-external-title">When a result comes from outside the step</h3>
+    <p>An <code>ExternalTerm</code> can bring teleoperation input into an action or a world model’s output into an observation. <code>WAIT</code> waits for the current request. An action waits before physics, and an observation waits where it is evaluated. <code>HOLD</code> keeps stepping with the latest available result. A reset clears held results for its worlds and drops replies from their previous episodes.</p>
+    <details class="lesson-detail panel">
+      <summary>Which features reached the 3.1 release branch?</summary>
+      <p>The December 11 backport to <code>release/3.1.0</code> includes Part 3, Part 4, external terms and per-iteration scalar logging. Upstream <code>main</code> also has <code>MDP2SplitEnv</code> for stepping selected groups of Newton worlds, each with its own simulation. Independent simulation groups and RSL-RL camera image logging stayed on <code>main</code> in this backport. Check the revision you have installed when trying experimental APIs.</p>
+      <p class="cap"><a href="https://github.com/isaac-sim/IsaacLab/pull/9546">External terms and independent groups PR</a> · <a href="https://github.com/isaac-sim/IsaacLab/pull/9612">Merged 3.1 backport and compatibility notes</a></p>
     </details>
   </section>
+</section>
+
+<details class="lesson-detail panel" id="mdp2-run">
+      <summary>Run Cartpole and check compatibility</summary>
+      <p>From an Isaac Lab checkout and environment with MDP2 available, train the Cartpole policy with RSL-RL and Newton's MJWarp solver.</p>
+      <pre class="code"><code>uv run isaaclab train --rl_library rsl_rl \
+  --task Isaac-Cartpole-MDP2 physics=newton_mjwarp</code></pre>
+      <p>The built-in task configurations live in <code>isaaclab_tasks_experimental.mdp2</code>. <code>MDP2RLEnv</code> works with the same RL wrappers as a manager-based environment. Check the task’s physics presets and the current actuator and articulation-layout limits before switching backends or porting a task.</p>
+      <p class="cap"><a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#quick-start">Official quick start</a> · <a href="https://isaac-sim.github.io/IsaacLab/main/source/experimental-features/mdp2.html#limitations">Current limitations</a></p>
+    </details>
 </div>
 
 
@@ -1639,6 +1841,7 @@ cart_speed_penalty = mdp2.Reward(
 <script src="solver-demos.js" defer></script>
 <script src="lab-interactions.js" defer></script>
 <script src="mdp2-step.js" defer></script>
+<script src="mdp2-reset-bank.js" defer></script>
 <script src="newton-step.js" defer></script>
 
 </body>
