@@ -120,7 +120,7 @@
       <p>These measurements come from one headless run. In a separate three-machine run, the planner selected eight operations across an excavator, a truck and a skid steer. <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-research-studies-2026-11-30/ammi-planner-mission.mp4">Watch the three-machine planner run · 34 s</a></p><p>The quarry film above uses an authored job sequence, local feedback and supervised finishing decisions. Its soil contacts and vehicle motions come from simulation.</p>
     </section>
 
-    <section id="studies"><h2>Inside the worksite</h2><p>Explore the fleet demonstration, a two-machine mission with a language-model director, the excavation learning task and the experiments that compare fast soil dynamics with particle simulation.</p></section>
+    <section id="studies"><h2>Inside the worksite</h2><p>Explore the fleet demonstration, a decentralized two-machine AlpaSquad mission, the excavation learning task and the experiments that compare fast soil dynamics with particle simulation.</p></section>
     <details class="study" id="demo"><summary><span><span class="study-title">Quarry demonstration</span><span class="study-caption">Two excavator cuts, truck and loader deliveries, spill recovery and a measured final grade.</span></span></summary><div class="study-body">
     <section id="behaviors">
       <h2>The worksite in action</h2>
@@ -191,28 +191,63 @@
     </section>
 
     </div></details>
-<details class="study" id="alpasquad">
-  <summary><span><span class="study-title">AlpaSquad and a shared quarry mission</span><span class="study-caption">How an excavator and a truck agree on a handoff, and how AMMI checks that the soil arrived.</span></span></summary>
+<details class="study" id="alpasquad" open>
+  <summary><span><span class="study-title">AlpaSquad and a shared quarry mission</span><span class="study-caption">Two autonomous peer agents coordinate multi-scoop excavation, concurrent hauling and verified MPM delivery without a central director.</span></span></summary>
   <div class="study-body">
-    <p>Ask the team to deliver one scoop to a marked pocket. The excavator knows what it lifted. The truck knows whether it is parked under the bucket. The director needs both observations to decide when to load, when to drive and when the job is done.</p>
-    <p>AlpaSquad is a framework for coordinating robots with different capabilities on a shared mission. AMMI accepts machine requests in its format through an adapter. In the live quarry trials, AMMI’s own coordinator ran GPT‑6.2 SOL in three roles, handing control to one role at a time. The local controllers read machine state and acted at 30 Hz.</p>
-    <h3>Who controls what?</h3>
-    <dl class="fleet">
-      <div><dt>Director</dt><dd>Reads the shared site board, assigns an objective to a machine and decides whether the measured result satisfies the operator’s request.</dd></div>
-      <div><dt>Excavator</dt><dd>Inspects its load, requests a cut and transfers soil to a waiting truck. In this experiment a controller selects a cut from the surveyed source and follows inverse-kinematic bucket targets.</dd></div>
-      <div><dt>Truck</dt><dd>Reserves the loading stand while stopped, signals readiness, releases the hold after loading, drives to the surveyed dock and tips. Its route follower uses pose and lidar feedback.</dd></div>
-      <div><dt>Shared worksite</dt><dd>Checks which machine can act and rejects a request based on a stale site revision. Loading also requires the truck’s active hold. Retrying a completed command with the same request ID returns its recorded result, preventing a second tip.</dd></div>
+    <p>An earlier single-scoop trial ran GPT‑6.2 SOL inside AMMI’s own turn-based coordinator: a central director read a shared board, dispatched one machine at a time and delivered 315.05 kg on Narrow Pocket, while three of four held-out layouts stalled on light scoops or a 5.88° docking heading error. Replacing that director chain with a direct <strong>AlpaSquad</strong> integration removes six glue modules (−1,843 lines) and lets the excavator and haul truck run as independent peers on the same 30 Hz physics scene.</p>
+    <p>Two persistent, unmodified AlpaSquad Pi workers (<code>worker/main.mjs</code>), each running <strong>GPT‑6.2 SOL</strong>, connect directly over Streamable HTTP MCP (<code>/digger/mcp</code> and <code>/truck_1/mcp</code>) to an embedded server inside the Isaac Lab Newton MJWarp + two-way MPM process. There is no central director. Peers negotiate handoffs and shortfalls through next-tick direct messages while AMMI enforces physical interlocks and tracks every lifted grain by particle ID.</p>
+
+    <figure class="hero" id="alpasquad-film">
+      <video controls playsinline preload="none" poster="figures/alpasquad-autonomous-poster.webp" width="1280" height="720" aria-label="Two-minute twenty-second RTX film of two decentralized AlpaSquad peer agents completing a two-delivery, three-scoop excavation mission on Narrow Pocket">
+        <source src="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4" type="video/mp4">
+        <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4">Download the AlpaSquad quarry film</a>
+      </video>
+      <figcaption><span>2:20 · 343.3 s continuous MPM physics · Soil contact &amp; concurrent motion at 2× · Solo transit at 4×</span><span><a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4" download="ammi-alpasquad-narrow-pocket-720p.mp4">Download 720p MP4</a></span></figcaption>
+    </figure>
+    <p class="alpasquad-chapters"><strong>Jump to a moment</strong> &nbsp; <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=0">0:00 Scoop 1</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=24.4">0:24 Concurrent Scoop 2 &amp; Haul 1</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=37.6">0:38 Tip 1</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=65.3">1:05 Load 2 (held zero sag)</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=78.2">1:18 Emergent Scoop 3 top-up</a> · <a href="https://github.com/maxkra15/maxkra15.github.io/releases/download/ammi-alpasquad-autonomous-2026-12-11/ammi-alpasquad-narrow-pocket-720p.mp4#t=112.8">1:53 Double-scoop Tip 2</a></p>
+
+    <dl class="results" aria-label="Measurements from the decentralized Narrow Pocket mission">
+      <div><dt>610.7 kg</dt><dd>Verified original borrow-pit soil settled in the pocket (99.7% of lifted cavity grains; 748.9 kg gross across 2,237 grains)</dd></div>
+      <div><dt>22.6 s</dt><dd>Concurrent dual-machine MPM motion while the excavator cuts Scoop 2 during Haul 1</dd></div>
+      <div><dt>12 DMs</dt><dd>Peer-to-peer messages across 343.3 s of continuous physics (25 digger + 24 truck SOL calls, zero director)</dd></div>
     </dl>
-    <h3>One load, from cut to settlement</h3>
+
+    <h3>Direct AlpaSquad stack and deleted complexity</h3>
+    <figure class="graphic"><a href="figures/alpasquad-architecture.png"><img src="figures/alpasquad-architecture.png" loading="lazy" alt="Comparison showing six removed central-director and MCP-shim files replaced by two AlpaSquad Pi peer workers talking over Streamable HTTP MCP to an in-process 30 Hz Isaac Lab MPM session."></a><figcaption>Collapsing five OS processes and four IPC hops into unmodified AlpaSquad Pi workers connected directly to an embedded Streamable HTTP MCP server inside the simulation process. Six legacy modules (<code>ammi_fleet_coordinator.py</code>, <code>ammi_alpasquad_commands.py</code>, <code>ammi_dashboard_team.py</code>, <code>ammi_worksite_robot_tools.py</code>, <code>ammi_alpasquad_mcp.py</code> and <code>ammi_worksite_mcp.py</code>) were deleted.</figcaption></figure>
+    <dl class="fleet">
+      <div><dt>Excavator peer (<code>digger</code>)</dt><dd>Runs an independent GPT‑6.2 SOL session over <code>/digger/mcp</code>. Surveys the reshaped borrow bed before each cut, holds a loaded bucket level with active joint feedback (<code>arm_hold_command</code>) while waiting for the truck, transfers soil only under an active hold, and checks verified custody receipts against the mission target.</dd></div>
+      <div><dt>Haul-truck peer (<code>truck_1</code>)</dt><dd>Runs an independent GPT‑6.2 SOL session over <code>/truck_1/mcp</code>. Engages and releases <code>loading_hold</code>, drives surveyed round-trip Ackermann routes clearing both the receiving aperture and the excavator footprint, tips only inside the 5° dock heading tolerance, and pulls clear to re-dock if an approach misses tolerance.</dd></div>
+      <div><dt>Peer mailbox &amp; event barrier</dt><dd>Direct messages sent at tick <em>k</em> are delivered at tick <em>k</em>+1 through cursor-paged <code>read_messages</code>, matching AlpaSquad’s communication service. Between LLM turns, the physics barrier steps all active skills concurrently at 30 Hz until any skill finishes, faults, or a peer message wakes a robot.</dd></div>
+      <div><dt>Physical interlocks &amp; custody ledger</dt><dd>The worksite refuses loading without a stationary, stowed truck holding <code>loading_hold</code>, refuses driving while a hold is active, replays completed receipts idempotently by <code>request_id</code>, and rejects premature <code>finish_task</code> until canonical particle-ID custody confirms the delivered mass and truck return.</dd></div>
+    </dl>
+
+    <h3>Concurrent work and an emergent third scoop on Narrow Pocket</h3>
+    <p>Both peers were given one shared objective on Narrow Pocket: deliver at least <strong>500 kg</strong> of verified original borrow-pit soil across at least two truck trips and return the empty truck to <code>loading_stand</code>. Neither agent was given a turn schedule or told to double-scoop.</p>
     <div class="borrow-views">
-      <figure><a href="figures/alpasquad-cut.webp"><img src="figures/alpasquad-cut.webp" width="800" height="400" loading="lazy" alt="The excavator curls its bucket in the surveyed sand with the truck parked behind it."></a><figcaption>Cut the source and measure what the bucket lifts.</figcaption></figure>
-      <figure><a href="figures/alpasquad-load.webp"><img src="figures/alpasquad-load.webp" width="800" height="400" loading="lazy" alt="The excavator opens its bucket above the parked truck bed."></a><figcaption>The truck shares its loading hold. The excavator uses it to load that truck.</figcaption></figure>
-      <figure><a href="figures/alpasquad-tip.webp"><img src="figures/alpasquad-tip.webp" width="800" height="400" loading="lazy" alt="The truck tips sand into the narrow receiving pocket from its edge."></a><figcaption>After docking, tip once and count the tagged grains that settle inside.</figcaption></figure>
+      <figure><a href="figures/alpasquad-concurrent.webp"><img src="figures/alpasquad-concurrent.webp" width="960" height="540" loading="lazy" alt="Wide quarry view showing the truck crossing toward the narrow pocket with 314 kg in its bed while the excavator simultaneously cuts Scoop 2 from the borrow bed."></a><figcaption><strong>Concurrent motion (t = 48.7–71.3 s).</strong> While <code>truck_1</code> hauls Delivery 1 past the empty pocket, <code>digger</code> cuts Scoop 2 from the reshaped pit.</figcaption></figure>
+      <figure><a href="figures/alpasquad-topup.webp"><img src="figures/alpasquad-topup.webp" width="960" height="540" loading="lazy" alt="The excavator pours a third supplemental scoop onto the second scoop already inside the parked haul-truck bed."></a><figcaption><strong>Emergent Scoop 3 top-up (t = 209 s).</strong> Keeping <code>loading_hold</code> active, <code>digger</code> adds Scoop 3 onto Scoop 2 for a 431.2 kg gross bed.</figcaption></figure>
+      <figure><a href="figures/alpasquad-double-tip.webp"><img src="figures/alpasquad-double-tip.webp" width="960" height="540" loading="lazy" alt="The haul truck tips its 431 kg double-scoop payload into the narrow receiving pocket atop Delivery 1."></a><figcaption><strong>Double-scoop delivery (t = 284 s).</strong> Tip 2 settles 431.2 kg onto Delivery 1, bringing verified original soil to 610.7 kg with 0.33 m tire clearance.</figcaption></figure>
     </div>
-    <p>These frames show Narrow Pocket, one of four held-out layouts. All 941 grains tagged in the truck bed reached the pocket, delivering <strong>315.05 kg</strong>. The closest tire stayed 0.31 m from the edge. Two other runs lifted less than the required 35 kg. On the fourth, a loaded truck reached the dock 5.88° off heading against a 5° limit, so the controller withheld tipping. Each layout ran once.</p>
-    <p>Tagging grains earlier answers a different question. In a separate Near Sand mission, the bucket lifted 466.04 kg. Of those original grains, 461.02 kg reached the bed and the same 461.02 kg settled in the pocket. This lets the director report how much of the excavated scoop arrived even when other soil is already present.</p>
-    <h3>How an external AlpaSquad team could share the site</h3>
-    <p>The next integration step is to connect an independently running AlpaSquad team to the same observations and machine tools. Its director could assign the haul while AMMI continues to own the vehicle controllers, loading hold and material accounting. A first comparison would repeat identical starts with each coordinator and measure original scoop mass delivered, docking failures and recoveries. Adding a second truck would then test whether two workers can contend for one loading stand, cancel an assignment and hand it over safely.</p>
+    <p>Scoop 1 lifted 252.8 kg of tagged cavity grains and loaded 314.4 kg gross into <code>truck_1</code> (100% of tagged grains). As soon as the arm cleared the bed, <code>truck_1</code> released its hold and departed while <code>digger</code> started cutting Scoop 2—producing <strong>22.6 s</strong> (678 control steps) of simultaneous dual-machine MPM motion. Scoop 2 lifted 191.5 kg of cavity grains, which <code>digger</code> held steady at 203.2 kg for 81.7 s with zero boom sag while Delivery 1 tipped (0.18 m position error, 2.73° heading error, 0.32 m tire clearance) and returned (0.04 m, 0.47°).</p>
+    <p>At t = 71.3 s—while <code>truck_1</code> was still en route to the dock—<code>digger</code> computed that 252.8 + 191.5 = 444.3 kg fell 55.7 kg short of the 500 kg verified target and messaged <code>truck_1</code> to keep <code>loading_hold</code> engaged through a third scoop after returning. <code>truck_1</code> agreed mid-haul, reported 252.8 kg verified settled after Tip 1, held through Load 2 (226.7 kg gross / 189.8 kg verified) and Scoop 3 (+204.6 kg gross / +168.1 kg verified), then hauled the <strong>431.2 kg</strong> double-scoop load (0.05 m, 0.06°, 0.33 m tire clearance), tipped it cleanly and returned empty to <code>loading_stand</code> (0.15 m, 0.43°).</p>
+
+    <figure class="graphic"><a href="figures/alpasquad-peer-timeline.png"><img src="figures/alpasquad-peer-timeline.png" loading="lazy" alt="Two-panel timeline of the 343.3-second Narrow Pocket mission showing digger and truck_1 skill bars, 12 peer DM arrows, the 22.6-second concurrent motion window, and live MPM soil mass in the bucket, truck bed and receiving pocket."></a><figcaption>Top: concurrent skill execution and all 12 peer DMs across 10,300 physics controls (343.3 s). Bottom: live MPM soil mass in the bucket, truck bed and receiving pocket, alongside the stepped custody curve of verified original-scoop grains settled inside the pocket.</figcaption></figure>
+
+    <details class="strokes"><summary>Read the Narrow Pocket cycle receipts and verbatim peer-DM negotiation</summary>
+      <div><table><thead><tr><th scope="col">Cycle</th><th scope="col">Scoops loaded</th><th scope="col">Gross bed / pocket</th><th scope="col">Verified original soil</th><th scope="col">Dock pose error</th><th scope="col">Min tire clearance</th></tr></thead><tbody><tr><th scope="row">Delivery 1</th><td>Scoop 1</td><td>314.4 kg</td><td>252.8 kg</td><td>0.18 m · 2.73°</td><td>0.32 m</td></tr><tr><th scope="row">Delivery 2</th><td>Scoop 2 + Scoop 3 top-up</td><td>431.2 kg</td><td>357.9 kg</td><td>0.05 m · 0.06°</td><td>0.33 m</td></tr><tr><th scope="row">Mission total</th><td>3 scoops (612.4 kg lifted)</td><td>748.9 kg (2,237 grains)</td><td>610.7 kg (99.7%)</td><td>Return: 0.15 m · 0.43°</td><td>0.32 m</td></tr></tbody></table></div>
+      <p><strong>t = 71.4 s · <code>digger</code> → <code>truck_1</code> (mid-haul):</strong> “Second scoop is ready (191.5 kg verified), but with the first scoop’s 252.8 kg that is only 444.3 kg before settling losses. On your return, please plan to stay in loading hold after the second transfer so I can add a necessary top-up before the second haul. Let me know the verified settled mass after your first unload.”</p>
+      <p><strong>t = 71.5 s · <code>truck_1</code> → <code>digger</code>:</strong> “Truck is clear of the loading stand and en route. Agreed: I’ll keep loading hold active through the top-up on the second haul. I’ll report verified settled mass after the first unload.”</p>
+      <p><strong>t = 116.0 s · <code>truck_1</code> → <code>digger</code>:</strong> “First unload complete: 252.774 kg verified original scoop delivered (314.377 kg gross). Need at least 247.226 kg more verified at the pocket. Returning empty now; I’ll engage hold on arrival and keep it through the top-up.”</p>
+      <p><strong>t = 178.8 s · <code>digger</code> → <code>truck_1</code>:</strong> “Second transfer complete; arm is clear of the bed. Please keep loading hold active. This transfer put 189.8 kg of verified soil in the bed, leaving a 57.4 kg shortfall against the mission target. I’m digging the required top-up now; wait for my departure clearance after that transfer.”</p>
+      <p><strong>t = 227.6 s · <code>digger</code> → <code>truck_1</code>:</strong> “Top-up complete and arm is clear. The bed holds 431.2 kg gross, including 357.9 kg of verified borrow-pit soil across the two transfers. You may release loading hold, haul to the receiving dock, unload, and return to the loading stand. No further loading is planned.”</p>
+    </details>
+
+    <h3>Held-out validation on Diagonal Dock</h3>
+    <p>In the earlier director evaluation, <strong>Diagonal Dock</strong> failed when the truck stopped 5.88° off heading against the 5° tipping limit. Adding a forward pull-clear leg from the aperture lip and excavator-footprint exclusion enables all 12 quarry variants to plan collision-free round trips (<code>loading_stand ↔ receiving_dock</code>). On a live held-out Diagonal Dock AlpaSquad Pi mission (one delivery, ≥ 150 kg verified original soil, truck return), Scoop 1 lifted 106.1 kg of verified cavity soil despite 156.2 kg gross entering the bed. Both peers caught the distinction—<code>truck_1</code> noted that “bed mass alone doesn’t confirm it” and re-engaged <code>loading_hold</code> before moving—so <code>digger</code> added a 66.5 kg supplemental scoop (253.0 kg gross / 172.6 kg verified in one bed). <code>truck_1</code> docked within <strong>0.08 m</strong> and <strong>0.95°</strong> of heading (0.48 m tire clearance), discharged <strong>172.6 kg</strong> verified original soil (253.7 kg gross / 679 grains, 100% of loaded cavity grains) and returned to <code>loading_stand</code> within <strong>0.02 m</strong> and <strong>0.13°</strong> across 207.5 s of physics and 16 peer DMs.</p>
+    <p>In a separate multi-delivery Diagonal Dock trial where a second approach stopped at <strong>5.55°</strong> off heading, the dock guard withheld tipping and returned the heading error in the skill receipt; <code>truck_1</code> autonomously pulled clear and re-docked in 15.3 s to <strong>0.04 m</strong> and <strong>0.16°</strong> before completing the tip.</p>
+
+    <h3>What this enables next</h3>
+    <p>Because each machine is now an independent AlpaSquad MCP endpoint sharing only the physical scene and peer mailbox, scaling to a second haul truck or a grading machine requires adding another worker endpoint rather than rewriting a central state machine. Two immediate next tests follow directly: contending two haul trucks for one <code>loading_stand</code> hold lock, and swapping the excavator’s scripted IK cut skill for the learned 3D MPM digging policy below while keeping the same MCP contract and particle-ID custody ledger.</p>
   </div>
 </details>
 <details class="study" id="bucket-entry">
@@ -354,19 +389,25 @@
     })
     window.addEventListener('hashchange', () => revealSection(location.hash))
     revealSection(location.hash)
-    document.querySelector('.chapters').addEventListener('click', event => {
-      const link = event.target.closest('a')
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      const seconds = Number.parseFloat(link.hash.slice(3))
-      if (!Number.isFinite(seconds)) return
-      const film = document.querySelector('#film video')
-      event.preventDefault()
-      const seek = () => { film.currentTime = seconds }
-      if (film.readyState) seek()
-      else film.addEventListener('loadedmetadata', seek, {once: true})
-      film.scrollIntoView({block: 'center'})
-      film.play().catch(() => {})
-    })
+    function bindChapters(listSelector, videoSelector) {
+      const list = document.querySelector(listSelector)
+      const film = document.querySelector(videoSelector)
+      if (!list || !film) return
+      list.addEventListener('click', event => {
+        const link = event.target.closest('a')
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        const seconds = Number.parseFloat(link.hash.slice(3))
+        if (!Number.isFinite(seconds)) return
+        event.preventDefault()
+        const seek = () => { film.currentTime = seconds }
+        if (film.readyState) seek()
+        else film.addEventListener('loadedmetadata', seek, {once: true})
+        film.scrollIntoView({block: 'center'})
+        film.play().catch(() => {})
+      })
+    }
+    bindChapters('.chapters', '#film video')
+    bindChapters('.alpasquad-chapters', '#alpasquad-film video')
   </script>
 </body>
 </html>
